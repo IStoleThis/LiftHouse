@@ -8,10 +8,16 @@ OUT=${1:-screenshots}
 BUNDLE=io.github.istolethis.lifthouse
 mkdir -p "$OUT"
 
-UDID=$(xcrun simctl list devices available -j | python3 scripts/pick_simulator.py)
+if ! UDID=$(xcrun simctl list devices available -j | python3 scripts/pick_simulator.py); then
+  echo "::warning::No iPhone simulator available; skipping screenshots"
+  exit 0
+fi
 echo "Using simulator $UDID"
 xcrun simctl boot "$UDID" 2>/dev/null || true
-xcrun simctl bootstatus "$UDID" -b
+if ! xcrun simctl bootstatus "$UDID" -b; then
+  echo "::warning::Simulator didn't boot; skipping screenshots"
+  exit 0
+fi
 
 xcodebuild \
   -project LiftHouse.xcodeproj \
@@ -32,7 +38,10 @@ shot() {
   shift
   xcrun simctl launch "$UDID" "$BUNDLE" "$@" >/dev/null
   sleep 8
-  if ! xcrun simctl spawn "$UDID" launchctl list | grep -q "$BUNDLE"; then
+  # Capture first: `grep -q` exiting early would break the pipe and look like a failure.
+  local running
+  running=$(xcrun simctl spawn "$UDID" launchctl list 2>/dev/null || true)
+  if ! grep -q "$BUNDLE" <<<"$running"; then
     echo "::error::LiftHouse is not running after launching '$name' (crash on launch?)"
     find ~/Library/Logs/DiagnosticReports -name 'LiftHouse*' -mmin -10 -print -exec head -80 {} \; || true
     exit 1

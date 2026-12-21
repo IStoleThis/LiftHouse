@@ -56,8 +56,7 @@ Every push to `main` runs the tests, builds a new IPA and publishes a release, s
 Everything builds on GitHub's runners:
 
 - `core-tests` (Ubuntu): validates the recipe data and runs the Swift unit tests for all the logic (program generator, progression, nutrition, meal planner, shopping list).
-- `ipa` (macOS): generates the Xcode project with XcodeGen and builds with code signing turned off, then zips `Payload/LiftHouse.app` into `LiftHouse.ipa`.
-- `screenshots` (macOS): builds for the iOS Simulator, launches the app (fresh install, then with sample data), fails if it crashes on launch, and pushes a screenshot of each screen to the `screenshots` branch.
+- `ios` (macOS): generates the Xcode project with XcodeGen, builds with code signing turned off and zips `Payload/LiftHouse.app` into `LiftHouse.ipa`. Then it builds for the iOS Simulator, launches the app (fresh install, then with sample data), fails if it crashes on launch, and pushes a screenshot of each screen to the `screenshots` branch.
 - `release` (main only): publishes the IPA and `altstore-source.json` as a GitHub release.
 
 Locally on Linux you can run `python3 scripts/validate_foods.py`, and `swift test` if you have a Swift toolchain.

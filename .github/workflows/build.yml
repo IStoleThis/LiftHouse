@@ -39,8 +39,8 @@ jobs:
           name: test-log
           path: test.log
 
-  ipa:
-    name: Unsigned IPA (iOS)
+  ios:
+    name: Unsigned IPA + Simulator smoke test
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -51,7 +51,7 @@ jobs:
           xcodebuild -version
       - name: Generate Xcode project
         run: xcodegen generate
-      - name: Build (no code signing)
+      - name: Build for device (no code signing)
         run: |
           set -o pipefail
           xcodebuild \
@@ -80,28 +80,10 @@ jobs:
         with:
           name: LiftHouse-unsigned-ipa
           path: LiftHouse.ipa
-      - name: Upload build log
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-log
-          path: build.log
-
-  screenshots:
-    name: Simulator smoke test + screenshots
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install XcodeGen
-        run: |
-          brew install xcodegen
-          command -v xcbeautify || brew install xcbeautify
-      - name: Generate Xcode project
-        run: xcodegen generate
       - name: Launch in the Simulator and capture each screen
         run: bash scripts/simulator_screenshots.sh screenshots
       - name: Publish to the screenshots branch
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && hashFiles('screenshots/today.png') != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -113,19 +95,20 @@ jobs:
           git add -A
           git commit -q -m "Screenshots for ${GITHUB_SHA::7}"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" screenshots
-      - name: Upload screenshots
+      - name: Upload logs and screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: screenshots
+          name: build-logs-and-screenshots
           path: |
-            screenshots
+            build.log
             sim-build.log
+            screenshots
 
   release:
     name: Release + AltStore source
-    if: always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.core-tests.result == 'success' && needs.ipa.result == 'success'
-    needs: [core-tests, ipa, screenshots]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [core-tests, ios]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -135,7 +118,7 @@ jobs:
       - name: Build AltStore source
         run: |
           SHOTS=""
-          if [ "${{ needs.screenshots.result }}" = "success" ]; then SHOTS="--screenshots"; fi
+          if curl -sfI "https://raw.githubusercontent.com/${{ github.repository }}/screenshots/today.png" >/dev/null; then SHOTS="--screenshots"; fi
           python3 scripts/make_altstore_source.py $SHOTS \
             --ipa LiftHouse.ipa \
             --version "$APP_VERSION" \
