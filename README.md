@@ -63,7 +63,7 @@ Locally on Linux you can run `python3 scripts/validate_foods.py`, and `swift tes
 
 To bump the version, change `APP_VERSION` in `.github/workflows/build.yml` (the build number is the Actions run number).
 
-If the iOS job is cancelled with "The job was not acquired by Runner", GitHub's Apple Silicon runners were busy. Re-run it, or run the workflow manually (Actions > Build > Run workflow) with `macos-15-intel`, or set a repository variable `MACOS_RUNNER` to make that the default.
+The iOS job runs on GitHub's `macos-15-intel` runner by default, because the Apple Silicon (`macos-latest`) pool was often too busy to start jobs. It picks the newest Xcode installed, so builds still use the iOS 26 SDK. To switch, set a repository variable `MACOS_RUNNER` (for example `macos-latest`), or pick a runner when you run the workflow manually (Actions > Build > Run workflow). GitHub supports the Intel image until August 2027.
 
 ## Project layout
 

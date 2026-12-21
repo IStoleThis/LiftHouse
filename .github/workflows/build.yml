@@ -7,12 +7,14 @@ on:
   workflow_dispatch:
     inputs:
       macos_runner:
-        description: "macOS runner label (try macos-15-intel if arm64 runners are busy)"
+        description: "macOS runner label (macos-15-intel or macos-latest)"
         required: false
-        default: macos-latest
+        default: macos-15-intel
 
 env:
   APP_VERSION: "1.0.0"
+  HOMEBREW_NO_AUTO_UPDATE: "1"
+  HOMEBREW_NO_INSTALL_CLEANUP: "1"
 
 permissions:
   contents: write
@@ -46,8 +48,10 @@ jobs:
 
   ios:
     name: Unsigned IPA + Simulator smoke test
+    # Intel by default: GitHub's Apple Silicon (macos-latest) pool has been too busy to start jobs.
+    # The newest installed Xcode is selected below, so builds still use the iOS 26 SDK.
     # Override with a manual run input or the MACOS_RUNNER repository variable.
-    runs-on: ${{ inputs.macos_runner || vars.MACOS_RUNNER || 'macos-latest' }}
+    runs-on: ${{ inputs.macos_runner || vars.MACOS_RUNNER || 'macos-15-intel' }}
     steps:
       - uses: actions/checkout@v4
       - name: Select the newest Xcode on the runner
