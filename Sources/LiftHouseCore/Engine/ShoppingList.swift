@@ -33,6 +33,14 @@ struct ShoppingList: Equatable {
         }
     }
 
+    /// Part of the checkout that this week's meals don't use (whole bags, jars and tubs).
+    func leftoverValue(have: Set<String>, neededStaples: Set<String>) -> Double {
+        items.reduce(0) { sum, item in
+            let counted = item.isStaple ? neededStaples.contains(item.id) : !have.contains(item.id)
+            return counted ? sum + max(0, item.checkoutCost - item.usedCost) : sum
+        }
+    }
+
     func plainText(system: UnitSystem, have: Set<String>, neededStaples: Set<String>) -> String {
         var lines: [String] = []
         for aisle in Aisle.allCases {

@@ -32,7 +32,7 @@ struct MainTabView: View {
                 .tag(2)
             GroceriesView()
                 .tabItem { Label("Groceries", systemImage: "cart.fill") }
-                .badge(store.remainingGroceryCount)
+                .badge(store.state.shoppingChecked.isEmpty ? 0 : store.remainingGroceryCount)
                 .tag(3)
             ProfileView()
                 .tabItem { Label("Me", systemImage: "person.crop.circle.fill") }

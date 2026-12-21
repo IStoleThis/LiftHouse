@@ -60,7 +60,7 @@ final class AppStore: ObservableObject {
         demo.strength.setReps(50, for: .squats)
         demo.household.adults = 1
         demo.household.kids = 2
-        demo.household.weeklyBudget = 160
+        demo.household.weeklyBudget = 210
         demo.schedule.remindersOn = false
         demo.schedule.shoppingReminderOn = false
         demo.program = ProgramEngine.startProgram(strength: demo.strength, bodyWeightKg: demo.profile.weightKg,

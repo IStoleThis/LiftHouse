@@ -737,7 +737,7 @@ enum ProgramEngine {
     }
 
     private static func fit(_ blocks: [WorkoutBlock], minutes: Int, quick: Bool) -> ([WorkoutBlock], [String], Int) {
-        let budget = Double(minutes * 60) * 1.08
+        let budget = Double(minutes * 60 + 45)
         var total = quick ? 60 : 180
         var kept: [WorkoutBlock] = []
         var skipped: [String] = []

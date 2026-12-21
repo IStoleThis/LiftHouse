@@ -72,6 +72,7 @@ private struct BudgetSummary: View {
         let used = list.usedCost
         let budget = store.state.household.weeklyBudget
         let checkout = list.checkoutCost(have: store.state.shoppingHave, neededStaples: store.state.stapleNeeds)
+        let leftover = list.leftoverValue(have: store.state.shoppingHave, neededStaples: store.state.stapleNeeds)
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
                 Text("Meals this week").font(.subheadline)
@@ -93,7 +94,7 @@ private struct BudgetSummary: View {
                 Spacer()
                 Text(Units.money(checkout)).font(.headline.monospacedDigit())
             }
-            Text("Whole packages, minus anything marked “Have it” (swipe left on an item). Rice, oats and sauces last longer than a week, so later weeks cost less.")
+            Text("About \(Units.moneyRounded(leftover)) of that is extra in whole bags, jars and tubs that carries into next week. Swipe left on anything you already have to drop it from the total.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }

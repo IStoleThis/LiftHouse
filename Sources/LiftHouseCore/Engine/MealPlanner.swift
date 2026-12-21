@@ -76,7 +76,7 @@ enum MealPlanner {
         let proteinFit = min(1.0, nutrition.protein * servings / max(target.protein, 1))
 
         var score = 3.0 * proteinFit
-        if recipe.goals.contains(inputs.goal) { score += 1.5 }
+        score += recipe.goals.contains(inputs.goal) ? 1.5 : -1.0
         if rawPortion < 0.75 { score -= (0.75 - rawPortion) * 4 }
         if rawPortion > 1.75 { score -= (rawPortion - 1.75) * 2.5 }
 
@@ -210,6 +210,8 @@ enum MealPlanner {
     }
 
     /// Swaps the most expensive meals for cheaper ones that still fit until the plan is under budget.
+    /// A swap never trades away goal fit or protein: if the budget can't be met that way,
+    /// the plan stays over budget and the app says so.
     private static func fitBudget(_ input: [PlannedMeal], db: FoodDatabase, inputs: MealPlanInputs) -> [PlannedMeal] {
         var meals = input
         let budget = inputs.household.weeklyBudget
@@ -229,15 +231,22 @@ enum MealPlanner {
                 let currentCost = db.costPerServing(of: current, overrides: inputs.prices) * (meal.totalServings + extraServings)
                 let currentScore = score(current, slot: meal.slot, target: target, day: meal.day, db: db, inputs: inputs,
                                          usage: [:], lastDay: [:])
+                let proteinTarget = max(target.protein, 1)
+                let currentFit = db.nutrition(of: current).protein * meal.userServings / proteinTarget
+                let currentOnGoal = current.goals.contains(inputs.goal)
                 for alternative in db.recipes(for: meal.slot) where alternative.id != current.id {
                     if (usage[alternative.id] ?? 0) >= (maxUses[meal.slot] ?? 3) { continue }
-                    let servings = portion(recipeKcal: db.nutrition(of: alternative).kcal, targetKcal: target.calories, slot: meal.slot)
+                    if currentOnGoal && !alternative.goals.contains(inputs.goal) { continue }
+                    let altNutrition = db.nutrition(of: alternative)
+                    let servings = portion(recipeKcal: altNutrition.kcal, targetKcal: target.calories, slot: meal.slot)
+                    let altFit = altNutrition.protein * servings / proteinTarget
+                    if altFit < min(0.8, currentFit) { continue }
                     let altCost = db.costPerServing(of: alternative, overrides: inputs.prices) * (servings + meal.householdServings + extraServings)
                     let saving = currentCost - altCost
                     guard saving > 0.25 else { continue }
                     let altScore = score(alternative, slot: meal.slot, target: target, day: meal.day, db: db, inputs: inputs,
                                          usage: [:], lastDay: [:])
-                    guard altScore > currentScore - 3 else { continue }
+                    guard altScore > currentScore - 2 else { continue }
                     let value = saving - max(0, currentScore - altScore) * 0.6
                     if value > bestValue {
                         bestValue = value

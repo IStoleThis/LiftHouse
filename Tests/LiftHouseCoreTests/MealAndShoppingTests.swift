@@ -98,6 +98,19 @@ final class MealPlannerTests: XCTestCase {
         XCTAssertLessThan(tightCost, looseCost)
     }
 
+    func testTightBudgetNeverTradesAwayTheGoal() {
+        let input = inputs(goal: .cut, budget: 120)
+        let plan = MealPlanner.makePlan(db: Fixture.db, inputs: input)
+        for meal in plan.meals where meal.slot != .snack && !meal.isLeftovers {
+            let recipe = Fixture.db.recipe(meal.recipeId)!
+            XCTAssertTrue(recipe.goals.contains(.cut), "\(meal.id): \(recipe.id)")
+        }
+        for day in 0..<7 {
+            let eaten = MealPlanner.dayNutrition(plan, day: day, db: Fixture.db)
+            XCTAssertGreaterThan(eaten.protein, input.targets.protein * 0.8, "day \(day)")
+        }
+    }
+
     func testSoloPlanFitsAModestBudget() {
         let plan = MealPlanner.makePlan(db: Fixture.db, inputs: inputs(adults: 0, kids: 0, budget: 80))
         XCTAssertLessThanOrEqual(MealPlanner.weeklyCost(plan.meals, db: Fixture.db, prices: [:]), 80)

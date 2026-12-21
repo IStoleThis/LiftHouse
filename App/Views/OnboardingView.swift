@@ -89,18 +89,18 @@ private struct WelcomeStep: View {
                 Text("Short home workouts that adapt to you, plus meal plans, a grocery list and a budget for your whole household.")
                     .font(.title3)
                     .foregroundStyle(.secondary)
-                VStack(alignment: .leading, spacing: 14) {
-                    feature("timer", "Workouts that fit your time", "20-45 minute sessions built from your maxes and your equipment.")
-                    feature("leaf.fill", "Built so you don't burn out", "A 4-week wave with an easy week, a quick version for busy days, and it backs off when you're beat.")
-                    feature("bell.fill", "A nudge every day", "Reminders that tell you exactly what today's session is.")
-                    feature("fork.knife", "Meals for everyone", "Calorie and protein targets per meal, scaled for your household and your budget.")
-                }
                 Picker("Units", selection: $units) {
                     ForEach(UnitSystem.allCases) { system in
                         Text(system.title).tag(system)
                     }
                 }
                 .pickerStyle(.segmented)
+                VStack(alignment: .leading, spacing: 14) {
+                    feature("timer", "Workouts that fit your time", "20-45 minute sessions built from your maxes and your equipment.")
+                    feature("leaf.fill", "Built so you don't burn out", "A 4-week wave with an easy week, a quick version for busy days, and it backs off when you're beat.")
+                    feature("bell.fill", "A nudge every day", "Reminders that tell you exactly what today's session is.")
+                    feature("fork.knife", "Meals for everyone", "Calorie and protein targets per meal, scaled for your household and your budget.")
+                }
                 Text("Setup takes about 3 minutes. You can change everything later.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)

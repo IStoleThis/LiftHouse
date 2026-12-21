@@ -50,11 +50,16 @@ jobs:
     runs-on: ${{ inputs.macos_runner || vars.MACOS_RUNNER || 'macos-latest' }}
     steps:
       - uses: actions/checkout@v4
+      - name: Select the newest Xcode on the runner
+        run: |
+          NEWEST=$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -E 'Xcode_[0-9.]+\.app$' \
+            | sed -E 's|.*/Xcode_([0-9.]+)\.app$|\1|' | sort -V | tail -1)
+          if [ -n "$NEWEST" ]; then sudo xcode-select -s "/Applications/Xcode_${NEWEST}.app"; fi
+          xcodebuild -version
       - name: Install XcodeGen
         run: |
           brew install xcodegen
           command -v xcbeautify || brew install xcbeautify
-          xcodebuild -version
       - name: Generate Xcode project
         run: xcodegen generate
       - name: Build for device (no code signing)
