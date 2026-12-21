@@ -103,20 +103,25 @@ enum MealPlanner {
         var lastDay: [String: Int] = [:]
         var meals: [PlannedMeal] = []
 
+        // Recipes that suit your goal come first; others only if variety caps run out.
         func choose(_ slot: MealSlot, day: Int, target: SlotTarget) -> Recipe? {
-            let pool = db.recipes(for: slot)
-            var best: Recipe?
-            var bestScore = -Double.infinity
-            for recipe in pool {
-                if (usage[recipe.id] ?? 0) >= (maxUses[slot] ?? 3) { continue }
-                let value = score(recipe, slot: slot, target: target, day: day, db: db, inputs: inputs,
-                                  usage: usage, lastDay: lastDay) + Double.random(in: 0..<0.8, using: &rng)
-                if value > bestScore {
-                    bestScore = value
-                    best = recipe
+            let all = db.recipes(for: slot)
+            let onGoal = all.filter { $0.goals.contains(inputs.goal) }
+            for pool in [onGoal, all] {
+                var best: Recipe?
+                var bestScore = -Double.infinity
+                for recipe in pool {
+                    if (usage[recipe.id] ?? 0) >= (maxUses[slot] ?? 3) { continue }
+                    let value = score(recipe, slot: slot, target: target, day: day, db: db, inputs: inputs,
+                                      usage: usage, lastDay: lastDay) + Double.random(in: 0..<0.8, using: &rng)
+                    if value > bestScore {
+                        bestScore = value
+                        best = recipe
+                    }
                 }
+                if let best = best { return best }
             }
-            return best ?? pool.first
+            return all.first
         }
 
         func add(_ recipe: Recipe, day: Int, slot: MealSlot, target: SlotTarget, leftovers: Bool = false) {
