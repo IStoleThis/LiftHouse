@@ -1,0 +1,163 @@
+import SwiftUI
+import UIKit
+
+enum Theme {
+    static let accent = Color(red: 0.949, green: 0.420, blue: 0.114)
+    static let protein = Color(red: 0.204, green: 0.533, blue: 0.937)
+    static let carbs = Color(red: 0.933, green: 0.659, blue: 0.161)
+    static let fat = Color(red: 0.580, green: 0.400, blue: 0.890)
+    static let recovery = Color(red: 0.200, green: 0.690, blue: 0.420)
+}
+
+struct Card<Content: View>: View {
+    private let content: Content
+
+    init(@ViewBuilder content: () -> Content) {
+        self.content = content()
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            content
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+    }
+}
+
+struct Eyebrow: View {
+    let text: String
+    var color: Color = Theme.accent
+
+    var body: some View {
+        Text(text.uppercased())
+            .font(.caption.weight(.semibold))
+            .tracking(0.6)
+            .foregroundStyle(color)
+    }
+}
+
+struct MacroStat: View {
+    let value: String
+    let label: String
+    var color: Color = .primary
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(value)
+                .font(.title3.weight(.bold))
+                .foregroundStyle(color)
+            Text(label)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+struct TagChip: View {
+    let text: String
+    var color: Color = Theme.accent
+
+    var body: some View {
+        Text(text)
+            .font(.caption2.weight(.semibold))
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(color.opacity(0.14), in: Capsule())
+            .foregroundStyle(color)
+    }
+}
+
+/// A number field that edits as text and writes back a Double as you type.
+struct NumberField: View {
+    let title: String
+    @Binding var value: Double
+    var fractionDigits: Int = 0
+    var unit: String?
+    var prompt: String = "0"
+
+    @State private var text = ""
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        HStack {
+            Text(title)
+            Spacer()
+            TextField(prompt, text: $text)
+                .keyboardType(fractionDigits > 0 ? .decimalPad : .numberPad)
+                .multilineTextAlignment(.trailing)
+                .frame(maxWidth: 110)
+                .focused($focused)
+                .onChange(of: text) { newValue in
+                    let cleaned = newValue.replacingOccurrences(of: ",", with: ".")
+                    if let parsed = Double(cleaned) {
+                        value = parsed
+                    } else if cleaned.isEmpty {
+                        value = 0
+                    }
+                }
+            if let unit = unit {
+                Text(unit)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .onAppear { text = format(value) }
+        .onChange(of: value) { newValue in
+            if !focused { text = format(newValue) }
+        }
+    }
+
+    private func format(_ number: Double) -> String {
+        number == 0 ? "" : Units.formatNumber(number, maxFractionDigits: fractionDigits)
+    }
+}
+
+extension Binding where Value == Double {
+    /// Shows a kilogram value in the user's units.
+    static func weight(_ kg: Binding<Double>, units: UnitSystem) -> Binding<Double> {
+        Binding<Double>(
+            get: { Units.displayWeight(kg.wrappedValue, units) },
+            set: { kg.wrappedValue = Units.kilograms(fromDisplay: $0, units) }
+        )
+    }
+
+    static func integer(_ value: Binding<Int>) -> Binding<Double> {
+        Binding<Double>(
+            get: { Double(value.wrappedValue) },
+            set: { value.wrappedValue = Int($0.rounded()) }
+        )
+    }
+}
+
+extension View {
+    /// Adds a Done button above number pads, which have no return key.
+    func keyboardDoneButton() -> some View {
+        toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Done") {
+                    UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                }
+            }
+        }
+    }
+}
+
+/// "1¼ servings"
+enum ServingsText {
+    static func text(_ servings: Double) -> String {
+        "\(QuantityFormatter.fraction(servings)) serving\(servings > 1.01 ? "s" : "")"
+    }
+}
+
+enum Haptics {
+    static func tap() {
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+    }
+
+    static func success() {
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
+    }
+}

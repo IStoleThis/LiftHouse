@@ -1,0 +1,16 @@
+# Xcode / XcodeGen output (the project is generated from project.yml)
+*.xcodeproj/
+build/
+DerivedData/
+Payload/
+*.ipa
+Config/Info.plist
+
+# SwiftPM
+.build/
+.swiftpm/
+Package.resolved
+
+# Misc
+.DS_Store
+__pycache__/

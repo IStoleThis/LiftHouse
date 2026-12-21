@@ -1,0 +1,417 @@
+import Combine
+import Foundation
+import SwiftUI
+
+struct WeekDayStatus: Identifiable {
+    var id: Date { date }
+    let date: Date
+    let isWorkoutDay: Bool
+    let trained: Bool
+    let isToday: Bool
+    let recoveryDone: Bool
+    let isPast: Bool
+}
+
+struct WorkoutSummary: Identifiable {
+    let id = UUID()
+    let title: String
+    let messages: [String]
+}
+
+/// Owns the app state, persists it, and exposes everything views need.
+final class AppStore: ObservableObject {
+    @Published var state: AppState
+    @Published var workoutSummary: WorkoutSummary?
+
+    let foods: FoodDatabase
+    private let fileURL: URL
+    private var cancellables = Set<AnyCancellable>()
+    private var calendar: Calendar { Calendar.current }
+
+    init() {
+        foods = FoodDatabase.bundled()
+        fileURL = AppStore.storageURL()
+        state = AppStore.load(from: fileURL)
+        $state
+            .dropFirst()
+            .debounce(for: .milliseconds(500), scheduler: RunLoop.main)
+            .sink { [weak self] _ in self?.saveNow() }
+            .store(in: &cancellables)
+    }
+
+    // MARK: - Persistence
+
+    private static func storageURL() -> URL {
+        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+            ?? FileManager.default.temporaryDirectory
+        try? FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
+        return base.appendingPathComponent("lifthouse-state.json")
+    }
+
+    private static func load(from url: URL) -> AppState {
+        guard let data = try? Data(contentsOf: url) else { return AppState() }
+        if let state = try? JSONDecoder().decode(AppState.self, from: data) { return state }
+        let backup = url.deletingLastPathComponent().appendingPathComponent("lifthouse-state.unreadable.json")
+        try? FileManager.default.removeItem(at: backup)
+        try? FileManager.default.copyItem(at: url, to: backup)
+        return AppState()
+    }
+
+    func saveNow() {
+        do {
+            let data = try JSONEncoder().encode(state)
+            try data.write(to: fileURL, options: .atomic)
+        } catch {
+            print("LiftHouse: save failed: \(error)")
+        }
+    }
+
+    // MARK: - Derived values
+
+    var units: UnitSystem { state.units }
+    var targets: NutritionTargets { NutritionEngine.targets(for: state.profile) }
+    var daysPerWeek: Int { min(max(state.schedule.daysPerWeek, 2), 5) }
+
+    var programContext: ProgramContext {
+        ProgramContext(equipment: state.equipment, goal: state.profile.goal, units: state.units,
+                       sessionMinutes: state.schedule.sessionMinutes, daysPerWeek: daysPerWeek)
+    }
+
+    /// The upcoming session `offset` workouts from now (0 = the next one).
+    func session(offset: Int = 0, quick: Bool = false) -> PlannedSession {
+        var program = state.program
+        if offset > 0 { program.lightenNext = false }
+        let position = ProgramEngine.position(of: state.program, offset: offset, sessionsPerWeek: daysPerWeek)
+        return ProgramEngine.makeSession(position: position, program: program, context: programContext, quick: quick)
+    }
+
+    var didTrainToday: Bool { ScheduleEngine.didTrain(on: Date(), logs: state.logs, calendar: calendar) }
+
+    var isWorkoutDayToday: Bool {
+        ScheduleEngine.isWorkoutDay(Date(), schedule: state.schedule, calendar: calendar)
+    }
+
+    func upcomingDays(_ count: Int) -> [DayPlan] {
+        ScheduleEngine.upcomingDays(from: Date(), count: count, schedule: state.schedule, logs: state.logs, calendar: calendar)
+    }
+
+    /// The next scheduled workout day that hasn't happened yet (today counts if not trained).
+    var nextWorkoutDay: Date? {
+        upcomingDays(14).first { $0.sessionOffset != nil }?.date
+    }
+
+    func relativeDayText(_ date: Date) -> String {
+        if calendar.isDateInToday(date) { return "today" }
+        if calendar.isDateInTomorrow(date) { return "tomorrow" }
+        return date.formatted(.dateTime.weekday(.wide))
+    }
+
+    var weekProgress: (done: Int, planned: Int) {
+        ScheduleEngine.weekProgress(logs: state.logs, schedule: state.schedule, now: Date(), calendar: calendar)
+    }
+
+    var weekStreak: Int {
+        ScheduleEngine.weekStreak(logs: state.logs, schedule: state.schedule, now: Date(), calendar: calendar)
+    }
+
+    var currentWeekDays: [WeekDayStatus] {
+        guard let interval = calendar.dateInterval(of: .weekOfYear, for: Date()) else { return [] }
+        let today = calendar.startOfDay(for: Date())
+        return (0..<7).compactMap { offset -> WeekDayStatus? in
+            guard let date = calendar.date(byAdding: .day, value: offset, to: interval.start) else { return nil }
+            return WeekDayStatus(
+                date: date,
+                isWorkoutDay: ScheduleEngine.isWorkoutDay(date, schedule: state.schedule, calendar: calendar),
+                trained: ScheduleEngine.didTrain(on: date, logs: state.logs, calendar: calendar),
+                isToday: calendar.isDateInToday(date),
+                recoveryDone: state.recoveryDone.contains { calendar.isDate($0, inSameDayAs: date) },
+                isPast: date < today
+            )
+        }
+    }
+
+    var isRecoveryDoneToday: Bool {
+        state.recoveryDone.contains { calendar.isDateInToday($0) }
+    }
+
+    // MARK: - Onboarding & settings
+
+    func completeOnboarding() {
+        state.program = ProgramEngine.startProgram(strength: state.strength, bodyWeightKg: state.profile.weightKg,
+                                                   equipment: state.equipment)
+        if state.weightLog.isEmpty {
+            state.weightLog.append(WeightEntry(date: Date(), kg: state.profile.weightKg))
+        }
+        state.onboarded = true
+        ensureMealPlan(force: true)
+        saveNow()
+        if state.schedule.remindersOn || state.schedule.shoppingReminderOn {
+            NotificationScheduler.requestAuthorization { [weak self] _ in
+                self?.rescheduleNotifications()
+            }
+        }
+    }
+
+    func updateStrength(_ strength: StrengthProfile) {
+        state.strength = strength
+        var program = state.program
+        ProgramEngine.refreshMaxes(&program, strength: strength, bodyWeightKg: state.profile.weightKg, equipment: state.equipment)
+        state.program = program
+        rescheduleNotifications()
+    }
+
+    func restartProgram() {
+        state.program = ProgramEngine.startProgram(strength: state.strength, bodyWeightKg: state.profile.weightKg,
+                                                   equipment: state.equipment)
+        rescheduleNotifications()
+    }
+
+    /// Call after schedule edits: keeps the program position valid and refreshes reminders.
+    func scheduleChanged() {
+        if state.program.sessionInWeek >= daysPerWeek {
+            state.program.sessionInWeek = 0
+            state.program.week += 1
+            if state.program.week > 4 {
+                state.program.week = 1
+                state.program.cycle += 1
+            }
+        }
+        if state.schedule.remindersOn || state.schedule.shoppingReminderOn {
+            NotificationScheduler.requestAuthorization { [weak self] _ in
+                self?.rescheduleNotifications()
+            }
+        } else {
+            rescheduleNotifications()
+        }
+    }
+
+    func settingsChanged() {
+        rescheduleNotifications()
+    }
+
+    func resetAll() {
+        NotificationScheduler.replaceScheduled(with: [])
+        state = AppState()
+        saveNow()
+    }
+
+    // MARK: - Workouts
+
+    func finishWorkout(session: PlannedSession, results: [SetResult], started: Date, feedback: Feedback) {
+        let duration = max(0, Int(Date().timeIntervalSince(started)))
+        let log = SessionLog(id: UUID(), date: Date(), durationSeconds: duration, feedback: feedback,
+                             session: session, results: results)
+        var program = state.program
+        let messages = ProgramEngine.apply(log: log, to: &program, context: programContext)
+        state.program = program
+        state.logs.append(log)
+        let minutes = max(1, duration / 60)
+        let line = "\(log.completedSets) of \(results.count) sets in \(minutes) min."
+        workoutSummary = WorkoutSummary(title: "\(session.name) done 💪", messages: [line] + messages)
+        rescheduleNotifications()
+        saveNow()
+    }
+
+    func deleteLog(_ log: SessionLog) {
+        state.logs.removeAll { $0.id == log.id }
+    }
+
+    func toggleRecoveryDone() {
+        let today = calendar.startOfDay(for: Date())
+        if let index = state.recoveryDone.firstIndex(where: { calendar.isDate($0, inSameDayAs: today) }) {
+            state.recoveryDone.remove(at: index)
+        } else {
+            state.recoveryDone.append(today)
+        }
+        let cutoff = today.addingTimeInterval(-60 * 60 * 24 * 90)
+        state.recoveryDone.removeAll { $0 < cutoff }
+        rescheduleNotifications()
+    }
+
+    func logWeight(_ kg: Double, date: Date = Date()) {
+        guard kg > 0 else { return }
+        state.weightLog.append(WeightEntry(date: date, kg: kg))
+        state.weightLog.sort { $0.date < $1.date }
+        if let latest = state.weightLog.last { state.profile.weightKg = latest.kg }
+    }
+
+    func deleteWeight(_ entry: WeightEntry) {
+        state.weightLog.removeAll { $0.id == entry.id }
+        if let latest = state.weightLog.last { state.profile.weightKg = latest.kg }
+    }
+
+    // MARK: - Meal plan
+
+    var planWeekStart: Date {
+        ScheduleEngine.planWeekStart(for: Date(), startWeekday: state.schedule.shoppingWeekday, calendar: calendar)
+    }
+
+    var mealPlanInputs: MealPlanInputs {
+        MealPlanInputs(targets: targets, goal: state.profile.goal, household: state.household,
+                       prices: state.priceOverrides, weekStart: state.mealPlan?.weekStart ?? planWeekStart,
+                       seed: state.mealPlan?.seed ?? 1)
+    }
+
+    var isMealPlanStale: Bool {
+        guard let plan = state.mealPlan else { return true }
+        return plan.inputsKey != MealPlanner.inputsKey(targets: targets, goal: state.profile.goal, household: state.household)
+    }
+
+    /// Makes sure there's a plan for the current week (new week = new plan and fresh list).
+    func ensureMealPlan(force: Bool = false) {
+        let start = planWeekStart
+        if !force, let plan = state.mealPlan, calendar.isDate(plan.weekStart, inSameDayAs: start) { return }
+        buildPlan(weekStart: start, seed: UInt64(max(1, Int(start.timeIntervalSince1970))))
+    }
+
+    func rebuildMealPlan() {
+        buildPlan(weekStart: planWeekStart, seed: UInt64.random(in: 1...UInt64.max))
+    }
+
+    private func buildPlan(weekStart: Date, seed: UInt64) {
+        var inputs = mealPlanInputs
+        inputs.weekStart = weekStart
+        inputs.seed = seed
+        state.mealPlan = MealPlanner.makePlan(db: foods, inputs: inputs)
+        state.shoppingChecked = []
+        state.shoppingHave = []
+    }
+
+    var todayPlanIndex: Int? {
+        guard let plan = state.mealPlan else { return nil }
+        return ScheduleEngine.dayIndex(of: Date(), inWeekStarting: plan.weekStart, calendar: calendar)
+    }
+
+    var todaysMeals: [PlannedMeal] {
+        guard let plan = state.mealPlan, let index = todayPlanIndex else { return [] }
+        return plan.meals(onDay: index)
+    }
+
+    func planDate(day: Int) -> Date {
+        let start = state.mealPlan?.weekStart ?? planWeekStart
+        return calendar.date(byAdding: .day, value: day, to: start) ?? start
+    }
+
+    func mealOptions(for mealId: String) -> [MealOption] {
+        guard let plan = state.mealPlan else { return [] }
+        return MealPlanner.options(for: mealId, in: plan, db: foods, inputs: mealPlanInputs)
+    }
+
+    func replaceMeal(_ mealId: String, with recipeId: String) {
+        guard let plan = state.mealPlan else { return }
+        state.mealPlan = MealPlanner.replace(mealId: mealId, with: recipeId, in: plan, db: foods, inputs: mealPlanInputs)
+    }
+
+    func mealCost(_ meal: PlannedMeal) -> Double {
+        MealPlanner.cost(of: meal, db: foods, prices: state.priceOverrides)
+    }
+
+    var weeklyFoodCost: Double {
+        guard let plan = state.mealPlan else { return 0 }
+        return MealPlanner.weeklyCost(plan.meals, db: foods, prices: state.priceOverrides)
+    }
+
+    // MARK: - Groceries
+
+    var shoppingList: ShoppingList {
+        guard let plan = state.mealPlan else { return ShoppingList(items: []) }
+        return ShoppingListBuilder.build(plan: plan, db: foods, prices: state.priceOverrides)
+    }
+
+    var remainingGroceryCount: Int {
+        shoppingList.items.filter { item in
+            if item.isStaple { return state.stapleNeeds.contains(item.id) && !state.shoppingChecked.contains(item.id) }
+            return !state.shoppingChecked.contains(item.id) && !state.shoppingHave.contains(item.id)
+        }.count
+    }
+
+    func toggleChecked(_ id: String) {
+        if state.shoppingChecked.contains(id) { state.shoppingChecked.remove(id) } else { state.shoppingChecked.insert(id) }
+    }
+
+    func toggleHave(_ id: String) {
+        if state.shoppingHave.contains(id) { state.shoppingHave.remove(id) } else { state.shoppingHave.insert(id) }
+    }
+
+    func toggleStapleNeed(_ id: String) {
+        if state.stapleNeeds.contains(id) { state.stapleNeeds.remove(id) } else { state.stapleNeeds.insert(id) }
+    }
+
+    func price(for ingredient: Ingredient) -> Double {
+        foods.price(of: ingredient, overrides: state.priceOverrides)
+    }
+
+    func setPrice(_ price: Double, for ingredient: Ingredient) {
+        if abs(price - ingredient.defaultPrice) < 0.001 {
+            state.priceOverrides[ingredient.id] = nil
+        } else {
+            state.priceOverrides[ingredient.id] = max(0, price)
+        }
+    }
+
+    // MARK: - App lifecycle
+
+    func refreshOnForeground() {
+        guard state.onboarded else { return }
+        ensureMealPlan()
+        if let days = ScheduleEngine.daysSinceLastWorkout(logs: state.logs, now: Date(), calendar: calendar),
+           days >= 10, !state.program.lightenNext {
+            // Coming back after a break: ease in instead of picking up where you left off.
+            state.program.lightenNext = true
+        }
+        rescheduleNotifications()
+    }
+
+    // MARK: - Reminders
+
+    func rescheduleNotifications() {
+        guard state.onboarded else { return }
+        NotificationScheduler.replaceScheduled(with: buildReminders())
+    }
+
+    private func buildReminders() -> [NotificationScheduler.Reminder] {
+        var reminders: [NotificationScheduler.Reminder] = []
+        let schedule = state.schedule
+        let now = Date()
+        let dayFormat = DateFormatter()
+        dayFormat.dateFormat = "yyyyMMdd"
+
+        if schedule.remindersOn {
+            for day in upcomingDays(30) where !day.isCompleted {
+                var components = calendar.dateComponents([.year, .month, .day], from: day.date)
+                components.hour = schedule.reminderHour
+                components.minute = schedule.reminderMinute
+                guard let fire = calendar.date(from: components), fire > now else { continue }
+                let id = NotificationScheduler.prefix + "day." + dayFormat.string(from: day.date)
+                if let offset = day.sessionOffset {
+                    let upcoming = session(offset: offset)
+                    reminders.append(.init(
+                        id: id, components: components, title: "Time to train 💪",
+                        body: "\(upcoming.name): \(upcoming.focus), about \(upcoming.estimatedMinutes) min. Short on time? The quick version still counts."))
+                } else if schedule.restDayReminders {
+                    if calendar.isDateInToday(day.date) && isRecoveryDoneToday { continue }
+                    reminders.append(.init(
+                        id: id, components: components, title: "Recovery day 🌿",
+                        body: "A 10-minute walk and 5 minutes of stretching keeps you fresh for the next workout."))
+                }
+            }
+        }
+
+        if schedule.shoppingReminderOn {
+            let today = calendar.startOfDay(for: now)
+            for offset in 0..<35 {
+                guard let date = calendar.date(byAdding: .day, value: offset, to: today),
+                      calendar.component(.weekday, from: date) == schedule.shoppingWeekday else { continue }
+                var components = calendar.dateComponents([.year, .month, .day], from: date)
+                components.hour = 9
+                components.minute = 0
+                guard let fire = calendar.date(from: components), fire > now else { continue }
+                reminders.append(.init(
+                    id: NotificationScheduler.prefix + "shop." + dayFormat.string(from: date),
+                    components: components, title: "New week of meals 🛒",
+                    body: "Your meal plan and grocery list are ready. Budget: \(Units.moneyRounded(state.household.weeklyBudget))."))
+            }
+        }
+        return reminders
+    }
+}

@@ -1,1 +1,70 @@
 # LiftHouse
+
+Short home workouts that adapt to you, plus meal plans, a grocery list and a budget for your whole household. SwiftUI app for iOS 16+, built as an **unsigned IPA on GitHub Actions** (no Mac needed) and sideloaded.
+
+<img src="App/Assets.xcassets/AppIcon.appiconset/AppIcon.png" width="96" alt="LiftHouse icon">
+
+## Install
+
+**AltStore source (auto-updates):** in AltStore, Browse > Sources > + and add
+
+```
+https://github.com/IStoleThis/LiftHouse/releases/latest/download/altstore-source.json
+```
+
+**Or grab the IPA:** download `LiftHouse.ipa` from the [latest release](https://github.com/IStoleThis/LiftHouse/releases/latest) (or the `LiftHouse-unsigned-ipa` artifact of any Actions run) and sideload it with AltStore, Sideloadly or Impactor. They re-sign it with your Apple ID.
+
+Every push to `main` runs the tests, builds a new IPA and publishes a release, so the AltStore source always points at the newest build.
+
+## What it does
+
+**Setup:** your body stats and goal (cut / maintain / bulk), one-rep maxes (or estimate them from any set: weight × reps), max pull-ups, push-ups, sit-ups and bodyweight squats, your equipment, training days, session length, reminder time, household size and weekly grocery budget.
+
+**Workouts**
+- 2-5 lifting days a week (full body or upper/lower); the other days are 15-minute recovery days (walk + mobility).
+- Main lifts run on a 4-week wave from a training max (90% of your 1RM): 5s, 3s, 5-3-1, then a deload week. The last set of each heavy day is "as many good reps as you can"; those reps raise your training maxes after each cycle (or drop them 10% if you missed reps).
+- Sessions are trimmed to fit your time (20/30/45/60 min). Supersets keep them short. A **quick version** (main lift + one superset, ~15 min) is one tap away for busy days.
+- Anti-burnout: deload every 4th week, the program waits for you instead of skipping missed days, two "too much" ratings in a row lighten the next session ~10%, and coming back after 10+ days eases you in.
+- Bodyweight work scales with you: pull-up negatives → clusters → pull-ups → weighted; incline → push-ups → ring push-ups; dead bugs → hanging knee raises → leg raises and ring fallouts. Fixed kettlebell/dumbbell work progresses by reps.
+- No rack? Squats become goblet + split squats and bench days use the floor press. No barbell at all also works.
+- Guided player: warm-up sets, plate math per side, rest timer (with a notification if you leave the app), per-exercise form cues, and a quick "how did that feel?" at the end.
+
+**Daily reminders:** local notifications that say what today is ("Lower A: Squat focus, about 30 min"), optional recovery-day nudges and a weekly grocery-day reminder. They work in sideloaded apps (no push entitlement needed).
+
+**Meals**
+- Calorie target from Mifflin-St Jeor × activity, adjusted for your goal (cut ≈ −20%, bulk ≈ +10%), with protein from a reference weight (2.2 g/kg cutting, 1.8 g/kg otherwise).
+- Split into breakfast / lunch / dinner (+ optional snack) targets, each with calories and protein.
+- A 7-day plan from 33 cheap, high-protein recipes. Your portion is sized to your target; everyone else gets standard servings (kids ≈ 60%). Choose which meals you cook for the household, and optionally make lunch from last night's leftovers.
+- Swap any meal from a ranked list; the plan rebuilds automatically each week on your shopping day.
+
+**Groceries & budget**
+- One list for the week, by aisle, with amounts, package counts and prices. Check items off, swipe "Have it" to drop them from the total, share the list as text.
+- Set a weekly budget: the planner swaps in cheaper meals until the week fits. Prices default to U.S. averages (BLS, Nov 2026, where published) and are editable per item.
+
+## Build
+
+Everything builds on GitHub's runners:
+
+- `core-tests` (Ubuntu): validates the recipe data and runs the Swift unit tests for all the logic (program generator, progression, nutrition, meal planner, shopping list).
+- `ipa` (macOS): generates the Xcode project with XcodeGen and builds with code signing turned off, then zips `Payload/LiftHouse.app` into `LiftHouse.ipa`.
+- `release` (main only): publishes the IPA and `altstore-source.json` as a GitHub release.
+
+Locally on Linux you can run `python3 scripts/validate_foods.py`, and `swift test` if you have a Swift toolchain.
+
+To bump the version, change `APP_VERSION` in `.github/workflows/build.yml` (the build number is the Actions run number).
+
+## Project layout
+
+```
+App/                      SwiftUI app (views, store, notifications, assets)
+Sources/LiftHouseCore/    Platform-free logic + foods.json (ingredients, prices, recipes)
+Tests/LiftHouseCoreTests/ Unit tests (run on Linux)
+project.yml               XcodeGen spec for the iOS target
+scripts/                  Data validator, AltStore source generator, icon generator
+```
+
+Add or edit recipes in `Sources/LiftHouseCore/Resources/foods.json` (quantities are per serving; nutrition and cost are computed from the ingredients), then run the validator.
+
+## Disclaimer
+
+General fitness and nutrition guidance, not medical advice. Check with a doctor before starting if you have a health condition or injury, or are pregnant.
