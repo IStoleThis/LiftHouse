@@ -62,10 +62,25 @@ jobs:
           xcodebuild -version
       - name: Install XcodeGen
         run: |
-          brew install xcodegen
+          # The release binary takes seconds; Homebrew on the Intel runner takes ~5 minutes.
+          if curl -fsSL -o "$RUNNER_TEMP/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip \
+             && unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP/xcodegen"; then
+            BIN=$(find "$RUNNER_TEMP/xcodegen" -type f -name xcodegen -perm -u+x | head -1)
+          fi
+          if [ -n "${BIN:-}" ]; then
+            dirname "$BIN" >> "$GITHUB_PATH"
+          else
+            brew install xcodegen
+          fi
           command -v xcbeautify || brew install xcbeautify
       - name: Generate Xcode project
-        run: xcodegen generate
+        run: |
+          xcodegen --version
+          if ! xcodegen generate; then
+            echo "::warning::Downloaded XcodeGen failed; using Homebrew's"
+            brew install xcodegen
+            "$(brew --prefix)/bin/xcodegen" generate
+          fi
       - name: Build for device (no code signing)
         run: |
           set -o pipefail
