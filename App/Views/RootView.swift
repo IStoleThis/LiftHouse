@@ -17,7 +17,7 @@ struct RootView: View {
 
 struct MainTabView: View {
     @EnvironmentObject private var store: AppStore
-    @State private var tab = 0
+    @State private var tab = LaunchOptions.initialTab
 
     var body: some View {
         TabView(selection: $tab) {

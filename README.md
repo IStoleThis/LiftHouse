@@ -4,6 +4,16 @@ Short home workouts that adapt to you, plus meal plans, a grocery list and a bud
 
 <img src="App/Assets.xcassets/AppIcon.appiconset/AppIcon.png" width="96" alt="LiftHouse icon">
 
+<p>
+<img src="https://raw.githubusercontent.com/IStoleThis/LiftHouse/screenshots/today.png" width="19%" alt="Today">
+<img src="https://raw.githubusercontent.com/IStoleThis/LiftHouse/screenshots/workout.png" width="19%" alt="Workout">
+<img src="https://raw.githubusercontent.com/IStoleThis/LiftHouse/screenshots/meals.png" width="19%" alt="Meals">
+<img src="https://raw.githubusercontent.com/IStoleThis/LiftHouse/screenshots/groceries.png" width="19%" alt="Groceries">
+<img src="https://raw.githubusercontent.com/IStoleThis/LiftHouse/screenshots/program.png" width="19%" alt="Program">
+</p>
+
+Screenshots are captured in the iOS Simulator by CI on every push (sample data).
+
 ## Install
 
 **AltStore source (auto-updates):** in AltStore, Browse > Sources > + and add
@@ -47,6 +57,7 @@ Everything builds on GitHub's runners:
 
 - `core-tests` (Ubuntu): validates the recipe data and runs the Swift unit tests for all the logic (program generator, progression, nutrition, meal planner, shopping list).
 - `ipa` (macOS): generates the Xcode project with XcodeGen and builds with code signing turned off, then zips `Payload/LiftHouse.app` into `LiftHouse.ipa`.
+- `screenshots` (macOS): builds for the iOS Simulator, launches the app (fresh install, then with sample data), fails if it crashes on launch, and pushes a screenshot of each screen to the `screenshots` branch.
 - `release` (main only): publishes the IPA and `altstore-source.json` as a GitHub release.
 
 Locally on Linux you can run `python3 scripts/validate_foods.py`, and `swift test` if you have a Swift toolchain.

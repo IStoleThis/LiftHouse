@@ -19,8 +19,11 @@ struct SlotTarget: Equatable {
 enum NutritionEngine {
     /// Mifflin-St Jeor BMR, an activity multiplier for TDEE, then a goal adjustment.
     static func targets(for profile: BodyProfile) -> NutritionTargets {
+        let weightKg = min(max(profile.weightKg, 35), 300)
+        let heightCm = min(max(profile.heightCm, 120), 230)
+        let age = min(max(profile.age, 18), 90)
         let sexConstant: Double = profile.sex == .male ? 5 : -161
-        let bmr = 10 * profile.weightKg + 6.25 * profile.heightCm - 5 * Double(profile.age) + sexConstant
+        let bmr = 10 * weightKg + 6.25 * heightCm - 5 * Double(age) + sexConstant
         let tdee = bmr * profile.activity.multiplier
 
         var calories: Double
@@ -37,8 +40,8 @@ enum NutritionEngine {
         calories = (calories / 10).rounded() * 10
 
         // Protein from a reference weight so very heavy users don't get an absurd target.
-        let heightM = profile.heightCm / 100
-        let referenceKg = min(profile.weightKg, 27 * heightM * heightM)
+        let heightM = heightCm / 100
+        let referenceKg = min(weightKg, 27 * heightM * heightM)
         let proteinPerKg = profile.goal == .cut ? 2.2 : 1.8
         let protein = (referenceKg * proteinPerKg).rounded()
 

@@ -24,12 +24,15 @@ def main() -> None:
     parser.add_argument("--repo", required=True, help="owner/name")
     parser.add_argument("--tag", required=True)
     parser.add_argument("--notes", default="Built automatically from the latest commit on main.")
+    parser.add_argument("--screenshots", action="store_true", help="link the CI screenshots branch")
     args = parser.parse_args()
 
     owner = args.repo.split("/")[0]
     raw = f"https://raw.githubusercontent.com/{args.repo}/main"
     icon = f"{raw}/App/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
     download = f"https://github.com/{args.repo}/releases/download/{args.tag}/LiftHouse.ipa"
+    shots_base = f"https://raw.githubusercontent.com/{args.repo}/screenshots"
+    screenshots = [f"{shots_base}/{name}.png" for name in ("today", "workout", "meals", "groceries", "program")] if args.screenshots else []
     description = (
         "Short home workouts built from your one-rep maxes, bodyweight reps and equipment, "
         "with a 4-week wave, automatic deloads and daily reminders. Plus calorie and protein "
@@ -54,7 +57,7 @@ def main() -> None:
                 "iconURL": icon,
                 "tintColor": "#F26B1D",
                 "category": "lifestyle",
-                "screenshots": [],
+                "screenshots": screenshots,
                 "versions": [
                     {
                         "version": args.version,

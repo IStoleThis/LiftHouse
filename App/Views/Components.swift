@@ -92,7 +92,7 @@ struct NumberField: View {
                 .focused($focused)
                 .onChange(of: text) { newValue in
                     let cleaned = newValue.replacingOccurrences(of: ",", with: ".")
-                    if let parsed = Double(cleaned) {
+                    if let parsed = Double(cleaned), parsed.isFinite {
                         value = parsed
                     } else if cleaned.isEmpty {
                         value = 0

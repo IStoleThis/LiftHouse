@@ -37,6 +37,60 @@ final class AppStore: ObservableObject {
             .debounce(for: .milliseconds(500), scheduler: RunLoop.main)
             .sink { [weak self] _ in self?.saveNow() }
             .store(in: &cancellables)
+        if LaunchOptions.isDemo && !state.onboarded {
+            seedDemo()
+        }
+    }
+
+    /// Sample data for the simulator screenshots in CI.
+    private func seedDemo() {
+        var demo = AppState()
+        demo.profile.name = "Alex"
+        demo.profile.age = 32
+        demo.profile.heightCm = Units.centimeters(feet: 5, inches: 10)
+        demo.profile.weightKg = Units.kilograms(fromDisplay: 186, .imperial)
+        demo.profile.goal = .cut
+        let maxes: [(Lift, Double)] = [(.squat, 245), (.bench, 185), (.deadlift, 295), (.overheadPress, 115), (.row, 155)]
+        for (lift, pounds) in maxes {
+            demo.strength.setOneRepMax(Units.kilograms(fromDisplay: pounds, .imperial), for: lift)
+        }
+        demo.strength.setReps(8, for: .pullUps)
+        demo.strength.setReps(30, for: .pushUps)
+        demo.strength.setReps(35, for: .sitUps)
+        demo.strength.setReps(50, for: .squats)
+        demo.household.adults = 1
+        demo.household.kids = 2
+        demo.household.weeklyBudget = 160
+        demo.schedule.remindersOn = false
+        demo.schedule.shoppingReminderOn = false
+        demo.program = ProgramEngine.startProgram(strength: demo.strength, bodyWeightKg: demo.profile.weightKg,
+                                                  equipment: demo.equipment)
+        let today = calendar.startOfDay(for: Date())
+        for (index, pounds) in [191.0, 190.2, 189.4, 188.6, 187.8, 186.8, 186.0].enumerated() {
+            let date = calendar.date(byAdding: .day, value: (index - 6) * 5, to: today) ?? today
+            demo.weightLog.append(WeightEntry(date: date, kg: Units.kilograms(fromDisplay: pounds, .imperial)))
+        }
+        demo.onboarded = true
+        state = demo
+        for daysAgo in [6, 4, 2] {
+            let planned = self.session(offset: 0)
+            var results: [SetResult] = []
+            for exercise in planned.allExercises {
+                for set in exercise.sets {
+                    let target = set.seconds ?? set.reps
+                    results.append(SetResult(setId: set.id, exerciseId: exercise.id, targetReps: target,
+                                             reps: set.isAmrap ? set.reps + 2 : target, weightKg: set.weightKg, completed: true))
+                }
+            }
+            let date = calendar.date(byAdding: .hour, value: 18, to: calendar.date(byAdding: .day, value: -daysAgo, to: today) ?? today) ?? today
+            let log = SessionLog(id: UUID(), date: date, durationSeconds: 1740, feedback: .good, session: planned, results: results)
+            var program = state.program
+            ProgramEngine.apply(log: log, to: &program, context: programContext)
+            state.program = program
+            state.logs.append(log)
+        }
+        ensureMealPlan(force: true)
+        saveNow()
     }
 
     // MARK: - Persistence
@@ -207,7 +261,11 @@ final class AppStore: ObservableObject {
         state.logs.append(log)
         let minutes = max(1, duration / 60)
         let line = "\(log.completedSets) of \(results.count) sets in \(minutes) min."
-        workoutSummary = WorkoutSummary(title: "\(session.name) done 💪", messages: [line] + messages)
+        let summary = WorkoutSummary(title: "\(session.name) done 💪", messages: [line] + messages)
+        // Wait for the workout screen to finish closing before showing the summary.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [weak self] in
+            self?.workoutSummary = summary
+        }
         rescheduleNotifications()
         saveNow()
     }

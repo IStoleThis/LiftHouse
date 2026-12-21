@@ -24,6 +24,11 @@ struct TodayView: View {
                 WorkoutPlayerView(session: session)
                     .environmentObject(store)
             }
+            .onAppear {
+                if LaunchOptions.openWorkout && activeSession == nil {
+                    activeSession = store.session()
+                }
+            }
             .alert(item: $store.workoutSummary) { summary in
                 Alert(title: Text(summary.title), message: Text(summary.messages.joined(separator: "\n\n")),
                       dismissButton: .default(Text("Nice")))
