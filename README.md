@@ -63,6 +63,8 @@ Locally on Linux you can run `python3 scripts/validate_foods.py`, and `swift tes
 
 To bump the version, change `APP_VERSION` in `.github/workflows/build.yml` (the build number is the Actions run number).
 
+If the iOS job is cancelled with "The job was not acquired by Runner", GitHub's Apple Silicon runners were busy. Re-run it, or run the workflow manually (Actions > Build > Run workflow) with `macos-15-intel`, or set a repository variable `MACOS_RUNNER` to make that the default.
+
 ## Project layout
 
 ```
