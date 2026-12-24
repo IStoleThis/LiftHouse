@@ -6,6 +6,7 @@ struct AppState: Codable, Equatable {
     var onboarded = false
     var units: UnitSystem = .imperial
     var profile = BodyProfile()
+    var trainingMode: TrainingMode = .strength
     var strength = StrengthProfile()
     var equipment = Equipment()
     var schedule = TrainingSchedule()
@@ -25,7 +26,7 @@ struct AppState: Codable, Equatable {
     init() {}
 
     enum CodingKeys: String, CodingKey {
-        case schemaVersion, onboarded, units, profile, strength, equipment, schedule, household
+        case schemaVersion, onboarded, units, profile, trainingMode, strength, equipment, schedule, household
         case priceOverrides, program, logs, weightLog, mealPlan
         case shoppingChecked, shoppingHave, stapleNeeds, recoveryDone
     }
@@ -38,6 +39,7 @@ struct AppState: Codable, Equatable {
         onboarded = (try? c.decode(Bool.self, forKey: .onboarded)) ?? false
         units = (try? c.decode(UnitSystem.self, forKey: .units)) ?? .imperial
         profile = (try? c.decode(BodyProfile.self, forKey: .profile)) ?? BodyProfile()
+        trainingMode = (try? c.decode(TrainingMode.self, forKey: .trainingMode)) ?? .strength
         strength = (try? c.decode(StrengthProfile.self, forKey: .strength)) ?? StrengthProfile()
         equipment = (try? c.decode(Equipment.self, forKey: .equipment)) ?? Equipment()
         schedule = (try? c.decode(TrainingSchedule.self, forKey: .schedule)) ?? TrainingSchedule()
