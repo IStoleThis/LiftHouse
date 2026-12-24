@@ -74,7 +74,7 @@ struct ProgramView: View {
             .confirmationDialog("Restart the program?", isPresented: $confirmRestart, titleVisibility: .visible) {
                 Button("Restart at week 1", role: .destructive) { store.restartProgram() }
             } message: {
-                Text("Training maxes reset to 90% of your saved maxes. Your workout history stays.")
+                Text("Your program progress resets. Your workout history stays.")
             }
         }
     }
