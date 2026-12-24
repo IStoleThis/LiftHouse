@@ -6,7 +6,7 @@ struct OnboardingView: View {
 
     private var titles: [String] {
         store.state.trainingMode == .calisthenics
-            ? ["Welcome", "About you", "Bodyweight", "Schedule", "Household"]
+            ? ["Welcome", "About you", "Bodyweight", "Equipment", "Schedule", "Household"]
             : ["Welcome", "About you", "Your lifts", "Bodyweight", "Equipment", "Schedule", "Household"]
     }
     private var lastStep: Int { titles.count - 1 }
@@ -38,6 +38,8 @@ struct OnboardingView: View {
                 Form { BodyweightSection(strength: $store.state.strength) }
                     .scrollDismissesKeyboard(.interactively)
             case 3:
+                Form { CalisthenicsEquipmentSection(equipment: $store.state.equipment) }
+            case 4:
                 Form { ScheduleSection(schedule: $store.state.schedule) }
             default:
                 Form {
