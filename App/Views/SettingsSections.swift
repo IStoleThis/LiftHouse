@@ -357,3 +357,18 @@ struct BudgetSection: View {
         }
     }
 }
+
+struct CalisthenicsEquipmentSection: View {
+    @Binding var equipment: Equipment
+
+    var body: some View {
+        Section {
+            Toggle("Pull-up bar", isOn: $equipment.pullUpBar)
+            Toggle("Gymnastic rings", isOn: $equipment.rings)
+        } header: {
+            Text("Bodyweight equipment")
+        } footer: {
+            Text("Both are optional. If you don't have them, LiftHouse uses floor-based alternatives. No weights are used in this mode.")
+        }
+    }
+}
