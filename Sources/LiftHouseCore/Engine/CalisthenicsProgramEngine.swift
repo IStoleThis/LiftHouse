@@ -55,9 +55,9 @@ enum CalisthenicsProgramEngine {
             let level = max(1, Int(program.workingMax[move.key] ?? 0))
             let rawTarget: Int
             switch move.key {
-            case "pushUps": target = max(move.reps, min(20, level / 3 + move.reps / 2))
-            case "pullUps": target = max(move.reps, min(12, level / 2 + move.reps / 2))
-            case "squats": target = max(move.reps, min(24, level / 3 + move.reps / 2))
+            case "pushUps": rawTarget = max(move.reps, min(20, level / 3 + move.reps / 2))
+            case "pullUps": rawTarget = max(move.reps, min(12, level / 2 + move.reps / 2))
+            case "squats": rawTarget = max(move.reps, min(24, level / 3 + move.reps / 2))
             default: rawTarget = move.reps
             }
             let target = max(1, Int((Double(rawTarget) * (position.week == 4 ? 0.7 : (program.lightenNext ? 0.85 : 1.0))).rounded()))
