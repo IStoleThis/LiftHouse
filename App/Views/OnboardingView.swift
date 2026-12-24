@@ -25,7 +25,7 @@ struct OnboardingView: View {
     @ViewBuilder private var content: some View {
         switch step {
         case 0:
-            WelcomeStep(units: $store.state.units)
+            WelcomeStep(units: $store.state.units, trainingMode: $store.state.trainingMode)
         case 1:
             Form { BodySection(profile: $store.state.profile, units: store.state.units) }
                 .scrollDismissesKeyboard(.interactively)
@@ -76,6 +76,7 @@ struct OnboardingView: View {
 
 private struct WelcomeStep: View {
     @Binding var units: UnitSystem
+    @Binding var trainingMode: TrainingMode
 
     var body: some View {
         ScrollView {
@@ -89,6 +90,13 @@ private struct WelcomeStep: View {
                 Text("Short home workouts that adapt to you, plus meal plans, a grocery list and a budget for your whole household.")
                     .font(.title3)
                     .foregroundStyle(.secondary)
+                Picker("Workout style", selection: $trainingMode) {
+                    ForEach(TrainingMode.allCases) { mode in
+                        Text(mode.title).tag(mode)
+                    }
+                }
+                .pickerStyle(.segmented)
+                Text(trainingMode.detail).font(.footnote).foregroundStyle(.secondary)
                 Picker("Units", selection: $units) {
                     ForEach(UnitSystem.allCases) { system in
                         Text(system.title).tag(system)
