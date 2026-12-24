@@ -1,5 +1,18 @@
 import Foundation
 
+enum TrainingMode: String, Codable, CaseIterable, Identifiable {
+    case strength
+    case calisthenics
+
+    var id: String { rawValue }
+    var title: String { self == .strength ? "Strength training" : "Calisthenics only" }
+    var detail: String {
+        self == .strength
+            ? "Barbell, dumbbell and bodyweight workouts."
+            : "Bodyweight exercises only. No barbells, dumbbells or weighted movements."
+    }
+}
+
 enum Sex: String, Codable, CaseIterable, Identifiable {
     case male
     case female
