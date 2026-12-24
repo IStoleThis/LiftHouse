@@ -138,7 +138,7 @@ final class AppStore: ObservableObject {
         let position = ProgramEngine.position(of: state.program, offset: offset, sessionsPerWeek: daysPerWeek)
         if state.trainingMode == .calisthenics {
             return CalisthenicsProgramEngine.makeSession(position: position, program: program,
-                                                         minutes: quick ? 15 : state.schedule.sessionMinutes,
+                                                         equipment: state.equipment, minutes: quick ? 15 : state.schedule.sessionMinutes,
                                                          quick: quick)
         }
         return ProgramEngine.makeSession(position: position, program: program, context: programContext, quick: quick)
