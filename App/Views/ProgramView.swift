@@ -13,6 +13,7 @@ struct ProgramView: View {
                         DayPlanRow(day: day)
                     }
                 }
+                if store.state.trainingMode == .strength {
                 Section {
                     ForEach(Lift.allCases.filter { $0 != .row }) { lift in
                         HStack {
@@ -41,6 +42,19 @@ struct ProgramView: View {
                     Text("Bodyweight levels")
                 } footer: {
                     Text("Every completed session nudges these up; exercises get harder automatically (negatives → pull-ups → weighted).")
+                }
+                } // strength-only training maxes
+                if store.state.trainingMode == .calisthenics {
+                    Section("Calisthenics progression") {
+                        ForEach(BodyweightTest.allCases) { test in
+                            HStack {
+                                Text(test.name)
+                                Spacer()
+                                Text("Level \(Int(store.state.program.working(test).rounded()))")
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
                 }
                 historySection
                 Section {
