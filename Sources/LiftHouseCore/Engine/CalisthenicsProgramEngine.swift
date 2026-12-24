@@ -34,22 +34,34 @@ enum CalisthenicsProgramEngine {
         ]
     ]
 
-    static func makeSession(position: ProgramPosition, program: ProgramState, minutes: Int, quick: Bool) -> PlannedSession {
+    static func makeSession(position: ProgramPosition, program: ProgramState, equipment: Equipment, minutes: Int, quick: Bool) -> PlannedSession {
         let day = position.sessionInWeek % plans.count
         let names = ["Full Body A", "Full Body B", "Full Body C"]
         let focuses = ["Push, pull, legs & core", "Shoulders, legs & core", "Technique & full-body volume"]
-        let moves = plans[day]
+        var moves = plans[day]
+        if !equipment.pullUpBar {
+            moves = moves.map { ["pull_up_negative", "scapular_pull_up"].contains($0.id)
+                ? Move(id: "superman", key: $0.key, reps: 10, seconds: nil, perSide: false) : $0 }
+        }
+        if !equipment.rings {
+            moves = moves.map { $0.id == "ring_row"
+                ? Move(id: equipment.pullUpBar ? "pull_up" : "superman", key: $0.key, reps: equipment.pullUpBar ? 3 : 10, seconds: nil, perSide: false) : $0 }
+        }
+        if (program.workingMax["pushUps"] ?? 0) < 10 {
+            moves = moves.map { $0.id == "push_up" ? Move(id: "incline_push_up", key: $0.key, reps: 8, seconds: nil, perSide: false) : $0 }
+        }
         var exercises: [PlannedExercise] = []
         for (index, move) in moves.enumerated() {
             let level = max(1, Int(program.workingMax[move.key] ?? 0))
-            let target: Int
+            let rawTarget: Int
             switch move.key {
             case "pushUps": target = max(move.reps, min(20, level / 3 + move.reps / 2))
             case "pullUps": target = max(move.reps, min(12, level / 2 + move.reps / 2))
             case "squats": target = max(move.reps, min(24, level / 3 + move.reps / 2))
-            default: target = move.reps
+            default: rawTarget = move.reps
             }
-            let count = quick ? 2 : 3
+            let target = max(1, Int((Double(rawTarget) * (position.week == 4 ? 0.7 : (program.lightenNext ? 0.85 : 1.0))).rounded()))
+            let count = quick ? 2 : (position.week == 4 ? 2 : 3)
             let info = ExerciseCatalog.info(move.id)
             let sets = (0..<count).map { setIndex in
                 PlannedSet(id: "c\(position.cycle)-w\(position.week)-s\(position.sessionInWeek)-e\(index)-s\(setIndex)",
