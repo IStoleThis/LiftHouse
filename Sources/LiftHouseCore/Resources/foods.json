@@ -1,207 +1,3113 @@
 {
   "pricesNote": "Default prices are U.S. averages: BLS average retail prices (Nov 2026) where BLS publishes the item, typical store prices otherwise. Edit them in Me > Grocery prices to match your store.",
   "ingredients": [
-    {"id": "chicken_breast", "name": "Chicken breast, boneless skinless", "aisle": "meat", "unit": "g", "per": 100, "kcal": 120, "p": 22.5, "c": 0, "f": 2.6, "packSize": 453.6, "packLabel": "lb", "price": 4.02, "byWeight": true},
-    {"id": "chicken_thigh", "name": "Chicken thighs, boneless skinless", "aisle": "meat", "unit": "g", "per": 100, "kcal": 121, "p": 19.7, "c": 0, "f": 4.1, "packSize": 453.6, "packLabel": "lb", "price": 3.29, "byWeight": true},
-    {"id": "ground_turkey", "name": "Ground turkey, 93% lean", "aisle": "meat", "unit": "g", "per": 100, "kcal": 150, "p": 18.7, "c": 0, "f": 8.3, "packSize": 453.6, "packLabel": "1 lb pack", "price": 5.49},
-    {"id": "ground_beef", "name": "Ground beef, 90% lean", "aisle": "meat", "unit": "g", "per": 100, "kcal": 176, "p": 20, "c": 0, "f": 10, "packSize": 453.6, "packLabel": "1 lb pack", "price": 8.32},
-    {"id": "pork_chop", "name": "Pork chops, boneless", "aisle": "meat", "unit": "g", "per": 100, "kcal": 143, "p": 21.2, "c": 0, "f": 5.7, "packSize": 453.6, "packLabel": "lb", "price": 4.63, "byWeight": true},
-    {"id": "deli_turkey", "name": "Deli turkey breast, sliced", "aisle": "meat", "unit": "g", "per": 100, "kcal": 104, "p": 17.5, "c": 4, "f": 1.7, "packSize": 255, "packLabel": "9 oz pack", "price": 4.49},
-    {"id": "salmon", "name": "Salmon fillets, frozen", "aisle": "frozen", "unit": "g", "per": 100, "kcal": 208, "p": 20.4, "c": 0, "f": 13.4, "packSize": 453.6, "packLabel": "1 lb bag", "price": 9.99},
-    {"id": "tilapia", "name": "Tilapia fillets, frozen", "aisle": "frozen", "unit": "g", "per": 100, "kcal": 96, "p": 20.1, "c": 0, "f": 1.7, "packSize": 453.6, "packLabel": "1 lb bag", "price": 5.49},
-    {"id": "tuna", "name": "Tuna in water, 5 oz can", "aisle": "pantry", "unit": "piece", "single": "can", "plural": "cans", "per": 1, "kcal": 125, "p": 27.5, "c": 0, "f": 1, "packSize": 1, "packLabel": "can", "price": 1.29},
-
-    {"id": "egg", "name": "Eggs, large", "aisle": "dairy", "unit": "piece", "single": "egg", "plural": "eggs", "per": 1, "kcal": 72, "p": 6.3, "c": 0.4, "f": 4.8, "packSize": 12, "packLabel": "dozen", "price": 2.30},
-    {"id": "egg_whites", "name": "Liquid egg whites", "aisle": "dairy", "unit": "g", "per": 100, "kcal": 52, "p": 10.9, "c": 0.7, "f": 0.2, "packSize": 454, "packLabel": "16 oz carton", "price": 3.49, "cup": 243},
-    {"id": "milk", "name": "Milk, 2%", "aisle": "dairy", "unit": "ml", "per": 100, "kcal": 50, "p": 3.3, "c": 4.8, "f": 2.0, "packSize": 3785, "packLabel": "gallon", "price": 4.19},
-    {"id": "greek_yogurt", "name": "Greek yogurt, plain nonfat", "aisle": "dairy", "unit": "g", "per": 100, "kcal": 59, "p": 10.3, "c": 3.6, "f": 0.4, "packSize": 907, "packLabel": "32 oz tub", "price": 5.49, "cup": 245},
-    {"id": "cottage_cheese", "name": "Cottage cheese, 2%", "aisle": "dairy", "unit": "g", "per": 100, "kcal": 84, "p": 11, "c": 4.3, "f": 2.3, "packSize": 680, "packLabel": "24 oz tub", "price": 3.99, "cup": 226},
-    {"id": "cheddar", "name": "Cheddar cheese, shredded", "aisle": "dairy", "unit": "g", "per": 100, "kcal": 403, "p": 23, "c": 2.1, "f": 33, "packSize": 227, "packLabel": "8 oz bag", "price": 2.89, "cup": 113},
-    {"id": "parmesan", "name": "Parmesan, grated", "aisle": "dairy", "unit": "g", "per": 100, "kcal": 420, "p": 28, "c": 14, "f": 28, "packSize": 227, "packLabel": "8 oz container", "price": 3.99, "cup": 80},
-    {"id": "butter", "name": "Butter", "aisle": "dairy", "unit": "g", "per": 100, "kcal": 717, "p": 0.9, "c": 0.1, "f": 81, "packSize": 454, "packLabel": "1 lb (4 sticks)", "price": 4.99, "cup": 227},
-
-    {"id": "bread", "name": "Whole wheat bread", "aisle": "bakery", "unit": "piece", "single": "slice", "plural": "slices", "per": 1, "kcal": 80, "p": 4, "c": 14, "f": 1.1, "packSize": 20, "packLabel": "loaf (20 slices)", "price": 2.79},
-    {"id": "tortilla", "name": "Flour tortillas, 10-inch", "aisle": "bakery", "unit": "piece", "single": "tortilla", "plural": "tortillas", "per": 1, "kcal": 210, "p": 5.5, "c": 35, "f": 5, "packSize": 8, "packLabel": "8-count pack", "price": 3.29},
-    {"id": "corn_tortilla", "name": "Corn tortillas", "aisle": "bakery", "unit": "piece", "single": "tortilla", "plural": "tortillas", "per": 1, "kcal": 57, "p": 1.5, "c": 11.6, "f": 0.7, "packSize": 30, "packLabel": "30-count pack", "price": 2.99},
-    {"id": "english_muffin", "name": "English muffins", "aisle": "bakery", "unit": "piece", "single": "muffin", "plural": "muffins", "per": 1, "kcal": 134, "p": 4.4, "c": 26, "f": 1, "packSize": 6, "packLabel": "6-count pack", "price": 2.99},
-
-    {"id": "rice", "name": "White rice, long grain (dry)", "aisle": "pantry", "unit": "g", "per": 100, "kcal": 365, "p": 7.1, "c": 80, "f": 0.7, "packSize": 907, "packLabel": "2 lb bag", "price": 2.23, "cup": 185},
-    {"id": "oats", "name": "Rolled oats", "aisle": "pantry", "unit": "g", "per": 100, "kcal": 379, "p": 13.2, "c": 67.7, "f": 6.5, "packSize": 1190, "packLabel": "42 oz canister", "price": 4.99, "cup": 80},
-    {"id": "spaghetti", "name": "Spaghetti", "aisle": "pantry", "unit": "g", "per": 100, "kcal": 371, "p": 13, "c": 75, "f": 1.5, "packSize": 454, "packLabel": "1 lb box", "price": 1.40},
-    {"id": "black_beans", "name": "Black beans, canned (drained)", "aisle": "pantry", "unit": "g", "per": 100, "kcal": 91, "p": 6, "c": 16.6, "f": 0.3, "packSize": 250, "packLabel": "15 oz can", "price": 0.99, "cup": 172},
-    {"id": "crushed_tomatoes", "name": "Crushed tomatoes", "aisle": "pantry", "unit": "g", "per": 100, "kcal": 32, "p": 1.6, "c": 7.3, "f": 0.3, "packSize": 794, "packLabel": "28 oz can", "price": 1.89, "cup": 245},
-    {"id": "marinara", "name": "Marinara sauce", "aisle": "pantry", "unit": "g", "per": 100, "kcal": 56, "p": 1.6, "c": 8, "f": 2, "packSize": 680, "packLabel": "24 oz jar", "price": 2.49, "cup": 250},
-    {"id": "salsa", "name": "Salsa", "aisle": "pantry", "unit": "g", "per": 100, "kcal": 36, "p": 1.5, "c": 7, "f": 0.2, "packSize": 454, "packLabel": "16 oz jar", "price": 2.79, "cup": 260},
-    {"id": "peanut_butter", "name": "Peanut butter", "aisle": "pantry", "unit": "g", "per": 100, "kcal": 588, "p": 25, "c": 20, "f": 50, "packSize": 454, "packLabel": "16 oz jar", "price": 2.99, "cup": 258},
-    {"id": "jam", "name": "Strawberry jam", "aisle": "pantry", "unit": "g", "per": 100, "kcal": 250, "p": 0.4, "c": 65, "f": 0.1, "packSize": 510, "packLabel": "18 oz jar", "price": 3.29, "cup": 320},
-    {"id": "whey", "name": "Whey protein powder", "aisle": "pantry", "unit": "g", "per": 100, "kcal": 400, "p": 78, "c": 10, "f": 6, "packSize": 907, "packLabel": "2 lb tub", "price": 32.99, "measure": {"name": "scoop", "plural": "scoops", "size": 30}},
-
-    {"id": "honey", "name": "Honey", "aisle": "staples", "unit": "g", "per": 100, "kcal": 304, "p": 0.3, "c": 82, "f": 0, "packSize": 340, "packLabel": "12 oz bottle", "price": 4.49, "staple": true, "cup": 340},
-    {"id": "olive_oil", "name": "Olive oil", "aisle": "staples", "unit": "ml", "per": 100, "kcal": 800, "p": 0, "c": 0, "f": 91, "packSize": 500, "packLabel": "16.9 oz bottle", "price": 6.99, "staple": true},
-    {"id": "soy_sauce", "name": "Soy sauce, low sodium", "aisle": "staples", "unit": "ml", "per": 100, "kcal": 53, "p": 8, "c": 5, "f": 0.6, "packSize": 296, "packLabel": "10 oz bottle", "price": 2.49, "staple": true},
-    {"id": "lemon_juice", "name": "Lemon juice", "aisle": "staples", "unit": "ml", "per": 100, "kcal": 22, "p": 0.4, "c": 6.9, "f": 0.2, "packSize": 443, "packLabel": "15 oz bottle", "price": 2.49, "staple": true},
-    {"id": "mustard", "name": "Mustard", "aisle": "staples", "unit": "tsp", "per": 1, "kcal": 3, "p": 0.2, "c": 0.3, "f": 0.2, "packSize": 80, "packLabel": "14 oz bottle", "price": 1.49, "staple": true},
-    {"id": "salt", "name": "Salt", "aisle": "staples", "unit": "tsp", "per": 1, "kcal": 0, "p": 0, "c": 0, "f": 0, "packSize": 120, "packLabel": "26 oz canister", "price": 1.29, "staple": true},
-    {"id": "pepper", "name": "Black pepper", "aisle": "staples", "unit": "tsp", "per": 1, "kcal": 0, "p": 0, "c": 0, "f": 0, "packSize": 40, "packLabel": "3 oz tin", "price": 3.49, "staple": true},
-    {"id": "garlic_powder", "name": "Garlic powder", "aisle": "staples", "unit": "tsp", "per": 1, "kcal": 0, "p": 0, "c": 0, "f": 0, "packSize": 30, "packLabel": "3 oz jar", "price": 2.99, "staple": true},
-    {"id": "chili_powder", "name": "Chili powder", "aisle": "staples", "unit": "tsp", "per": 1, "kcal": 0, "p": 0, "c": 0, "f": 0, "packSize": 30, "packLabel": "2.5 oz jar", "price": 2.49, "staple": true},
-    {"id": "cumin", "name": "Ground cumin", "aisle": "staples", "unit": "tsp", "per": 1, "kcal": 0, "p": 0, "c": 0, "f": 0, "packSize": 30, "packLabel": "2 oz jar", "price": 2.99, "staple": true},
-    {"id": "paprika", "name": "Paprika", "aisle": "staples", "unit": "tsp", "per": 1, "kcal": 0, "p": 0, "c": 0, "f": 0, "packSize": 30, "packLabel": "2.5 oz jar", "price": 2.49, "staple": true},
-    {"id": "italian_seasoning", "name": "Italian seasoning", "aisle": "staples", "unit": "tsp", "per": 1, "kcal": 0, "p": 0, "c": 0, "f": 0, "packSize": 40, "packLabel": "1 oz jar", "price": 2.49, "staple": true},
-
-    {"id": "banana", "name": "Bananas", "aisle": "produce", "unit": "piece", "single": "banana", "plural": "bananas", "per": 1, "kcal": 105, "p": 1.3, "c": 27, "f": 0.4, "packSize": 1, "packLabel": "each", "price": 0.27},
-    {"id": "apple", "name": "Apples", "aisle": "produce", "unit": "piece", "single": "apple", "plural": "apples", "per": 1, "kcal": 95, "p": 0.5, "c": 25, "f": 0.3, "packSize": 1, "packLabel": "each", "price": 0.75},
-    {"id": "spinach", "name": "Baby spinach", "aisle": "produce", "unit": "g", "per": 100, "kcal": 23, "p": 2.9, "c": 3.6, "f": 0.4, "packSize": 284, "packLabel": "10 oz bag", "price": 3.99, "cup": 30},
-    {"id": "romaine", "name": "Romaine hearts", "aisle": "produce", "unit": "g", "per": 100, "kcal": 17, "p": 1.2, "c": 3.3, "f": 0.3, "packSize": 567, "packLabel": "3-count pack", "price": 3.99, "cup": 47},
-    {"id": "tomato", "name": "Tomatoes", "aisle": "produce", "unit": "g", "per": 100, "kcal": 18, "p": 0.9, "c": 3.9, "f": 0.2, "packSize": 453.6, "packLabel": "lb", "price": 2.53, "byWeight": true, "cup": 180},
-    {"id": "bell_pepper", "name": "Bell peppers", "aisle": "produce", "unit": "piece", "single": "pepper", "plural": "peppers", "per": 1, "kcal": 39, "p": 1.5, "c": 9, "f": 0.4, "packSize": 1, "packLabel": "each", "price": 1.19},
-    {"id": "onion", "name": "Yellow onions", "aisle": "produce", "unit": "piece", "single": "onion", "plural": "onions", "per": 1, "kcal": 60, "p": 1.7, "c": 14, "f": 0.2, "packSize": 1, "packLabel": "each", "price": 0.60},
-    {"id": "potato", "name": "Russet potatoes", "aisle": "produce", "unit": "g", "per": 100, "kcal": 77, "p": 2, "c": 17.5, "f": 0.1, "packSize": 2268, "packLabel": "5 lb bag", "price": 4.79},
-    {"id": "carrots", "name": "Baby carrots", "aisle": "produce", "unit": "g", "per": 100, "kcal": 35, "p": 0.6, "c": 8.2, "f": 0.1, "packSize": 454, "packLabel": "1 lb bag", "price": 1.49, "cup": 128},
-
-    {"id": "frozen_berries", "name": "Frozen mixed berries", "aisle": "frozen", "unit": "g", "per": 100, "kcal": 50, "p": 0.7, "c": 12, "f": 0.3, "packSize": 454, "packLabel": "16 oz bag", "price": 3.99, "cup": 140},
-    {"id": "frozen_broccoli", "name": "Frozen broccoli florets", "aisle": "frozen", "unit": "g", "per": 100, "kcal": 28, "p": 2.8, "c": 5.4, "f": 0.3, "packSize": 340, "packLabel": "12 oz bag", "price": 1.69, "cup": 90},
-    {"id": "frozen_green_beans", "name": "Frozen green beans", "aisle": "frozen", "unit": "g", "per": 100, "kcal": 31, "p": 1.8, "c": 7, "f": 0.1, "packSize": 340, "packLabel": "12 oz bag", "price": 1.49, "cup": 110},
-    {"id": "frozen_mixed_veg", "name": "Frozen mixed vegetables", "aisle": "frozen", "unit": "g", "per": 100, "kcal": 64, "p": 2.9, "c": 13.5, "f": 0.5, "packSize": 340, "packLabel": "12 oz bag", "price": 1.49, "cup": 135},
-    {"id": "frozen_corn", "name": "Frozen corn", "aisle": "frozen", "unit": "g", "per": 100, "kcal": 88, "p": 3.3, "c": 20.7, "f": 0.8, "packSize": 340, "packLabel": "12 oz bag", "price": 1.49, "cup": 145}
+    {
+      "id": "chicken_breast",
+      "name": "Chicken breast, boneless skinless",
+      "aisle": "meat",
+      "unit": "g",
+      "per": 100,
+      "kcal": 120,
+      "p": 22.5,
+      "c": 0,
+      "f": 2.6,
+      "packSize": 453.6,
+      "packLabel": "lb",
+      "price": 4.02,
+      "byWeight": true
+    },
+    {
+      "id": "chicken_thigh",
+      "name": "Chicken thighs, boneless skinless",
+      "aisle": "meat",
+      "unit": "g",
+      "per": 100,
+      "kcal": 121,
+      "p": 19.7,
+      "c": 0,
+      "f": 4.1,
+      "packSize": 453.6,
+      "packLabel": "lb",
+      "price": 3.29,
+      "byWeight": true
+    },
+    {
+      "id": "ground_turkey",
+      "name": "Ground turkey, 93% lean",
+      "aisle": "meat",
+      "unit": "g",
+      "per": 100,
+      "kcal": 150,
+      "p": 18.7,
+      "c": 0,
+      "f": 8.3,
+      "packSize": 453.6,
+      "packLabel": "1 lb pack",
+      "price": 5.49
+    },
+    {
+      "id": "ground_beef",
+      "name": "Ground beef, 90% lean",
+      "aisle": "meat",
+      "unit": "g",
+      "per": 100,
+      "kcal": 176,
+      "p": 20,
+      "c": 0,
+      "f": 10,
+      "packSize": 453.6,
+      "packLabel": "1 lb pack",
+      "price": 8.32
+    },
+    {
+      "id": "pork_chop",
+      "name": "Pork chops, boneless",
+      "aisle": "meat",
+      "unit": "g",
+      "per": 100,
+      "kcal": 143,
+      "p": 21.2,
+      "c": 0,
+      "f": 5.7,
+      "packSize": 453.6,
+      "packLabel": "lb",
+      "price": 4.63,
+      "byWeight": true
+    },
+    {
+      "id": "deli_turkey",
+      "name": "Deli turkey breast, sliced",
+      "aisle": "meat",
+      "unit": "g",
+      "per": 100,
+      "kcal": 104,
+      "p": 17.5,
+      "c": 4,
+      "f": 1.7,
+      "packSize": 255,
+      "packLabel": "9 oz pack",
+      "price": 4.49
+    },
+    {
+      "id": "salmon",
+      "name": "Salmon fillets, frozen",
+      "aisle": "frozen",
+      "unit": "g",
+      "per": 100,
+      "kcal": 208,
+      "p": 20.4,
+      "c": 0,
+      "f": 13.4,
+      "packSize": 453.6,
+      "packLabel": "1 lb bag",
+      "price": 9.99
+    },
+    {
+      "id": "tilapia",
+      "name": "Tilapia fillets, frozen",
+      "aisle": "frozen",
+      "unit": "g",
+      "per": 100,
+      "kcal": 96,
+      "p": 20.1,
+      "c": 0,
+      "f": 1.7,
+      "packSize": 453.6,
+      "packLabel": "1 lb bag",
+      "price": 5.49
+    },
+    {
+      "id": "tuna",
+      "name": "Tuna in water, 5 oz can",
+      "aisle": "pantry",
+      "unit": "piece",
+      "single": "can",
+      "plural": "cans",
+      "per": 1,
+      "kcal": 125,
+      "p": 27.5,
+      "c": 0,
+      "f": 1,
+      "packSize": 1,
+      "packLabel": "can",
+      "price": 1.29
+    },
+    {
+      "id": "egg",
+      "name": "Eggs, large",
+      "aisle": "dairy",
+      "unit": "piece",
+      "single": "egg",
+      "plural": "eggs",
+      "per": 1,
+      "kcal": 72,
+      "p": 6.3,
+      "c": 0.4,
+      "f": 4.8,
+      "packSize": 12,
+      "packLabel": "dozen",
+      "price": 2.3
+    },
+    {
+      "id": "egg_whites",
+      "name": "Liquid egg whites",
+      "aisle": "dairy",
+      "unit": "g",
+      "per": 100,
+      "kcal": 52,
+      "p": 10.9,
+      "c": 0.7,
+      "f": 0.2,
+      "packSize": 454,
+      "packLabel": "16 oz carton",
+      "price": 3.49,
+      "cup": 243
+    },
+    {
+      "id": "milk",
+      "name": "Milk, 2%",
+      "aisle": "dairy",
+      "unit": "ml",
+      "per": 100,
+      "kcal": 50,
+      "p": 3.3,
+      "c": 4.8,
+      "f": 2,
+      "packSize": 3785,
+      "packLabel": "gallon",
+      "price": 4.19
+    },
+    {
+      "id": "greek_yogurt",
+      "name": "Greek yogurt, plain nonfat",
+      "aisle": "dairy",
+      "unit": "g",
+      "per": 100,
+      "kcal": 59,
+      "p": 10.3,
+      "c": 3.6,
+      "f": 0.4,
+      "packSize": 907,
+      "packLabel": "32 oz tub",
+      "price": 5.49,
+      "cup": 245
+    },
+    {
+      "id": "cottage_cheese",
+      "name": "Cottage cheese, 2%",
+      "aisle": "dairy",
+      "unit": "g",
+      "per": 100,
+      "kcal": 84,
+      "p": 11,
+      "c": 4.3,
+      "f": 2.3,
+      "packSize": 680,
+      "packLabel": "24 oz tub",
+      "price": 3.99,
+      "cup": 226
+    },
+    {
+      "id": "cheddar",
+      "name": "Cheddar cheese, shredded",
+      "aisle": "dairy",
+      "unit": "g",
+      "per": 100,
+      "kcal": 403,
+      "p": 23,
+      "c": 2.1,
+      "f": 33,
+      "packSize": 227,
+      "packLabel": "8 oz bag",
+      "price": 2.89,
+      "cup": 113
+    },
+    {
+      "id": "parmesan",
+      "name": "Parmesan, grated",
+      "aisle": "dairy",
+      "unit": "g",
+      "per": 100,
+      "kcal": 420,
+      "p": 28,
+      "c": 14,
+      "f": 28,
+      "packSize": 227,
+      "packLabel": "8 oz container",
+      "price": 3.99,
+      "cup": 80
+    },
+    {
+      "id": "butter",
+      "name": "Butter",
+      "aisle": "dairy",
+      "unit": "g",
+      "per": 100,
+      "kcal": 717,
+      "p": 0.9,
+      "c": 0.1,
+      "f": 81,
+      "packSize": 454,
+      "packLabel": "1 lb (4 sticks)",
+      "price": 4.99,
+      "cup": 227
+    },
+    {
+      "id": "bread",
+      "name": "Whole wheat bread",
+      "aisle": "bakery",
+      "unit": "piece",
+      "single": "slice",
+      "plural": "slices",
+      "per": 1,
+      "kcal": 80,
+      "p": 4,
+      "c": 14,
+      "f": 1.1,
+      "packSize": 20,
+      "packLabel": "loaf (20 slices)",
+      "price": 2.79
+    },
+    {
+      "id": "tortilla",
+      "name": "Flour tortillas, 10-inch",
+      "aisle": "bakery",
+      "unit": "piece",
+      "single": "tortilla",
+      "plural": "tortillas",
+      "per": 1,
+      "kcal": 210,
+      "p": 5.5,
+      "c": 35,
+      "f": 5,
+      "packSize": 8,
+      "packLabel": "8-count pack",
+      "price": 3.29
+    },
+    {
+      "id": "corn_tortilla",
+      "name": "Corn tortillas",
+      "aisle": "bakery",
+      "unit": "piece",
+      "single": "tortilla",
+      "plural": "tortillas",
+      "per": 1,
+      "kcal": 57,
+      "p": 1.5,
+      "c": 11.6,
+      "f": 0.7,
+      "packSize": 30,
+      "packLabel": "30-count pack",
+      "price": 2.99
+    },
+    {
+      "id": "english_muffin",
+      "name": "English muffins",
+      "aisle": "bakery",
+      "unit": "piece",
+      "single": "muffin",
+      "plural": "muffins",
+      "per": 1,
+      "kcal": 134,
+      "p": 4.4,
+      "c": 26,
+      "f": 1,
+      "packSize": 6,
+      "packLabel": "6-count pack",
+      "price": 2.99
+    },
+    {
+      "id": "rice",
+      "name": "White rice, long grain (dry)",
+      "aisle": "pantry",
+      "unit": "g",
+      "per": 100,
+      "kcal": 365,
+      "p": 7.1,
+      "c": 80,
+      "f": 0.7,
+      "packSize": 907,
+      "packLabel": "2 lb bag",
+      "price": 2.23,
+      "cup": 185
+    },
+    {
+      "id": "oats",
+      "name": "Rolled oats",
+      "aisle": "pantry",
+      "unit": "g",
+      "per": 100,
+      "kcal": 379,
+      "p": 13.2,
+      "c": 67.7,
+      "f": 6.5,
+      "packSize": 1190,
+      "packLabel": "42 oz canister",
+      "price": 4.99,
+      "cup": 80
+    },
+    {
+      "id": "spaghetti",
+      "name": "Spaghetti",
+      "aisle": "pantry",
+      "unit": "g",
+      "per": 100,
+      "kcal": 371,
+      "p": 13,
+      "c": 75,
+      "f": 1.5,
+      "packSize": 454,
+      "packLabel": "1 lb box",
+      "price": 1.4
+    },
+    {
+      "id": "black_beans",
+      "name": "Black beans, canned (drained)",
+      "aisle": "pantry",
+      "unit": "g",
+      "per": 100,
+      "kcal": 91,
+      "p": 6,
+      "c": 16.6,
+      "f": 0.3,
+      "packSize": 250,
+      "packLabel": "15 oz can",
+      "price": 0.99,
+      "cup": 172
+    },
+    {
+      "id": "crushed_tomatoes",
+      "name": "Crushed tomatoes",
+      "aisle": "pantry",
+      "unit": "g",
+      "per": 100,
+      "kcal": 32,
+      "p": 1.6,
+      "c": 7.3,
+      "f": 0.3,
+      "packSize": 794,
+      "packLabel": "28 oz can",
+      "price": 1.89,
+      "cup": 245
+    },
+    {
+      "id": "marinara",
+      "name": "Marinara sauce",
+      "aisle": "pantry",
+      "unit": "g",
+      "per": 100,
+      "kcal": 56,
+      "p": 1.6,
+      "c": 8,
+      "f": 2,
+      "packSize": 680,
+      "packLabel": "24 oz jar",
+      "price": 2.49,
+      "cup": 250
+    },
+    {
+      "id": "salsa",
+      "name": "Salsa",
+      "aisle": "pantry",
+      "unit": "g",
+      "per": 100,
+      "kcal": 36,
+      "p": 1.5,
+      "c": 7,
+      "f": 0.2,
+      "packSize": 454,
+      "packLabel": "16 oz jar",
+      "price": 2.79,
+      "cup": 260
+    },
+    {
+      "id": "peanut_butter",
+      "name": "Peanut butter",
+      "aisle": "pantry",
+      "unit": "g",
+      "per": 100,
+      "kcal": 588,
+      "p": 25,
+      "c": 20,
+      "f": 50,
+      "packSize": 454,
+      "packLabel": "16 oz jar",
+      "price": 2.99,
+      "cup": 258
+    },
+    {
+      "id": "jam",
+      "name": "Strawberry jam",
+      "aisle": "pantry",
+      "unit": "g",
+      "per": 100,
+      "kcal": 250,
+      "p": 0.4,
+      "c": 65,
+      "f": 0.1,
+      "packSize": 510,
+      "packLabel": "18 oz jar",
+      "price": 3.29,
+      "cup": 320
+    },
+    {
+      "id": "whey",
+      "name": "Whey protein powder",
+      "aisle": "pantry",
+      "unit": "g",
+      "per": 100,
+      "kcal": 400,
+      "p": 78,
+      "c": 10,
+      "f": 6,
+      "packSize": 907,
+      "packLabel": "2 lb tub",
+      "price": 32.99,
+      "measure": {
+        "name": "scoop",
+        "plural": "scoops",
+        "size": 30
+      }
+    },
+    {
+      "id": "honey",
+      "name": "Honey",
+      "aisle": "staples",
+      "unit": "g",
+      "per": 100,
+      "kcal": 304,
+      "p": 0.3,
+      "c": 82,
+      "f": 0,
+      "packSize": 340,
+      "packLabel": "12 oz bottle",
+      "price": 4.49,
+      "staple": true,
+      "cup": 340
+    },
+    {
+      "id": "olive_oil",
+      "name": "Olive oil",
+      "aisle": "staples",
+      "unit": "ml",
+      "per": 100,
+      "kcal": 800,
+      "p": 0,
+      "c": 0,
+      "f": 91,
+      "packSize": 500,
+      "packLabel": "16.9 oz bottle",
+      "price": 6.99,
+      "staple": true
+    },
+    {
+      "id": "soy_sauce",
+      "name": "Soy sauce, low sodium",
+      "aisle": "staples",
+      "unit": "ml",
+      "per": 100,
+      "kcal": 53,
+      "p": 8,
+      "c": 5,
+      "f": 0.6,
+      "packSize": 296,
+      "packLabel": "10 oz bottle",
+      "price": 2.49,
+      "staple": true
+    },
+    {
+      "id": "lemon_juice",
+      "name": "Lemon juice",
+      "aisle": "staples",
+      "unit": "ml",
+      "per": 100,
+      "kcal": 22,
+      "p": 0.4,
+      "c": 6.9,
+      "f": 0.2,
+      "packSize": 443,
+      "packLabel": "15 oz bottle",
+      "price": 2.49,
+      "staple": true
+    },
+    {
+      "id": "mustard",
+      "name": "Mustard",
+      "aisle": "staples",
+      "unit": "tsp",
+      "per": 1,
+      "kcal": 3,
+      "p": 0.2,
+      "c": 0.3,
+      "f": 0.2,
+      "packSize": 80,
+      "packLabel": "14 oz bottle",
+      "price": 1.49,
+      "staple": true
+    },
+    {
+      "id": "salt",
+      "name": "Salt",
+      "aisle": "staples",
+      "unit": "tsp",
+      "per": 1,
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0,
+      "packSize": 120,
+      "packLabel": "26 oz canister",
+      "price": 1.29,
+      "staple": true
+    },
+    {
+      "id": "pepper",
+      "name": "Black pepper",
+      "aisle": "staples",
+      "unit": "tsp",
+      "per": 1,
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0,
+      "packSize": 40,
+      "packLabel": "3 oz tin",
+      "price": 3.49,
+      "staple": true
+    },
+    {
+      "id": "garlic_powder",
+      "name": "Garlic powder",
+      "aisle": "staples",
+      "unit": "tsp",
+      "per": 1,
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0,
+      "packSize": 30,
+      "packLabel": "3 oz jar",
+      "price": 2.99,
+      "staple": true
+    },
+    {
+      "id": "chili_powder",
+      "name": "Chili powder",
+      "aisle": "staples",
+      "unit": "tsp",
+      "per": 1,
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0,
+      "packSize": 30,
+      "packLabel": "2.5 oz jar",
+      "price": 2.49,
+      "staple": true
+    },
+    {
+      "id": "cumin",
+      "name": "Ground cumin",
+      "aisle": "staples",
+      "unit": "tsp",
+      "per": 1,
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0,
+      "packSize": 30,
+      "packLabel": "2 oz jar",
+      "price": 2.99,
+      "staple": true
+    },
+    {
+      "id": "paprika",
+      "name": "Paprika",
+      "aisle": "staples",
+      "unit": "tsp",
+      "per": 1,
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0,
+      "packSize": 30,
+      "packLabel": "2.5 oz jar",
+      "price": 2.49,
+      "staple": true
+    },
+    {
+      "id": "italian_seasoning",
+      "name": "Italian seasoning",
+      "aisle": "staples",
+      "unit": "tsp",
+      "per": 1,
+      "kcal": 0,
+      "p": 0,
+      "c": 0,
+      "f": 0,
+      "packSize": 40,
+      "packLabel": "1 oz jar",
+      "price": 2.49,
+      "staple": true
+    },
+    {
+      "id": "banana",
+      "name": "Bananas",
+      "aisle": "produce",
+      "unit": "piece",
+      "single": "banana",
+      "plural": "bananas",
+      "per": 1,
+      "kcal": 105,
+      "p": 1.3,
+      "c": 27,
+      "f": 0.4,
+      "packSize": 1,
+      "packLabel": "each",
+      "price": 0.27
+    },
+    {
+      "id": "apple",
+      "name": "Apples",
+      "aisle": "produce",
+      "unit": "piece",
+      "single": "apple",
+      "plural": "apples",
+      "per": 1,
+      "kcal": 95,
+      "p": 0.5,
+      "c": 25,
+      "f": 0.3,
+      "packSize": 1,
+      "packLabel": "each",
+      "price": 0.75
+    },
+    {
+      "id": "spinach",
+      "name": "Baby spinach",
+      "aisle": "produce",
+      "unit": "g",
+      "per": 100,
+      "kcal": 23,
+      "p": 2.9,
+      "c": 3.6,
+      "f": 0.4,
+      "packSize": 284,
+      "packLabel": "10 oz bag",
+      "price": 3.99,
+      "cup": 30
+    },
+    {
+      "id": "romaine",
+      "name": "Romaine hearts",
+      "aisle": "produce",
+      "unit": "g",
+      "per": 100,
+      "kcal": 17,
+      "p": 1.2,
+      "c": 3.3,
+      "f": 0.3,
+      "packSize": 567,
+      "packLabel": "3-count pack",
+      "price": 3.99,
+      "cup": 47
+    },
+    {
+      "id": "tomato",
+      "name": "Tomatoes",
+      "aisle": "produce",
+      "unit": "g",
+      "per": 100,
+      "kcal": 18,
+      "p": 0.9,
+      "c": 3.9,
+      "f": 0.2,
+      "packSize": 453.6,
+      "packLabel": "lb",
+      "price": 2.53,
+      "byWeight": true,
+      "cup": 180
+    },
+    {
+      "id": "bell_pepper",
+      "name": "Bell peppers",
+      "aisle": "produce",
+      "unit": "piece",
+      "single": "pepper",
+      "plural": "peppers",
+      "per": 1,
+      "kcal": 39,
+      "p": 1.5,
+      "c": 9,
+      "f": 0.4,
+      "packSize": 1,
+      "packLabel": "each",
+      "price": 1.19
+    },
+    {
+      "id": "onion",
+      "name": "Yellow onions",
+      "aisle": "produce",
+      "unit": "piece",
+      "single": "onion",
+      "plural": "onions",
+      "per": 1,
+      "kcal": 60,
+      "p": 1.7,
+      "c": 14,
+      "f": 0.2,
+      "packSize": 1,
+      "packLabel": "each",
+      "price": 0.6
+    },
+    {
+      "id": "potato",
+      "name": "Russet potatoes",
+      "aisle": "produce",
+      "unit": "g",
+      "per": 100,
+      "kcal": 77,
+      "p": 2,
+      "c": 17.5,
+      "f": 0.1,
+      "packSize": 2268,
+      "packLabel": "5 lb bag",
+      "price": 4.79
+    },
+    {
+      "id": "carrots",
+      "name": "Baby carrots",
+      "aisle": "produce",
+      "unit": "g",
+      "per": 100,
+      "kcal": 35,
+      "p": 0.6,
+      "c": 8.2,
+      "f": 0.1,
+      "packSize": 454,
+      "packLabel": "1 lb bag",
+      "price": 1.49,
+      "cup": 128
+    },
+    {
+      "id": "frozen_berries",
+      "name": "Frozen mixed berries",
+      "aisle": "frozen",
+      "unit": "g",
+      "per": 100,
+      "kcal": 50,
+      "p": 0.7,
+      "c": 12,
+      "f": 0.3,
+      "packSize": 454,
+      "packLabel": "16 oz bag",
+      "price": 3.99,
+      "cup": 140
+    },
+    {
+      "id": "frozen_broccoli",
+      "name": "Frozen broccoli florets",
+      "aisle": "frozen",
+      "unit": "g",
+      "per": 100,
+      "kcal": 28,
+      "p": 2.8,
+      "c": 5.4,
+      "f": 0.3,
+      "packSize": 340,
+      "packLabel": "12 oz bag",
+      "price": 1.69,
+      "cup": 90
+    },
+    {
+      "id": "frozen_green_beans",
+      "name": "Frozen green beans",
+      "aisle": "frozen",
+      "unit": "g",
+      "per": 100,
+      "kcal": 31,
+      "p": 1.8,
+      "c": 7,
+      "f": 0.1,
+      "packSize": 340,
+      "packLabel": "12 oz bag",
+      "price": 1.49,
+      "cup": 110
+    },
+    {
+      "id": "frozen_mixed_veg",
+      "name": "Frozen mixed vegetables",
+      "aisle": "frozen",
+      "unit": "g",
+      "per": 100,
+      "kcal": 64,
+      "p": 2.9,
+      "c": 13.5,
+      "f": 0.5,
+      "packSize": 340,
+      "packLabel": "12 oz bag",
+      "price": 1.49,
+      "cup": 135
+    },
+    {
+      "id": "frozen_corn",
+      "name": "Frozen corn",
+      "aisle": "frozen",
+      "unit": "g",
+      "per": 100,
+      "kcal": 88,
+      "p": 3.3,
+      "c": 20.7,
+      "f": 0.8,
+      "packSize": 340,
+      "packLabel": "12 oz bag",
+      "price": 1.49,
+      "cup": 145
+    }
   ],
-
   "recipes": [
-    {"id": "eggs_toast_banana", "name": "Scrambled Eggs, Toast & Banana", "slots": ["breakfast"], "goals": ["maintain", "bulk"], "tags": ["quick", "budget", "kid-friendly"], "minutes": 10,
-     "items": [{"id": "egg", "qty": 3}, {"id": "bread", "qty": 2}, {"id": "butter", "qty": 5}, {"id": "banana", "qty": 1}, {"id": "salt", "qty": 0.125}, {"id": "pepper", "qty": 0.125}],
-     "steps": ["Whisk the eggs with salt and pepper.", "Melt the butter in a nonstick pan over medium-low heat. Add the eggs and stir slowly until just set, 2-3 minutes.", "Toast the bread and serve with the banana."]},
-
-    {"id": "yogurt_berry_bowl", "name": "Greek Yogurt Berry Bowl", "slots": ["breakfast"], "goals": ["cut", "maintain"], "tags": ["quick", "no-cook"], "minutes": 5,
-     "items": [{"id": "greek_yogurt", "qty": 250}, {"id": "frozen_berries", "qty": 100}, {"id": "oats", "qty": 30}, {"id": "honey", "qty": 10}],
-     "steps": ["Spoon the yogurt into a bowl.", "Top with the berries (microwave them 30 seconds to thaw if you like) and the oats.", "Drizzle with honey."],
-     "tip": "Assemble the night before: the berries thaw and the oats soften."},
-
-    {"id": "overnight_protein_oats", "name": "Overnight Protein Oats", "slots": ["breakfast"], "goals": ["maintain", "bulk"], "tags": ["meal-prep", "no-cook"], "minutes": 5,
-     "items": [{"id": "oats", "qty": 60}, {"id": "milk", "qty": 240}, {"id": "whey", "qty": 30}, {"id": "peanut_butter", "qty": 16}, {"id": "banana", "qty": 0.5}],
-     "steps": ["In a jar, stir the oats, protein powder and milk until smooth.", "Swirl in the peanut butter and top with sliced banana.", "Cover and refrigerate overnight. Eat cold or microwave 1-2 minutes."],
-     "tip": "Make 3-4 jars at once. Kids' jars can skip the protein powder."},
-
-    {"id": "breakfast_burritos", "name": "Freezer Breakfast Burritos", "slots": ["breakfast"], "goals": ["maintain", "bulk"], "tags": ["meal-prep", "kid-friendly"], "minutes": 25,
-     "items": [{"id": "tortilla", "qty": 1}, {"id": "egg", "qty": 2}, {"id": "egg_whites", "qty": 100}, {"id": "cheddar", "qty": 20}, {"id": "black_beans", "qty": 40}, {"id": "salsa", "qty": 30}, {"id": "spinach", "qty": 20}, {"id": "chili_powder", "qty": 0.25}, {"id": "salt", "qty": 0.125}],
-     "steps": ["Scramble the eggs and egg whites with the spinach and chili powder over medium heat until set.", "Warm the beans.", "Fill each tortilla with eggs, beans, cheese and salsa, then roll tightly.", "Eat now, or wrap in foil and freeze. Reheat (unwrapped, in a paper towel) about 2 minutes in the microwave."]},
-
-    {"id": "protein_pancakes", "name": "Banana Oat Protein Pancakes", "slots": ["breakfast"], "goals": ["maintain", "bulk"], "tags": ["kid-friendly"], "minutes": 20,
-     "items": [{"id": "oats", "qty": 50}, {"id": "egg", "qty": 2}, {"id": "cottage_cheese", "qty": 100}, {"id": "banana", "qty": 1}, {"id": "honey", "qty": 10}, {"id": "butter", "qty": 3}],
-     "steps": ["Blend the oats, eggs, cottage cheese and banana until smooth (or mash well with a fork).", "Lightly butter a pan over medium heat. Cook quarter-cup scoops about 2 minutes per side.", "Serve with honey."]},
-
-    {"id": "egg_white_omelet", "name": "Egg White Veggie Omelet & Toast", "slots": ["breakfast"], "goals": ["cut"], "tags": ["quick"], "minutes": 12,
-     "items": [{"id": "egg_whites", "qty": 200}, {"id": "egg", "qty": 1}, {"id": "spinach", "qty": 30}, {"id": "bell_pepper", "qty": 0.5}, {"id": "cheddar", "qty": 15}, {"id": "bread", "qty": 1}, {"id": "salt", "qty": 0.125}, {"id": "pepper", "qty": 0.125}],
-     "steps": ["Saute the diced pepper and spinach in a nonstick pan for 2 minutes.", "Pour in the egg whites and egg. Cook until nearly set, sprinkle on the cheese and fold.", "Serve with toast."]},
-
-    {"id": "pb_banana_toast", "name": "Peanut Butter Banana Toast & Milk", "slots": ["breakfast"], "goals": ["bulk"], "tags": ["quick", "budget", "kid-friendly", "no-cook"], "minutes": 5,
-     "items": [{"id": "bread", "qty": 2}, {"id": "peanut_butter", "qty": 32}, {"id": "banana", "qty": 1}, {"id": "milk", "qty": 360}],
-     "steps": ["Toast the bread and spread with peanut butter.", "Top with sliced banana.", "Serve with a glass of milk."]},
-
-    {"id": "muffin_sandwich", "name": "Turkey, Egg & Cheese Muffin", "slots": ["breakfast"], "goals": ["cut", "maintain"], "tags": ["quick", "kid-friendly", "meal-prep"], "minutes": 10,
-     "items": [{"id": "english_muffin", "qty": 1}, {"id": "egg", "qty": 1}, {"id": "egg_whites", "qty": 50}, {"id": "deli_turkey", "qty": 56}, {"id": "cheddar", "qty": 15}],
-     "steps": ["Toast the English muffin.", "Whisk the egg and egg whites and cook as a flat patty in a small greased pan (or microwave in a greased mug for 60-75 seconds).", "Stack egg, turkey and cheese in the muffin."],
-     "tip": "Build a batch, wrap each in foil and refrigerate up to 4 days. Microwave 45-60 seconds."},
-
-    {"id": "teriyaki_chicken_bowls", "name": "Honey-Soy Chicken Rice Bowls", "slots": ["lunch", "dinner"], "goals": ["cut", "maintain", "bulk"], "tags": ["meal-prep", "kid-friendly"], "minutes": 30,
-     "items": [{"id": "chicken_breast", "qty": 150}, {"id": "rice", "qty": 75}, {"id": "frozen_broccoli", "qty": 100}, {"id": "soy_sauce", "qty": 15}, {"id": "honey", "qty": 10}, {"id": "garlic_powder", "qty": 0.25}, {"id": "olive_oil", "qty": 5}],
-     "steps": ["Cook the rice: 1 part rice to 2 parts water, simmer covered 18 minutes.", "Cube the chicken and cook in the oil over medium-high heat 6-8 minutes, until 165°F (74°C) inside.", "Stir together the soy sauce, honey and garlic powder. Add to the pan and toss 1 minute until glossy.", "Steam the broccoli and portion everything into bowls or containers."]},
-
-    {"id": "turkey_wraps", "name": "Turkey & Cheese Wraps with an Apple", "slots": ["lunch"], "goals": ["cut", "maintain"], "tags": ["quick", "no-cook", "kid-friendly"], "minutes": 5,
-     "items": [{"id": "tortilla", "qty": 1}, {"id": "deli_turkey", "qty": 112}, {"id": "cheddar", "qty": 15}, {"id": "romaine", "qty": 30}, {"id": "tomato", "qty": 40}, {"id": "mustard", "qty": 1}, {"id": "apple", "qty": 1}],
-     "steps": ["Spread mustard on the tortilla.", "Layer turkey, cheese, lettuce and sliced tomato. Roll up tightly and slice in half.", "Serve with an apple."]},
-
-    {"id": "tuna_sandwiches", "name": "Tuna Salad Sandwiches & Carrots", "slots": ["lunch"], "goals": ["cut", "maintain"], "tags": ["quick", "budget"], "minutes": 10,
-     "items": [{"id": "tuna", "qty": 1}, {"id": "greek_yogurt", "qty": 40}, {"id": "mustard", "qty": 1}, {"id": "lemon_juice", "qty": 5}, {"id": "bread", "qty": 2}, {"id": "carrots", "qty": 85}, {"id": "pepper", "qty": 0.125}],
-     "steps": ["Drain the tuna and mix with the Greek yogurt, mustard, lemon juice and pepper.", "Spread on bread to make a sandwich.", "Serve with baby carrots."]},
-
-    {"id": "burrito_bowls", "name": "Beef & Black Bean Burrito Bowls", "slots": ["lunch", "dinner"], "goals": ["maintain", "bulk"], "tags": ["meal-prep", "kid-friendly"], "minutes": 25,
-     "items": [{"id": "ground_beef", "qty": 113}, {"id": "rice", "qty": 60}, {"id": "black_beans", "qty": 80}, {"id": "frozen_corn", "qty": 50}, {"id": "salsa", "qty": 40}, {"id": "cheddar", "qty": 15}, {"id": "chili_powder", "qty": 0.5}, {"id": "cumin", "qty": 0.25}, {"id": "garlic_powder", "qty": 0.25}, {"id": "salt", "qty": 0.125}],
-     "steps": ["Cook the rice.", "Brown the beef with the spices 6-8 minutes, to 160°F (71°C). Drain the fat.", "Warm the beans and corn.", "Build bowls: rice, beef, beans, corn, salsa and cheese."]},
-
-    {"id": "chicken_salad_bowl", "name": "Chicken Salad Bowl with Lemon Dressing", "slots": ["lunch"], "goals": ["cut"], "tags": ["meal-prep"], "minutes": 20,
-     "items": [{"id": "chicken_breast", "qty": 150}, {"id": "romaine", "qty": 120}, {"id": "tomato", "qty": 80}, {"id": "carrots", "qty": 40}, {"id": "parmesan", "qty": 10}, {"id": "bread", "qty": 1}, {"id": "olive_oil", "qty": 10}, {"id": "lemon_juice", "qty": 10}, {"id": "italian_seasoning", "qty": 0.5}, {"id": "garlic_powder", "qty": 0.25}, {"id": "salt", "qty": 0.125}, {"id": "pepper", "qty": 0.125}],
-     "steps": ["Season the chicken with Italian seasoning, garlic powder, salt and pepper. Pan-cook 6-7 minutes per side (or bake at 400°F/200°C for 20 minutes) to 165°F (74°C). Slice.", "Toast the bread and cut into croutons.", "Whisk the oil and lemon juice.", "Toss lettuce, tomato and carrots. Top with chicken, parmesan and croutons. Dress just before eating."]},
-
-    {"id": "turkey_chili", "name": "Turkey Black Bean Chili", "slots": ["lunch", "dinner"], "goals": ["cut", "maintain"], "tags": ["meal-prep", "budget", "kid-friendly"], "minutes": 40,
-     "items": [{"id": "ground_turkey", "qty": 120}, {"id": "black_beans", "qty": 100}, {"id": "crushed_tomatoes", "qty": 150}, {"id": "onion", "qty": 0.25}, {"id": "bell_pepper", "qty": 0.25}, {"id": "frozen_corn", "qty": 30}, {"id": "cheddar", "qty": 10}, {"id": "chili_powder", "qty": 1}, {"id": "cumin", "qty": 0.5}, {"id": "garlic_powder", "qty": 0.25}, {"id": "salt", "qty": 0.25}],
-     "steps": ["Brown the turkey with the diced onion and pepper, about 8 minutes, to 165°F (74°C).", "Stir in the spices for 1 minute.", "Add the tomatoes, beans and corn. Simmer 20-25 minutes.", "Serve topped with cheese."],
-     "tip": "Freezes well. Double it and freeze half for a busy week."},
-
-    {"id": "chicken_fried_rice", "name": "Chicken Egg Fried Rice", "slots": ["lunch", "dinner"], "goals": ["maintain", "bulk"], "tags": ["kid-friendly"], "minutes": 25,
-     "items": [{"id": "rice", "qty": 70}, {"id": "egg", "qty": 2}, {"id": "chicken_breast", "qty": 100}, {"id": "frozen_mixed_veg", "qty": 80}, {"id": "soy_sauce", "qty": 15}, {"id": "olive_oil", "qty": 10}, {"id": "garlic_powder", "qty": 0.25}],
-     "steps": ["Cook the rice ahead and chill it; day-old rice fries best.", "Cook the diced chicken in half the oil for 6 minutes, to 165°F (74°C). Set aside.", "Scramble the eggs in the remaining oil, add the vegetables and rice and stir-fry 4 minutes.", "Return the chicken, add soy sauce and garlic powder and toss 1 minute."]},
-
-    {"id": "pbj_milk", "name": "PB&J with a Big Glass of Milk", "slots": ["lunch"], "goals": ["bulk"], "tags": ["quick", "budget", "kid-friendly", "no-cook"], "minutes": 5,
-     "items": [{"id": "bread", "qty": 2}, {"id": "peanut_butter", "qty": 32}, {"id": "jam", "qty": 20}, {"id": "milk", "qty": 480}],
-     "steps": ["Spread peanut butter and jam on the bread.", "Serve with milk."]},
-
-    {"id": "sheet_pan_chicken", "name": "Sheet-Pan Chicken Thighs, Potatoes & Green Beans", "slots": ["dinner"], "goals": ["cut", "maintain", "bulk"], "tags": ["budget", "kid-friendly"], "minutes": 45,
-     "items": [{"id": "chicken_thigh", "qty": 170}, {"id": "potato", "qty": 200}, {"id": "frozen_green_beans", "qty": 100}, {"id": "olive_oil", "qty": 10}, {"id": "paprika", "qty": 0.5}, {"id": "garlic_powder", "qty": 0.5}, {"id": "salt", "qty": 0.25}, {"id": "pepper", "qty": 0.125}],
-     "steps": ["Heat the oven to 425°F (220°C).", "Cube the potatoes, toss with half the oil and spices and roast 15 minutes.", "Rub the chicken with the remaining oil and spices. Add it and the green beans to the pan.", "Roast 20-25 minutes more, until the chicken reaches 175°F (80°C)."]},
-
-    {"id": "spaghetti_meat_sauce", "name": "Spaghetti with Meat Sauce", "slots": ["dinner"], "goals": ["maintain", "bulk"], "tags": ["kid-friendly", "budget"], "minutes": 25,
-     "items": [{"id": "spaghetti", "qty": 90}, {"id": "ground_beef", "qty": 113}, {"id": "marinara", "qty": 125}, {"id": "onion", "qty": 0.25}, {"id": "parmesan", "qty": 10}, {"id": "frozen_broccoli", "qty": 80}, {"id": "italian_seasoning", "qty": 0.5}, {"id": "garlic_powder", "qty": 0.25}],
-     "steps": ["Boil the spaghetti in salted water according to the package, 9-11 minutes.", "Brown the beef with the diced onion for 7 minutes, to 160°F (71°C). Drain the fat.", "Add the marinara and seasoning and simmer 10 minutes.", "Steam the broccoli. Serve the sauce over the pasta with parmesan."]},
-
-    {"id": "turkey_tacos", "name": "Turkey Taco Night", "slots": ["dinner"], "goals": ["cut", "maintain"], "tags": ["kid-friendly", "quick"], "minutes": 20,
-     "items": [{"id": "ground_turkey", "qty": 120}, {"id": "corn_tortilla", "qty": 3}, {"id": "cheddar", "qty": 15}, {"id": "romaine", "qty": 30}, {"id": "tomato", "qty": 50}, {"id": "salsa", "qty": 30}, {"id": "greek_yogurt", "qty": 40}, {"id": "chili_powder", "qty": 1}, {"id": "cumin", "qty": 0.5}, {"id": "garlic_powder", "qty": 0.25}, {"id": "salt", "qty": 0.25}],
-     "steps": ["Brown the turkey with the spices and a splash of water, 6-8 minutes, to 165°F (74°C).", "Warm the tortillas in a dry pan, 30 seconds per side.", "Fill with turkey, shredded lettuce, diced tomato, cheese, salsa and a spoonful of Greek yogurt (it stands in for sour cream)."]},
-
-    {"id": "beef_broccoli_bowls", "name": "Honey Garlic Beef & Broccoli Bowls", "slots": ["dinner", "lunch"], "goals": ["maintain", "bulk"], "tags": ["meal-prep"], "minutes": 25,
-     "items": [{"id": "ground_beef", "qty": 130}, {"id": "rice", "qty": 75}, {"id": "frozen_broccoli", "qty": 150}, {"id": "soy_sauce", "qty": 20}, {"id": "honey", "qty": 10}, {"id": "garlic_powder", "qty": 0.5}],
-     "steps": ["Cook the rice.", "Brown the beef 6-8 minutes, to 160°F (71°C). Drain the fat.", "Add the broccoli, soy sauce, honey and garlic powder. Cook 4-5 minutes until the broccoli is hot.", "Serve over rice."]},
-
-    {"id": "salmon_rice", "name": "Baked Salmon, Rice & Green Beans", "slots": ["dinner"], "goals": ["maintain", "bulk"], "tags": ["quick"], "minutes": 25,
-     "items": [{"id": "salmon", "qty": 140}, {"id": "rice", "qty": 60}, {"id": "frozen_green_beans", "qty": 120}, {"id": "lemon_juice", "qty": 10}, {"id": "olive_oil", "qty": 5}, {"id": "garlic_powder", "qty": 0.25}, {"id": "paprika", "qty": 0.25}, {"id": "salt", "qty": 0.125}, {"id": "pepper", "qty": 0.125}],
-     "steps": ["Heat the oven to 400°F (200°C) and start the rice.", "Brush the salmon with oil and lemon juice and season. Bake 12-15 minutes, to 145°F (63°C).", "Steam the green beans and serve everything together."]},
-
-    {"id": "chicken_fajitas", "name": "Chicken Fajitas", "slots": ["dinner"], "goals": ["maintain", "bulk"], "tags": ["kid-friendly"], "minutes": 25,
-     "items": [{"id": "chicken_breast", "qty": 150}, {"id": "bell_pepper", "qty": 0.75}, {"id": "onion", "qty": 0.33}, {"id": "tortilla", "qty": 1.5}, {"id": "olive_oil", "qty": 10}, {"id": "salsa", "qty": 30}, {"id": "greek_yogurt", "qty": 30}, {"id": "chili_powder", "qty": 1}, {"id": "cumin", "qty": 0.5}, {"id": "paprika", "qty": 0.5}, {"id": "garlic_powder", "qty": 0.25}, {"id": "salt", "qty": 0.25}],
-     "steps": ["Slice the chicken, peppers and onion into strips and toss with the oil and spices.", "Cook in a hot skillet 8-10 minutes, until the chicken reaches 165°F (74°C).", "Warm the tortillas. Fill with the fajita mix, salsa and Greek yogurt."]},
-
-    {"id": "pork_chops_mash", "name": "Pork Chops, Mashed Potatoes & Green Beans", "slots": ["dinner"], "goals": ["cut", "maintain"], "tags": ["budget", "kid-friendly"], "minutes": 30,
-     "items": [{"id": "pork_chop", "qty": 170}, {"id": "potato", "qty": 200}, {"id": "milk", "qty": 30}, {"id": "butter", "qty": 5}, {"id": "frozen_green_beans", "qty": 100}, {"id": "olive_oil", "qty": 5}, {"id": "garlic_powder", "qty": 0.5}, {"id": "paprika", "qty": 0.5}, {"id": "salt", "qty": 0.25}, {"id": "pepper", "qty": 0.125}],
-     "steps": ["Boil the peeled, cubed potatoes 15 minutes until tender. Drain and mash with the milk, butter and a pinch of salt.", "Season the chops with garlic powder, paprika, salt and pepper. Sear in the oil 4-5 minutes per side, to 145°F (63°C), then rest 3 minutes.", "Steam the green beans and serve."]},
-
-    {"id": "chicken_quesadillas", "name": "Chicken & Black Bean Quesadillas", "slots": ["dinner", "lunch"], "goals": ["maintain", "bulk"], "tags": ["kid-friendly", "quick"], "minutes": 20,
-     "items": [{"id": "tortilla", "qty": 1}, {"id": "chicken_breast", "qty": 120}, {"id": "black_beans", "qty": 50}, {"id": "cheddar", "qty": 30}, {"id": "salsa", "qty": 40}, {"id": "chili_powder", "qty": 0.5}, {"id": "cumin", "qty": 0.25}],
-     "steps": ["Cook the diced chicken with the spices 6-8 minutes, to 165°F (74°C).", "Fill half of each tortilla with chicken, beans and cheese, then fold.", "Toast in a dry pan 2-3 minutes per side until crisp and melted. Cut into wedges and serve with salsa."]},
-
-    {"id": "cottage_pie", "name": "Cottage Pie (Beef & Veggie Mash Bake)", "slots": ["dinner"], "goals": ["maintain", "bulk"], "tags": ["kid-friendly", "budget", "meal-prep"], "minutes": 50,
-     "items": [{"id": "ground_beef", "qty": 113}, {"id": "potato", "qty": 250}, {"id": "frozen_mixed_veg", "qty": 100}, {"id": "onion", "qty": 0.25}, {"id": "crushed_tomatoes", "qty": 50}, {"id": "milk", "qty": 40}, {"id": "butter", "qty": 7}, {"id": "cheddar", "qty": 10}, {"id": "italian_seasoning", "qty": 0.25}, {"id": "garlic_powder", "qty": 0.25}, {"id": "salt", "qty": 0.25}],
-     "steps": ["Boil the cubed potatoes 15 minutes, then mash with the milk and butter.", "Brown the beef with the diced onion to 160°F (71°C). Drain, then stir in the tomatoes, vegetables and seasoning and simmer 5 minutes.", "Spread the beef mixture in a baking dish, top with the mash and cheese.", "Bake at 400°F (200°C) for 20 minutes until golden."]},
-
-    {"id": "lemon_tilapia", "name": "Lemon Pepper Tilapia, Rice & Broccoli", "slots": ["dinner"], "goals": ["cut", "maintain"], "tags": ["quick", "budget"], "minutes": 20,
-     "items": [{"id": "tilapia", "qty": 170}, {"id": "rice", "qty": 55}, {"id": "frozen_broccoli", "qty": 150}, {"id": "butter", "qty": 5}, {"id": "lemon_juice", "qty": 10}, {"id": "pepper", "qty": 0.25}, {"id": "garlic_powder", "qty": 0.25}, {"id": "paprika", "qty": 0.25}, {"id": "salt", "qty": 0.25}],
-     "steps": ["Start the rice.", "Season the fish with pepper, garlic powder, paprika and salt. Cook in the melted butter 3-4 minutes per side, to 145°F (63°C). Finish with lemon juice.", "Steam the broccoli and serve."]},
-
-    {"id": "protein_shake", "name": "Protein Shake", "slots": ["snack"], "goals": ["cut", "maintain", "bulk"], "tags": ["quick", "no-cook"], "minutes": 2,
-     "items": [{"id": "whey", "qty": 30}, {"id": "milk", "qty": 300}],
-     "steps": ["Shake or blend the protein powder with cold milk."]},
-
-    {"id": "yogurt_honey", "name": "Greek Yogurt & Honey", "slots": ["snack"], "goals": ["cut", "maintain"], "tags": ["quick", "no-cook"], "minutes": 2,
-     "items": [{"id": "greek_yogurt", "qty": 200}, {"id": "honey", "qty": 10}],
-     "steps": ["Top the yogurt with a drizzle of honey."]},
-
-    {"id": "cottage_berries", "name": "Cottage Cheese & Berries", "slots": ["snack"], "goals": ["cut", "maintain"], "tags": ["quick", "no-cook"], "minutes": 2,
-     "items": [{"id": "cottage_cheese", "qty": 150}, {"id": "frozen_berries", "qty": 80}],
-     "steps": ["Thaw the berries 30 seconds in the microwave and spoon over the cottage cheese."]},
-
-    {"id": "eggs_apple", "name": "Hard-Boiled Eggs & an Apple", "slots": ["snack"], "goals": ["cut", "maintain"], "tags": ["meal-prep", "budget"], "minutes": 15,
-     "items": [{"id": "egg", "qty": 2}, {"id": "apple", "qty": 1}],
-     "steps": ["Boil eggs 10-11 minutes, cool in cold water and peel.", "Serve with an apple."],
-     "tip": "Boil a dozen on Sunday for grab-and-go snacks."},
-
-    {"id": "pb_banana", "name": "Peanut Butter Banana", "slots": ["snack"], "goals": ["bulk"], "tags": ["quick", "budget", "no-cook"], "minutes": 2,
-     "items": [{"id": "banana", "qty": 1}, {"id": "peanut_butter", "qty": 32}],
-     "steps": ["Slice the banana and dip or spread with peanut butter."]},
-
-    {"id": "tuna_toast", "name": "Tuna on Toast", "slots": ["snack"], "goals": ["cut", "maintain"], "tags": ["quick", "budget"], "minutes": 5,
-     "items": [{"id": "tuna", "qty": 1}, {"id": "bread", "qty": 1}, {"id": "mustard", "qty": 1}],
-     "steps": ["Toast the bread, spread with mustard and pile on the drained tuna."]},
-
-    {"id": "turkey_rollups", "name": "Turkey & Cheese Roll-Ups", "slots": ["snack"], "goals": ["cut"], "tags": ["quick", "no-cook", "kid-friendly"], "minutes": 3,
-     "items": [{"id": "deli_turkey", "qty": 85}, {"id": "cheddar", "qty": 15}],
-     "steps": ["Sprinkle cheese on each turkey slice and roll up."]}
+    {
+      "id": "eggs_toast_banana",
+      "name": "Scrambled Eggs, Toast & Banana",
+      "slots": [
+        "breakfast"
+      ],
+      "goals": [
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "quick",
+        "budget",
+        "kid-friendly"
+      ],
+      "minutes": 10,
+      "items": [
+        {
+          "id": "egg",
+          "qty": 3
+        },
+        {
+          "id": "bread",
+          "qty": 2
+        },
+        {
+          "id": "butter",
+          "qty": 5
+        },
+        {
+          "id": "banana",
+          "qty": 1
+        },
+        {
+          "id": "salt",
+          "qty": 0.125
+        },
+        {
+          "id": "pepper",
+          "qty": 0.125
+        }
+      ],
+      "steps": [
+        "Whisk the eggs with salt and pepper.",
+        "Melt the butter in a nonstick pan over medium-low heat. Add the eggs and stir slowly until just set, 2-3 minutes.",
+        "Toast the bread and serve with the banana."
+      ]
+    },
+    {
+      "id": "yogurt_berry_bowl",
+      "name": "Greek Yogurt Berry Bowl",
+      "slots": [
+        "breakfast"
+      ],
+      "goals": [
+        "cut",
+        "maintain"
+      ],
+      "tags": [
+        "quick",
+        "no-cook"
+      ],
+      "minutes": 5,
+      "items": [
+        {
+          "id": "greek_yogurt",
+          "qty": 250
+        },
+        {
+          "id": "frozen_berries",
+          "qty": 100
+        },
+        {
+          "id": "oats",
+          "qty": 30
+        },
+        {
+          "id": "honey",
+          "qty": 10
+        }
+      ],
+      "steps": [
+        "Spoon the yogurt into a bowl.",
+        "Top with the berries (microwave them 30 seconds to thaw if you like) and the oats.",
+        "Drizzle with honey."
+      ],
+      "tip": "Assemble the night before: the berries thaw and the oats soften."
+    },
+    {
+      "id": "overnight_protein_oats",
+      "name": "Overnight Protein Oats",
+      "slots": [
+        "breakfast"
+      ],
+      "goals": [
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "meal-prep",
+        "no-cook"
+      ],
+      "minutes": 5,
+      "items": [
+        {
+          "id": "oats",
+          "qty": 60
+        },
+        {
+          "id": "milk",
+          "qty": 240
+        },
+        {
+          "id": "whey",
+          "qty": 30
+        },
+        {
+          "id": "peanut_butter",
+          "qty": 16
+        },
+        {
+          "id": "banana",
+          "qty": 0.5
+        }
+      ],
+      "steps": [
+        "In a jar, stir the oats, protein powder and milk until smooth.",
+        "Swirl in the peanut butter and top with sliced banana.",
+        "Cover and refrigerate overnight. Eat cold or microwave 1-2 minutes."
+      ],
+      "tip": "Make 3-4 jars at once. Kids' jars can skip the protein powder."
+    },
+    {
+      "id": "breakfast_burritos",
+      "name": "Freezer Breakfast Burritos",
+      "slots": [
+        "breakfast"
+      ],
+      "goals": [
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "meal-prep",
+        "kid-friendly"
+      ],
+      "minutes": 25,
+      "items": [
+        {
+          "id": "tortilla",
+          "qty": 1
+        },
+        {
+          "id": "egg",
+          "qty": 2
+        },
+        {
+          "id": "egg_whites",
+          "qty": 100
+        },
+        {
+          "id": "cheddar",
+          "qty": 20
+        },
+        {
+          "id": "black_beans",
+          "qty": 40
+        },
+        {
+          "id": "salsa",
+          "qty": 30
+        },
+        {
+          "id": "spinach",
+          "qty": 20
+        },
+        {
+          "id": "chili_powder",
+          "qty": 0.25
+        },
+        {
+          "id": "salt",
+          "qty": 0.125
+        }
+      ],
+      "steps": [
+        "Scramble the eggs and egg whites with the spinach and chili powder over medium heat until set.",
+        "Warm the beans.",
+        "Fill each tortilla with eggs, beans, cheese and salsa, then roll tightly.",
+        "Eat now, or wrap in foil and freeze. Reheat (unwrapped, in a paper towel) about 2 minutes in the microwave."
+      ]
+    },
+    {
+      "id": "protein_pancakes",
+      "name": "Banana Oat Protein Pancakes",
+      "slots": [
+        "breakfast"
+      ],
+      "goals": [
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "kid-friendly"
+      ],
+      "minutes": 20,
+      "items": [
+        {
+          "id": "oats",
+          "qty": 50
+        },
+        {
+          "id": "egg",
+          "qty": 2
+        },
+        {
+          "id": "cottage_cheese",
+          "qty": 100
+        },
+        {
+          "id": "banana",
+          "qty": 1
+        },
+        {
+          "id": "honey",
+          "qty": 10
+        },
+        {
+          "id": "butter",
+          "qty": 3
+        }
+      ],
+      "steps": [
+        "Blend the oats, eggs, cottage cheese and banana until smooth (or mash well with a fork).",
+        "Lightly butter a pan over medium heat. Cook quarter-cup scoops about 2 minutes per side.",
+        "Serve with honey."
+      ]
+    },
+    {
+      "id": "egg_white_omelet",
+      "name": "Egg White Veggie Omelet & Toast",
+      "slots": [
+        "breakfast"
+      ],
+      "goals": [
+        "cut"
+      ],
+      "tags": [
+        "quick"
+      ],
+      "minutes": 12,
+      "items": [
+        {
+          "id": "egg_whites",
+          "qty": 200
+        },
+        {
+          "id": "egg",
+          "qty": 1
+        },
+        {
+          "id": "spinach",
+          "qty": 30
+        },
+        {
+          "id": "bell_pepper",
+          "qty": 0.5
+        },
+        {
+          "id": "cheddar",
+          "qty": 15
+        },
+        {
+          "id": "bread",
+          "qty": 1
+        },
+        {
+          "id": "salt",
+          "qty": 0.125
+        },
+        {
+          "id": "pepper",
+          "qty": 0.125
+        }
+      ],
+      "steps": [
+        "Saute the diced pepper and spinach in a nonstick pan for 2 minutes.",
+        "Pour in the egg whites and egg. Cook until nearly set, sprinkle on the cheese and fold.",
+        "Serve with toast."
+      ]
+    },
+    {
+      "id": "pb_banana_toast",
+      "name": "Peanut Butter Banana Toast & Milk",
+      "slots": [
+        "breakfast"
+      ],
+      "goals": [
+        "bulk"
+      ],
+      "tags": [
+        "quick",
+        "budget",
+        "kid-friendly",
+        "no-cook"
+      ],
+      "minutes": 5,
+      "items": [
+        {
+          "id": "bread",
+          "qty": 2
+        },
+        {
+          "id": "peanut_butter",
+          "qty": 32
+        },
+        {
+          "id": "banana",
+          "qty": 1
+        },
+        {
+          "id": "milk",
+          "qty": 360
+        }
+      ],
+      "steps": [
+        "Toast the bread and spread with peanut butter.",
+        "Top with sliced banana.",
+        "Serve with a glass of milk."
+      ]
+    },
+    {
+      "id": "muffin_sandwich",
+      "name": "Turkey, Egg & Cheese Muffin",
+      "slots": [
+        "breakfast"
+      ],
+      "goals": [
+        "cut",
+        "maintain"
+      ],
+      "tags": [
+        "quick",
+        "kid-friendly",
+        "meal-prep"
+      ],
+      "minutes": 10,
+      "items": [
+        {
+          "id": "english_muffin",
+          "qty": 1
+        },
+        {
+          "id": "egg",
+          "qty": 1
+        },
+        {
+          "id": "egg_whites",
+          "qty": 50
+        },
+        {
+          "id": "deli_turkey",
+          "qty": 56
+        },
+        {
+          "id": "cheddar",
+          "qty": 15
+        }
+      ],
+      "steps": [
+        "Toast the English muffin.",
+        "Whisk the egg and egg whites and cook as a flat patty in a small greased pan (or microwave in a greased mug for 60-75 seconds).",
+        "Stack egg, turkey and cheese in the muffin."
+      ],
+      "tip": "Build a batch, wrap each in foil and refrigerate up to 4 days. Microwave 45-60 seconds."
+    },
+    {
+      "id": "teriyaki_chicken_bowls",
+      "name": "Honey-Soy Chicken Rice Bowls",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "meal-prep",
+        "kid-friendly"
+      ],
+      "minutes": 30,
+      "items": [
+        {
+          "id": "chicken_breast",
+          "qty": 150
+        },
+        {
+          "id": "rice",
+          "qty": 75
+        },
+        {
+          "id": "frozen_broccoli",
+          "qty": 100
+        },
+        {
+          "id": "soy_sauce",
+          "qty": 15
+        },
+        {
+          "id": "honey",
+          "qty": 10
+        },
+        {
+          "id": "garlic_powder",
+          "qty": 0.25
+        },
+        {
+          "id": "olive_oil",
+          "qty": 5
+        }
+      ],
+      "steps": [
+        "Cook the rice: 1 part rice to 2 parts water, simmer covered 18 minutes.",
+        "Cube the chicken and cook in the oil over medium-high heat 6-8 minutes, until 165°F (74°C) inside.",
+        "Stir together the soy sauce, honey and garlic powder. Add to the pan and toss 1 minute until glossy.",
+        "Steam the broccoli and portion everything into bowls or containers."
+      ]
+    },
+    {
+      "id": "turkey_wraps",
+      "name": "Turkey & Cheese Wraps with an Apple",
+      "slots": [
+        "lunch"
+      ],
+      "goals": [
+        "cut",
+        "maintain"
+      ],
+      "tags": [
+        "quick",
+        "no-cook",
+        "kid-friendly"
+      ],
+      "minutes": 5,
+      "items": [
+        {
+          "id": "tortilla",
+          "qty": 1
+        },
+        {
+          "id": "deli_turkey",
+          "qty": 112
+        },
+        {
+          "id": "cheddar",
+          "qty": 15
+        },
+        {
+          "id": "romaine",
+          "qty": 30
+        },
+        {
+          "id": "tomato",
+          "qty": 40
+        },
+        {
+          "id": "mustard",
+          "qty": 1
+        },
+        {
+          "id": "apple",
+          "qty": 1
+        }
+      ],
+      "steps": [
+        "Spread mustard on the tortilla.",
+        "Layer turkey, cheese, lettuce and sliced tomato. Roll up tightly and slice in half.",
+        "Serve with an apple."
+      ]
+    },
+    {
+      "id": "tuna_sandwiches",
+      "name": "Tuna Salad Sandwiches & Carrots",
+      "slots": [
+        "lunch"
+      ],
+      "goals": [
+        "cut",
+        "maintain"
+      ],
+      "tags": [
+        "quick",
+        "budget"
+      ],
+      "minutes": 10,
+      "items": [
+        {
+          "id": "tuna",
+          "qty": 1
+        },
+        {
+          "id": "greek_yogurt",
+          "qty": 40
+        },
+        {
+          "id": "mustard",
+          "qty": 1
+        },
+        {
+          "id": "lemon_juice",
+          "qty": 5
+        },
+        {
+          "id": "bread",
+          "qty": 2
+        },
+        {
+          "id": "carrots",
+          "qty": 85
+        },
+        {
+          "id": "pepper",
+          "qty": 0.125
+        }
+      ],
+      "steps": [
+        "Drain the tuna and mix with the Greek yogurt, mustard, lemon juice and pepper.",
+        "Spread on bread to make a sandwich.",
+        "Serve with baby carrots."
+      ]
+    },
+    {
+      "id": "burrito_bowls",
+      "name": "Beef & Black Bean Burrito Bowls",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "goals": [
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "meal-prep",
+        "kid-friendly"
+      ],
+      "minutes": 25,
+      "items": [
+        {
+          "id": "ground_beef",
+          "qty": 113
+        },
+        {
+          "id": "rice",
+          "qty": 60
+        },
+        {
+          "id": "black_beans",
+          "qty": 80
+        },
+        {
+          "id": "frozen_corn",
+          "qty": 50
+        },
+        {
+          "id": "salsa",
+          "qty": 40
+        },
+        {
+          "id": "cheddar",
+          "qty": 15
+        },
+        {
+          "id": "chili_powder",
+          "qty": 0.5
+        },
+        {
+          "id": "cumin",
+          "qty": 0.25
+        },
+        {
+          "id": "garlic_powder",
+          "qty": 0.25
+        },
+        {
+          "id": "salt",
+          "qty": 0.125
+        }
+      ],
+      "steps": [
+        "Cook the rice.",
+        "Brown the beef with the spices 6-8 minutes, to 160°F (71°C). Drain the fat.",
+        "Warm the beans and corn.",
+        "Build bowls: rice, beef, beans, corn, salsa and cheese."
+      ]
+    },
+    {
+      "id": "chicken_salad_bowl",
+      "name": "Chicken Salad Bowl with Lemon Dressing",
+      "slots": [
+        "lunch"
+      ],
+      "goals": [
+        "cut"
+      ],
+      "tags": [
+        "meal-prep"
+      ],
+      "minutes": 20,
+      "items": [
+        {
+          "id": "chicken_breast",
+          "qty": 150
+        },
+        {
+          "id": "romaine",
+          "qty": 120
+        },
+        {
+          "id": "tomato",
+          "qty": 80
+        },
+        {
+          "id": "carrots",
+          "qty": 40
+        },
+        {
+          "id": "parmesan",
+          "qty": 10
+        },
+        {
+          "id": "bread",
+          "qty": 1
+        },
+        {
+          "id": "olive_oil",
+          "qty": 10
+        },
+        {
+          "id": "lemon_juice",
+          "qty": 10
+        },
+        {
+          "id": "italian_seasoning",
+          "qty": 0.5
+        },
+        {
+          "id": "garlic_powder",
+          "qty": 0.25
+        },
+        {
+          "id": "salt",
+          "qty": 0.125
+        },
+        {
+          "id": "pepper",
+          "qty": 0.125
+        }
+      ],
+      "steps": [
+        "Season the chicken with Italian seasoning, garlic powder, salt and pepper. Pan-cook 6-7 minutes per side (or bake at 400°F/200°C for 20 minutes) to 165°F (74°C). Slice.",
+        "Toast the bread and cut into croutons.",
+        "Whisk the oil and lemon juice.",
+        "Toss lettuce, tomato and carrots. Top with chicken, parmesan and croutons. Dress just before eating."
+      ]
+    },
+    {
+      "id": "turkey_chili",
+      "name": "Turkey Black Bean Chili",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "goals": [
+        "cut",
+        "maintain"
+      ],
+      "tags": [
+        "meal-prep",
+        "budget",
+        "kid-friendly"
+      ],
+      "minutes": 40,
+      "items": [
+        {
+          "id": "ground_turkey",
+          "qty": 120
+        },
+        {
+          "id": "black_beans",
+          "qty": 100
+        },
+        {
+          "id": "crushed_tomatoes",
+          "qty": 150
+        },
+        {
+          "id": "onion",
+          "qty": 0.25
+        },
+        {
+          "id": "bell_pepper",
+          "qty": 0.25
+        },
+        {
+          "id": "frozen_corn",
+          "qty": 30
+        },
+        {
+          "id": "cheddar",
+          "qty": 10
+        },
+        {
+          "id": "chili_powder",
+          "qty": 1
+        },
+        {
+          "id": "cumin",
+          "qty": 0.5
+        },
+        {
+          "id": "garlic_powder",
+          "qty": 0.25
+        },
+        {
+          "id": "salt",
+          "qty": 0.25
+        }
+      ],
+      "steps": [
+        "Brown the turkey with the diced onion and pepper, about 8 minutes, to 165°F (74°C).",
+        "Stir in the spices for 1 minute.",
+        "Add the tomatoes, beans and corn. Simmer 20-25 minutes.",
+        "Serve topped with cheese."
+      ],
+      "tip": "Freezes well. Double it and freeze half for a busy week."
+    },
+    {
+      "id": "chicken_fried_rice",
+      "name": "Chicken Egg Fried Rice",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "goals": [
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "kid-friendly"
+      ],
+      "minutes": 25,
+      "items": [
+        {
+          "id": "rice",
+          "qty": 70
+        },
+        {
+          "id": "egg",
+          "qty": 2
+        },
+        {
+          "id": "chicken_breast",
+          "qty": 100
+        },
+        {
+          "id": "frozen_mixed_veg",
+          "qty": 80
+        },
+        {
+          "id": "soy_sauce",
+          "qty": 15
+        },
+        {
+          "id": "olive_oil",
+          "qty": 10
+        },
+        {
+          "id": "garlic_powder",
+          "qty": 0.25
+        }
+      ],
+      "steps": [
+        "Cook the rice ahead and chill it; day-old rice fries best.",
+        "Cook the diced chicken in half the oil for 6 minutes, to 165°F (74°C). Set aside.",
+        "Scramble the eggs in the remaining oil, add the vegetables and rice and stir-fry 4 minutes.",
+        "Return the chicken, add soy sauce and garlic powder and toss 1 minute."
+      ]
+    },
+    {
+      "id": "pbj_milk",
+      "name": "PB&J with a Big Glass of Milk",
+      "slots": [
+        "lunch"
+      ],
+      "goals": [
+        "bulk"
+      ],
+      "tags": [
+        "quick",
+        "budget",
+        "kid-friendly",
+        "no-cook"
+      ],
+      "minutes": 5,
+      "items": [
+        {
+          "id": "bread",
+          "qty": 2
+        },
+        {
+          "id": "peanut_butter",
+          "qty": 32
+        },
+        {
+          "id": "jam",
+          "qty": 20
+        },
+        {
+          "id": "milk",
+          "qty": 480
+        }
+      ],
+      "steps": [
+        "Spread peanut butter and jam on the bread.",
+        "Serve with milk."
+      ]
+    },
+    {
+      "id": "sheet_pan_chicken",
+      "name": "Sheet-Pan Chicken Thighs, Potatoes & Green Beans",
+      "slots": [
+        "dinner"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "kid-friendly"
+      ],
+      "minutes": 45,
+      "items": [
+        {
+          "id": "chicken_thigh",
+          "qty": 170
+        },
+        {
+          "id": "potato",
+          "qty": 200
+        },
+        {
+          "id": "frozen_green_beans",
+          "qty": 100
+        },
+        {
+          "id": "olive_oil",
+          "qty": 10
+        },
+        {
+          "id": "paprika",
+          "qty": 0.5
+        },
+        {
+          "id": "garlic_powder",
+          "qty": 0.5
+        },
+        {
+          "id": "salt",
+          "qty": 0.25
+        },
+        {
+          "id": "pepper",
+          "qty": 0.125
+        }
+      ],
+      "steps": [
+        "Heat the oven to 425°F (220°C).",
+        "Cube the potatoes, toss with half the oil and spices and roast 15 minutes.",
+        "Rub the chicken with the remaining oil and spices. Add it and the green beans to the pan.",
+        "Roast 20-25 minutes more, until the chicken reaches 175°F (80°C)."
+      ]
+    },
+    {
+      "id": "spaghetti_meat_sauce",
+      "name": "Spaghetti with Meat Sauce",
+      "slots": [
+        "dinner"
+      ],
+      "goals": [
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "kid-friendly",
+        "budget"
+      ],
+      "minutes": 25,
+      "items": [
+        {
+          "id": "spaghetti",
+          "qty": 90
+        },
+        {
+          "id": "ground_beef",
+          "qty": 113
+        },
+        {
+          "id": "marinara",
+          "qty": 125
+        },
+        {
+          "id": "onion",
+          "qty": 0.25
+        },
+        {
+          "id": "parmesan",
+          "qty": 10
+        },
+        {
+          "id": "frozen_broccoli",
+          "qty": 80
+        },
+        {
+          "id": "italian_seasoning",
+          "qty": 0.5
+        },
+        {
+          "id": "garlic_powder",
+          "qty": 0.25
+        }
+      ],
+      "steps": [
+        "Boil the spaghetti in salted water according to the package, 9-11 minutes.",
+        "Brown the beef with the diced onion for 7 minutes, to 160°F (71°C). Drain the fat.",
+        "Add the marinara and seasoning and simmer 10 minutes.",
+        "Steam the broccoli. Serve the sauce over the pasta with parmesan."
+      ]
+    },
+    {
+      "id": "turkey_tacos",
+      "name": "Turkey Taco Night",
+      "slots": [
+        "dinner"
+      ],
+      "goals": [
+        "cut",
+        "maintain"
+      ],
+      "tags": [
+        "kid-friendly",
+        "quick"
+      ],
+      "minutes": 20,
+      "items": [
+        {
+          "id": "ground_turkey",
+          "qty": 120
+        },
+        {
+          "id": "corn_tortilla",
+          "qty": 3
+        },
+        {
+          "id": "cheddar",
+          "qty": 15
+        },
+        {
+          "id": "romaine",
+          "qty": 30
+        },
+        {
+          "id": "tomato",
+          "qty": 50
+        },
+        {
+          "id": "salsa",
+          "qty": 30
+        },
+        {
+          "id": "greek_yogurt",
+          "qty": 40
+        },
+        {
+          "id": "chili_powder",
+          "qty": 1
+        },
+        {
+          "id": "cumin",
+          "qty": 0.5
+        },
+        {
+          "id": "garlic_powder",
+          "qty": 0.25
+        },
+        {
+          "id": "salt",
+          "qty": 0.25
+        }
+      ],
+      "steps": [
+        "Brown the turkey with the spices and a splash of water, 6-8 minutes, to 165°F (74°C).",
+        "Warm the tortillas in a dry pan, 30 seconds per side.",
+        "Fill with turkey, shredded lettuce, diced tomato, cheese, salsa and a spoonful of Greek yogurt (it stands in for sour cream)."
+      ]
+    },
+    {
+      "id": "beef_broccoli_bowls",
+      "name": "Honey Garlic Beef & Broccoli Bowls",
+      "slots": [
+        "dinner",
+        "lunch"
+      ],
+      "goals": [
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "meal-prep"
+      ],
+      "minutes": 25,
+      "items": [
+        {
+          "id": "ground_beef",
+          "qty": 130
+        },
+        {
+          "id": "rice",
+          "qty": 75
+        },
+        {
+          "id": "frozen_broccoli",
+          "qty": 150
+        },
+        {
+          "id": "soy_sauce",
+          "qty": 20
+        },
+        {
+          "id": "honey",
+          "qty": 10
+        },
+        {
+          "id": "garlic_powder",
+          "qty": 0.5
+        }
+      ],
+      "steps": [
+        "Cook the rice.",
+        "Brown the beef 6-8 minutes, to 160°F (71°C). Drain the fat.",
+        "Add the broccoli, soy sauce, honey and garlic powder. Cook 4-5 minutes until the broccoli is hot.",
+        "Serve over rice."
+      ]
+    },
+    {
+      "id": "salmon_rice",
+      "name": "Baked Salmon, Rice & Green Beans",
+      "slots": [
+        "dinner"
+      ],
+      "goals": [
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "quick"
+      ],
+      "minutes": 25,
+      "items": [
+        {
+          "id": "salmon",
+          "qty": 140
+        },
+        {
+          "id": "rice",
+          "qty": 60
+        },
+        {
+          "id": "frozen_green_beans",
+          "qty": 120
+        },
+        {
+          "id": "lemon_juice",
+          "qty": 10
+        },
+        {
+          "id": "olive_oil",
+          "qty": 5
+        },
+        {
+          "id": "garlic_powder",
+          "qty": 0.25
+        },
+        {
+          "id": "paprika",
+          "qty": 0.25
+        },
+        {
+          "id": "salt",
+          "qty": 0.125
+        },
+        {
+          "id": "pepper",
+          "qty": 0.125
+        }
+      ],
+      "steps": [
+        "Heat the oven to 400°F (200°C) and start the rice.",
+        "Brush the salmon with oil and lemon juice and season. Bake 12-15 minutes, to 145°F (63°C).",
+        "Steam the green beans and serve everything together."
+      ]
+    },
+    {
+      "id": "chicken_fajitas",
+      "name": "Chicken Fajitas",
+      "slots": [
+        "dinner"
+      ],
+      "goals": [
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "kid-friendly"
+      ],
+      "minutes": 25,
+      "items": [
+        {
+          "id": "chicken_breast",
+          "qty": 150
+        },
+        {
+          "id": "bell_pepper",
+          "qty": 0.75
+        },
+        {
+          "id": "onion",
+          "qty": 0.33
+        },
+        {
+          "id": "tortilla",
+          "qty": 1.5
+        },
+        {
+          "id": "olive_oil",
+          "qty": 10
+        },
+        {
+          "id": "salsa",
+          "qty": 30
+        },
+        {
+          "id": "greek_yogurt",
+          "qty": 30
+        },
+        {
+          "id": "chili_powder",
+          "qty": 1
+        },
+        {
+          "id": "cumin",
+          "qty": 0.5
+        },
+        {
+          "id": "paprika",
+          "qty": 0.5
+        },
+        {
+          "id": "garlic_powder",
+          "qty": 0.25
+        },
+        {
+          "id": "salt",
+          "qty": 0.25
+        }
+      ],
+      "steps": [
+        "Slice the chicken, peppers and onion into strips and toss with the oil and spices.",
+        "Cook in a hot skillet 8-10 minutes, until the chicken reaches 165°F (74°C).",
+        "Warm the tortillas. Fill with the fajita mix, salsa and Greek yogurt."
+      ]
+    },
+    {
+      "id": "pork_chops_mash",
+      "name": "Pork Chops, Mashed Potatoes & Green Beans",
+      "slots": [
+        "dinner"
+      ],
+      "goals": [
+        "cut",
+        "maintain"
+      ],
+      "tags": [
+        "budget",
+        "kid-friendly"
+      ],
+      "minutes": 30,
+      "items": [
+        {
+          "id": "pork_chop",
+          "qty": 170
+        },
+        {
+          "id": "potato",
+          "qty": 200
+        },
+        {
+          "id": "milk",
+          "qty": 30
+        },
+        {
+          "id": "butter",
+          "qty": 5
+        },
+        {
+          "id": "frozen_green_beans",
+          "qty": 100
+        },
+        {
+          "id": "olive_oil",
+          "qty": 5
+        },
+        {
+          "id": "garlic_powder",
+          "qty": 0.5
+        },
+        {
+          "id": "paprika",
+          "qty": 0.5
+        },
+        {
+          "id": "salt",
+          "qty": 0.25
+        },
+        {
+          "id": "pepper",
+          "qty": 0.125
+        }
+      ],
+      "steps": [
+        "Boil the peeled, cubed potatoes 15 minutes until tender. Drain and mash with the milk, butter and a pinch of salt.",
+        "Season the chops with garlic powder, paprika, salt and pepper. Sear in the oil 4-5 minutes per side, to 145°F (63°C), then rest 3 minutes.",
+        "Steam the green beans and serve."
+      ]
+    },
+    {
+      "id": "chicken_quesadillas",
+      "name": "Chicken & Black Bean Quesadillas",
+      "slots": [
+        "dinner",
+        "lunch"
+      ],
+      "goals": [
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "kid-friendly",
+        "quick"
+      ],
+      "minutes": 20,
+      "items": [
+        {
+          "id": "tortilla",
+          "qty": 1
+        },
+        {
+          "id": "chicken_breast",
+          "qty": 120
+        },
+        {
+          "id": "black_beans",
+          "qty": 50
+        },
+        {
+          "id": "cheddar",
+          "qty": 30
+        },
+        {
+          "id": "salsa",
+          "qty": 40
+        },
+        {
+          "id": "chili_powder",
+          "qty": 0.5
+        },
+        {
+          "id": "cumin",
+          "qty": 0.25
+        }
+      ],
+      "steps": [
+        "Cook the diced chicken with the spices 6-8 minutes, to 165°F (74°C).",
+        "Fill half of each tortilla with chicken, beans and cheese, then fold.",
+        "Toast in a dry pan 2-3 minutes per side until crisp and melted. Cut into wedges and serve with salsa."
+      ]
+    },
+    {
+      "id": "cottage_pie",
+      "name": "Cottage Pie (Beef & Veggie Mash Bake)",
+      "slots": [
+        "dinner"
+      ],
+      "goals": [
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "kid-friendly",
+        "budget",
+        "meal-prep"
+      ],
+      "minutes": 50,
+      "items": [
+        {
+          "id": "ground_beef",
+          "qty": 113
+        },
+        {
+          "id": "potato",
+          "qty": 250
+        },
+        {
+          "id": "frozen_mixed_veg",
+          "qty": 100
+        },
+        {
+          "id": "onion",
+          "qty": 0.25
+        },
+        {
+          "id": "crushed_tomatoes",
+          "qty": 50
+        },
+        {
+          "id": "milk",
+          "qty": 40
+        },
+        {
+          "id": "butter",
+          "qty": 7
+        },
+        {
+          "id": "cheddar",
+          "qty": 10
+        },
+        {
+          "id": "italian_seasoning",
+          "qty": 0.25
+        },
+        {
+          "id": "garlic_powder",
+          "qty": 0.25
+        },
+        {
+          "id": "salt",
+          "qty": 0.25
+        }
+      ],
+      "steps": [
+        "Boil the cubed potatoes 15 minutes, then mash with the milk and butter.",
+        "Brown the beef with the diced onion to 160°F (71°C). Drain, then stir in the tomatoes, vegetables and seasoning and simmer 5 minutes.",
+        "Spread the beef mixture in a baking dish, top with the mash and cheese.",
+        "Bake at 400°F (200°C) for 20 minutes until golden."
+      ]
+    },
+    {
+      "id": "lemon_tilapia",
+      "name": "Lemon Pepper Tilapia, Rice & Broccoli",
+      "slots": [
+        "dinner"
+      ],
+      "goals": [
+        "cut",
+        "maintain"
+      ],
+      "tags": [
+        "quick",
+        "budget"
+      ],
+      "minutes": 20,
+      "items": [
+        {
+          "id": "tilapia",
+          "qty": 170
+        },
+        {
+          "id": "rice",
+          "qty": 55
+        },
+        {
+          "id": "frozen_broccoli",
+          "qty": 150
+        },
+        {
+          "id": "butter",
+          "qty": 5
+        },
+        {
+          "id": "lemon_juice",
+          "qty": 10
+        },
+        {
+          "id": "pepper",
+          "qty": 0.25
+        },
+        {
+          "id": "garlic_powder",
+          "qty": 0.25
+        },
+        {
+          "id": "paprika",
+          "qty": 0.25
+        },
+        {
+          "id": "salt",
+          "qty": 0.25
+        }
+      ],
+      "steps": [
+        "Start the rice.",
+        "Season the fish with pepper, garlic powder, paprika and salt. Cook in the melted butter 3-4 minutes per side, to 145°F (63°C). Finish with lemon juice.",
+        "Steam the broccoli and serve."
+      ]
+    },
+    {
+      "id": "protein_shake",
+      "name": "Protein Shake",
+      "slots": [
+        "snack"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "quick",
+        "no-cook"
+      ],
+      "minutes": 2,
+      "items": [
+        {
+          "id": "whey",
+          "qty": 30
+        },
+        {
+          "id": "milk",
+          "qty": 300
+        }
+      ],
+      "steps": [
+        "Shake or blend the protein powder with cold milk."
+      ]
+    },
+    {
+      "id": "yogurt_honey",
+      "name": "Greek Yogurt & Honey",
+      "slots": [
+        "snack"
+      ],
+      "goals": [
+        "cut",
+        "maintain"
+      ],
+      "tags": [
+        "quick",
+        "no-cook"
+      ],
+      "minutes": 2,
+      "items": [
+        {
+          "id": "greek_yogurt",
+          "qty": 200
+        },
+        {
+          "id": "honey",
+          "qty": 10
+        }
+      ],
+      "steps": [
+        "Top the yogurt with a drizzle of honey."
+      ]
+    },
+    {
+      "id": "cottage_berries",
+      "name": "Cottage Cheese & Berries",
+      "slots": [
+        "snack"
+      ],
+      "goals": [
+        "cut",
+        "maintain"
+      ],
+      "tags": [
+        "quick",
+        "no-cook"
+      ],
+      "minutes": 2,
+      "items": [
+        {
+          "id": "cottage_cheese",
+          "qty": 150
+        },
+        {
+          "id": "frozen_berries",
+          "qty": 80
+        }
+      ],
+      "steps": [
+        "Thaw the berries 30 seconds in the microwave and spoon over the cottage cheese."
+      ]
+    },
+    {
+      "id": "eggs_apple",
+      "name": "Hard-Boiled Eggs & an Apple",
+      "slots": [
+        "snack"
+      ],
+      "goals": [
+        "cut",
+        "maintain"
+      ],
+      "tags": [
+        "meal-prep",
+        "budget"
+      ],
+      "minutes": 15,
+      "items": [
+        {
+          "id": "egg",
+          "qty": 2
+        },
+        {
+          "id": "apple",
+          "qty": 1
+        }
+      ],
+      "steps": [
+        "Boil eggs 10-11 minutes, cool in cold water and peel.",
+        "Serve with an apple."
+      ],
+      "tip": "Boil a dozen on Sunday for grab-and-go snacks."
+    },
+    {
+      "id": "pb_banana",
+      "name": "Peanut Butter Banana",
+      "slots": [
+        "snack"
+      ],
+      "goals": [
+        "bulk"
+      ],
+      "tags": [
+        "quick",
+        "budget",
+        "no-cook"
+      ],
+      "minutes": 2,
+      "items": [
+        {
+          "id": "banana",
+          "qty": 1
+        },
+        {
+          "id": "peanut_butter",
+          "qty": 32
+        }
+      ],
+      "steps": [
+        "Slice the banana and dip or spread with peanut butter."
+      ]
+    },
+    {
+      "id": "tuna_toast",
+      "name": "Tuna on Toast",
+      "slots": [
+        "snack"
+      ],
+      "goals": [
+        "cut",
+        "maintain"
+      ],
+      "tags": [
+        "quick",
+        "budget"
+      ],
+      "minutes": 5,
+      "items": [
+        {
+          "id": "tuna",
+          "qty": 1
+        },
+        {
+          "id": "bread",
+          "qty": 1
+        },
+        {
+          "id": "mustard",
+          "qty": 1
+        }
+      ],
+      "steps": [
+        "Toast the bread, spread with mustard and pile on the drained tuna."
+      ]
+    },
+    {
+      "id": "turkey_rollups",
+      "name": "Turkey & Cheese Roll-Ups",
+      "slots": [
+        "snack"
+      ],
+      "goals": [
+        "cut"
+      ],
+      "tags": [
+        "quick",
+        "no-cook",
+        "kid-friendly"
+      ],
+      "minutes": 3,
+      "items": [
+        {
+          "id": "deli_turkey",
+          "qty": 85
+        },
+        {
+          "id": "cheddar",
+          "qty": 15
+        }
+      ],
+      "steps": [
+        "Sprinkle cheese on each turkey slice and roll up."
+      ]
+    },
+    {
+      "id": "breakfast_potato_hash",
+      "name": "Egg & Potato Breakfast Hash",
+      "slots": [
+        "breakfast"
+      ],
+      "goals": [
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "one-pan",
+        "kid-friendly"
+      ],
+      "minutes": 20,
+      "items": [
+        {
+          "id": "egg",
+          "qty": 2
+        },
+        {
+          "id": "potato",
+          "qty": 180
+        },
+        {
+          "id": "spinach",
+          "qty": 30
+        },
+        {
+          "id": "onion",
+          "qty": 0.2
+        },
+        {
+          "id": "olive_oil",
+          "qty": 5
+        },
+        {
+          "id": "cheddar",
+          "qty": 15
+        },
+        {
+          "id": "salt",
+          "qty": 0.125
+        },
+        {
+          "id": "pepper",
+          "qty": 0.125
+        }
+      ],
+      "steps": [
+        "Dice potato and microwave with a splash of water for 3-4 minutes.",
+        "Cook onion and potato in olive oil until golden and tender.",
+        "Stir in spinach, then cook eggs in the skillet until set.",
+        "Finish with cheddar, salt and pepper."
+      ]
+    },
+    {
+      "id": "cottage_cheese_toast",
+      "name": "Savory Cottage Cheese & Egg Toast",
+      "slots": [
+        "breakfast"
+      ],
+      "goals": [
+        "cut",
+        "maintain"
+      ],
+      "tags": [
+        "quick",
+        "high-protein"
+      ],
+      "minutes": 10,
+      "items": [
+        {
+          "id": "bread",
+          "qty": 2
+        },
+        {
+          "id": "cottage_cheese",
+          "qty": 120
+        },
+        {
+          "id": "egg",
+          "qty": 2
+        },
+        {
+          "id": "tomato",
+          "qty": 60
+        },
+        {
+          "id": "spinach",
+          "qty": 20
+        },
+        {
+          "id": "pepper",
+          "qty": 0.125
+        }
+      ],
+      "steps": [
+        "Toast the bread.",
+        "Scramble or fry the eggs in a nonstick pan.",
+        "Spread cottage cheese over toast and top with spinach, tomato and eggs.",
+        "Season with black pepper and serve."
+      ]
+    },
+    {
+      "id": "berry_yogurt_smoothie",
+      "name": "Berry Banana Yogurt Smoothie",
+      "slots": [
+        "breakfast",
+        "snack"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "quick",
+        "no-cook"
+      ],
+      "minutes": 5,
+      "items": [
+        {
+          "id": "greek_yogurt",
+          "qty": 180
+        },
+        {
+          "id": "frozen_berries",
+          "qty": 100
+        },
+        {
+          "id": "banana",
+          "qty": 0.5
+        },
+        {
+          "id": "milk",
+          "qty": 120
+        },
+        {
+          "id": "oats",
+          "qty": 20
+        }
+      ],
+      "steps": [
+        "Add yogurt, berries, banana, milk and oats to a blender.",
+        "Blend until smooth, adding milk or water to thin if needed.",
+        "Serve immediately."
+      ]
+    },
+    {
+      "id": "lemon_chicken_wrap",
+      "name": "Lemon Chicken & Spinach Wrap",
+      "slots": [
+        "lunch"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "quick",
+        "meal-prep"
+      ],
+      "minutes": 15,
+      "items": [
+        {
+          "id": "tortilla",
+          "qty": 1
+        },
+        {
+          "id": "chicken_breast",
+          "qty": 120
+        },
+        {
+          "id": "greek_yogurt",
+          "qty": 35
+        },
+        {
+          "id": "lemon_juice",
+          "qty": 5
+        },
+        {
+          "id": "romaine",
+          "qty": 35
+        },
+        {
+          "id": "spinach",
+          "qty": 20
+        },
+        {
+          "id": "tomato",
+          "qty": 50
+        },
+        {
+          "id": "garlic_powder",
+          "qty": 0.125
+        },
+        {
+          "id": "pepper",
+          "qty": 0.125
+        }
+      ],
+      "steps": [
+        "Season chicken with garlic powder and pepper; cook to 165°F (74°C), then slice.",
+        "Mix Greek yogurt and lemon juice for dressing.",
+        "Layer romaine, spinach, tomato and chicken in the tortilla.",
+        "Add dressing, roll tightly and serve."
+      ]
+    },
+    {
+      "id": "tuna_rice_bowl",
+      "name": "Tuna & Vegetable Rice Bowl",
+      "slots": [
+        "lunch"
+      ],
+      "goals": [
+        "cut",
+        "maintain"
+      ],
+      "tags": [
+        "quick",
+        "budget",
+        "meal-prep"
+      ],
+      "minutes": 15,
+      "items": [
+        {
+          "id": "tuna",
+          "qty": 1
+        },
+        {
+          "id": "rice",
+          "qty": 65
+        },
+        {
+          "id": "frozen_mixed_veg",
+          "qty": 100
+        },
+        {
+          "id": "soy_sauce",
+          "qty": 10
+        },
+        {
+          "id": "greek_yogurt",
+          "qty": 25
+        },
+        {
+          "id": "lemon_juice",
+          "qty": 5
+        }
+      ],
+      "steps": [
+        "Cook rice according to package directions.",
+        "Heat vegetables until hot throughout.",
+        "Drain tuna and mix with Greek yogurt and lemon juice.",
+        "Serve over rice with vegetables and soy sauce."
+      ]
+    },
+    {
+      "id": "loaded_turkey_potato",
+      "name": "Loaded Turkey & Black Bean Potato",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "meal-prep",
+        "high-protein"
+      ],
+      "minutes": 25,
+      "items": [
+        {
+          "id": "potato",
+          "qty": 250
+        },
+        {
+          "id": "ground_turkey",
+          "qty": 100
+        },
+        {
+          "id": "black_beans",
+          "qty": 65
+        },
+        {
+          "id": "salsa",
+          "qty": 45
+        },
+        {
+          "id": "cheddar",
+          "qty": 15
+        },
+        {
+          "id": "chili_powder",
+          "qty": 0.25
+        },
+        {
+          "id": "cumin",
+          "qty": 0.125
+        }
+      ],
+      "steps": [
+        "Bake or microwave potato until soft.",
+        "Brown turkey until it reaches 165°F (74°C), seasoning with chili powder and cumin.",
+        "Warm black beans and salsa.",
+        "Split potato and top with turkey, beans, salsa and cheddar."
+      ]
+    },
+    {
+      "id": "beef_stuffed_peppers",
+      "name": "Beef & Rice Stuffed Peppers",
+      "slots": [
+        "dinner"
+      ],
+      "goals": [
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "meal-prep",
+        "kid-friendly"
+      ],
+      "minutes": 40,
+      "items": [
+        {
+          "id": "bell_pepper",
+          "qty": 1
+        },
+        {
+          "id": "ground_beef",
+          "qty": 120
+        },
+        {
+          "id": "rice",
+          "qty": 45
+        },
+        {
+          "id": "crushed_tomatoes",
+          "qty": 80
+        },
+        {
+          "id": "onion",
+          "qty": 0.15
+        },
+        {
+          "id": "cheddar",
+          "qty": 15
+        },
+        {
+          "id": "italian_seasoning",
+          "qty": 0.25
+        },
+        {
+          "id": "garlic_powder",
+          "qty": 0.125
+        }
+      ],
+      "steps": [
+        "Heat oven to 375°F (190°C); cook rice until tender.",
+        "Brown beef with diced onion to 160°F (71°C); drain and stir in tomatoes, rice and seasoning.",
+        "Halve and seed pepper, then fill with beef mixture.",
+        "Cover in a baking dish and bake about 25 minutes until pepper is tender; uncover and add cheddar near the end."
+      ]
+    },
+    {
+      "id": "lemon_parmesan_chicken_pasta",
+      "name": "Lemon Parmesan Chicken Pasta",
+      "slots": [
+        "dinner",
+        "lunch"
+      ],
+      "goals": [
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "family-style"
+      ],
+      "minutes": 30,
+      "items": [
+        {
+          "id": "chicken_breast",
+          "qty": 130
+        },
+        {
+          "id": "spaghetti",
+          "qty": 75
+        },
+        {
+          "id": "spinach",
+          "qty": 40
+        },
+        {
+          "id": "parmesan",
+          "qty": 15
+        },
+        {
+          "id": "lemon_juice",
+          "qty": 10
+        },
+        {
+          "id": "olive_oil",
+          "qty": 5
+        },
+        {
+          "id": "garlic_powder",
+          "qty": 0.25
+        },
+        {
+          "id": "pepper",
+          "qty": 0.125
+        }
+      ],
+      "steps": [
+        "Cook spaghetti in salted water; reserve a little pasta water.",
+        "Season and cook chicken in olive oil to 165°F (74°C), then slice.",
+        "Add spinach and garlic powder to the pan and cook until wilted.",
+        "Toss pasta with lemon juice, parmesan and pasta water; top with chicken and pepper."
+      ]
+    },
+    {
+      "id": "pork_rice_skillet",
+      "name": "Quick Pork & Vegetable Rice Skillet",
+      "slots": [
+        "dinner"
+      ],
+      "goals": [
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "one-pan",
+        "quick"
+      ],
+      "minutes": 25,
+      "items": [
+        {
+          "id": "pork_chop",
+          "qty": 130
+        },
+        {
+          "id": "rice",
+          "qty": 60
+        },
+        {
+          "id": "frozen_mixed_veg",
+          "qty": 100
+        },
+        {
+          "id": "soy_sauce",
+          "qty": 12
+        },
+        {
+          "id": "olive_oil",
+          "qty": 5
+        },
+        {
+          "id": "garlic_powder",
+          "qty": 0.25
+        }
+      ],
+      "steps": [
+        "Cook rice according to package directions.",
+        "Slice pork and cook in oil to 145°F (63°C); rest 3 minutes.",
+        "Add vegetables and garlic powder; cook until hot.",
+        "Fold in rice and soy sauce and stir until heated through."
+      ]
+    },
+    {
+      "id": "apple_cinnamon_yogurt",
+      "name": "Apple Cinnamon Greek Yogurt",
+      "slots": [
+        "snack"
+      ],
+      "goals": [
+        "cut",
+        "maintain"
+      ],
+      "tags": [
+        "quick",
+        "no-cook",
+        "budget"
+      ],
+      "minutes": 5,
+      "items": [
+        {
+          "id": "greek_yogurt",
+          "qty": 200
+        },
+        {
+          "id": "apple",
+          "qty": 1
+        },
+        {
+          "id": "oats",
+          "qty": 15
+        },
+        {
+          "id": "honey",
+          "qty": 5
+        }
+      ],
+      "steps": [
+        "Spoon Greek yogurt into a bowl.",
+        "Dice the apple and add it on top.",
+        "Finish with oats and a drizzle of honey."
+      ]
+    },
+    {
+      "id": "cheesy_egg_muffins",
+      "name": "Mini Cheesy Egg Muffins",
+      "slots": [
+        "snack",
+        "breakfast"
+      ],
+      "goals": [
+        "cut",
+        "maintain"
+      ],
+      "tags": [
+        "meal-prep",
+        "high-protein"
+      ],
+      "minutes": 20,
+      "items": [
+        {
+          "id": "egg",
+          "qty": 2
+        },
+        {
+          "id": "egg_whites",
+          "qty": 80
+        },
+        {
+          "id": "spinach",
+          "qty": 25
+        },
+        {
+          "id": "bell_pepper",
+          "qty": 0.25
+        },
+        {
+          "id": "cheddar",
+          "qty": 15
+        },
+        {
+          "id": "salt",
+          "qty": 0.125
+        }
+      ],
+      "steps": [
+        "Heat oven to 350°F (175°C) and lightly grease muffin cups.",
+        "Whisk eggs and egg whites; stir in chopped spinach, pepper and cheddar.",
+        "Divide into muffin cups and bake 15-18 minutes until set.",
+        "Cool briefly and serve, or refrigerate for a quick snack."
+      ]
+    },
+    {
+      "id": "cottage_banana_crunch",
+      "name": "Cottage Cheese Banana Crunch Bowl",
+      "slots": [
+        "snack"
+      ],
+      "goals": [
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "quick",
+        "no-cook",
+        "high-protein"
+      ],
+      "minutes": 5,
+      "items": [
+        {
+          "id": "cottage_cheese",
+          "qty": 180
+        },
+        {
+          "id": "banana",
+          "qty": 1
+        },
+        {
+          "id": "peanut_butter",
+          "qty": 10
+        },
+        {
+          "id": "oats",
+          "qty": 15
+        }
+      ],
+      "steps": [
+        "Spoon cottage cheese into a bowl.",
+        "Slice banana over the top.",
+        "Add oats and peanut butter; stir or leave layered."
+      ]
+    }
   ]
 }
