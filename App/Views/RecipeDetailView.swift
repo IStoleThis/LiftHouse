@@ -175,12 +175,55 @@ struct MealOptionsView: View {
     @EnvironmentObject private var store: AppStore
     @Environment(\.dismiss) private var dismiss
     let mealId: String
+    @State private var sortOption: RecipeSortOption = .price
+    @State private var ascending = true
+
+    private var sortedOptions: [MealOption] {
+        store.mealOptions(for: mealId).sorted { lhs, rhs in
+            let left: Double
+            let right: Double
+            switch sortOption {
+            case .price:
+                left = lhs.cost
+                right = rhs.cost
+            case .time:
+                left = Double(lhs.recipe.minutes)
+                right = Double(rhs.recipe.minutes)
+            case .calories:
+                left = lhs.nutrition.kcal
+                right = rhs.nutrition.kcal
+            case .protein:
+                left = lhs.nutrition.protein
+                right = rhs.nutrition.protein
+            }
+            if left == right { return lhs.recipe.name.localizedCaseInsensitiveCompare(rhs.recipe.name) == .orderedAscending }
+            return ascending ? left < right : left > right
+        }
+    }
 
     var body: some View {
         NavigationStack {
             List {
                 Section {
-                    ForEach(store.mealOptions(for: mealId)) { option in
+                    HStack {
+                        Menu {
+                            Picker("Sort recipes by", selection: $sortOption) {
+                                ForEach(RecipeSortOption.allCases) { option in
+                                    Label(option.rawValue, systemImage: option.symbol).tag(option)
+                                }
+                            }
+                        } label: {
+                            Label("Sort: \\(sortOption.rawValue)", systemImage: sortOption.symbol)
+                        }
+                        Spacer()
+                        Button {
+                            ascending.toggle()
+                        } label: {
+                            Label(ascending ? "Lowest first" : "Highest first",
+                                  systemImage: ascending ? "arrow.up" : "arrow.down")
+                        }
+                    }
+                    ForEach(sortedOptions) { option in
                         Button {
                             store.replaceMeal(mealId, with: option.recipe.id)
                             Haptics.success()
