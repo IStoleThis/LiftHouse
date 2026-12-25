@@ -3,6 +3,7 @@ import SwiftUI
 struct GroceriesView: View {
     @EnvironmentObject private var store: AppStore
     @State private var confirmReset = false
+    @State private var showWalmartShop = false
 
     var body: some View {
         let list = store.shoppingList
@@ -45,14 +46,29 @@ struct GroceriesView: View {
             .navigationTitle("Groceries")
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
+                    Button {
+                        showWalmartShop = true
+                    } label: {
+                        Label("Shop Walmart", systemImage: "cart")
+                    }
+                    .disabled(walmartItems.isEmpty)
+                }
+                ToolbarItem(placement: .secondaryAction) {
                     ShareLink(item: list.plainText(system: store.units, have: store.state.shoppingHave,
                                                    neededStaples: store.state.stapleNeeds)) {
-                        Image(systemName: "square.and.arrow.up")
+                        Label("Share list", systemImage: "square.and.arrow.up")
                     }
                 }
                 ToolbarItem(placement: .secondaryAction) {
                     Button("Uncheck everything") { confirmReset = true }
                 }
+            }
+            .sheet(isPresented: $showWalmartShop) {
+                WalmartShoppingView(
+                    title: "Weekly meal plan",
+                    items: walmartItems,
+                    footer: "These are product-search links, not a direct Walmart cart import. Confirm the product, package size, local price and availability on Walmart before adding it to your cart."
+                )
             }
             .confirmationDialog("Uncheck every item?", isPresented: $confirmReset, titleVisibility: .visible) {
                 Button("Uncheck everything", role: .destructive) {
@@ -60,6 +76,21 @@ struct GroceriesView: View {
                 }
             }
             .onAppear { store.ensureMealPlan() }
+        }
+    }
+
+    private var walmartItems: [WalmartShoppingItem] {
+        store.shoppingList.items.compactMap { item in
+            let isNeeded = item.isStaple
+                ? store.state.stapleNeeds.contains(item.id)
+                : !store.state.shoppingHave.contains(item.id)
+            guard isNeeded, !store.state.shoppingChecked.contains(item.id) else { return nil }
+            return WalmartShoppingItem(
+                id: item.id,
+                name: item.ingredient.name,
+                quantity: ShoppingListBuilder.purchaseText(item, system: store.units),
+                estimatedPrice: Units.money(item.checkoutCost)
+            )
         }
     }
 }
