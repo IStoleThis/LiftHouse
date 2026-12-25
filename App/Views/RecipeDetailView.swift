@@ -7,6 +7,7 @@ struct RecipeDetailView: View {
 
     @State private var browseServings: Double = 0
     @State private var showOptions = false
+    @State private var showWalmartShop = false
 
     /// When opened from the plan, follow the meal (it can be swapped while open).
     private var meal: PlannedMeal? {
@@ -29,6 +30,15 @@ struct RecipeDetailView: View {
         }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            if currentRecipe != nil {
+                ToolbarItem(placement: .primaryAction) {
+                    Button {
+                        showWalmartShop = true
+                    } label: {
+                        Label("Shop", systemImage: "cart")
+                    }
+                }
+            }
             if meal != nil {
                 ToolbarItem(placement: .primaryAction) {
                     Button {
@@ -43,6 +53,15 @@ struct RecipeDetailView: View {
             if let mealId = mealId {
                 MealOptionsView(mealId: mealId)
                     .environmentObject(store)
+            }
+        }
+        .sheet(isPresented: $showWalmartShop) {
+            if let recipe = currentRecipe {
+                WalmartShoppingView(
+                    title: recipe.name,
+                    items: walmartItems(for: recipe),
+                    footer: "Quantities are scaled to this recipe's current serving count. These are product-search links, not a direct Walmart cart import. Confirm package sizes and local availability on Walmart."
+                )
             }
         }
         .onAppear {
@@ -138,6 +157,20 @@ struct RecipeDetailView: View {
                 servingRow("Per serving", Units.money(costPerServing))
                 servingRow("This cook", Units.money(costPerServing * cookServings))
             }
+        }
+    }
+
+    private func walmartItems(for recipe: Recipe) -> [WalmartShoppingItem] {
+        let leftovers = meal.flatMap { store.state.mealPlan?.leftoverLunch(after: $0) }
+        let servings = (meal?.totalServings ?? browseServings) + (leftovers?.totalServings ?? 0)
+        return recipe.items.compactMap { item in
+            guard let ingredient = store.foods.ingredient(item.id) else { return nil }
+            return WalmartShoppingItem(
+                id: ingredient.id,
+                name: ingredient.name,
+                quantity: QuantityFormatter.describe(item.qty * servings, of: ingredient, system: store.units),
+                estimatedPrice: nil
+            )
         }
     }
 
