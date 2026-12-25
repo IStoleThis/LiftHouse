@@ -70,7 +70,7 @@ struct TodayView: View {
             }
         } else if let session = plannedSession {
             SessionPreviewCard(session: session, quick: $quick, units: store.units,
-                               heading: isToday ? "Today's workout" : selectedDate.formatted(.dateTime.weekday(.wide) .month(.abbreviated).day())) {
+                               heading: isToday ? "Today's workout" : selectedDate.formatted(.dateTime.weekday(.wide).month(.abbreviated).day())) {
                 activeSession = session
             }
         } else if dayPlan?.isWorkoutDay == false {
