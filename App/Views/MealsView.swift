@@ -253,21 +253,68 @@ struct MealCard: View {
     }
 }
 
+enum RecipeSortOption: String, CaseIterable, Identifiable {
+    case price = "Price"
+    case time = "Prep time"
+    case calories = "Calories"
+    case protein = "Protein"
+
+    var id: String { rawValue }
+    var symbol: String {
+        switch self {
+        case .price: return "dollarsign.circle"
+        case .time: return "clock"
+        case .calories: return "flame"
+        case .protein: return "figure.strengthtraining.traditional"
+        }
+    }
+}
+
 struct RecipeBrowser: View {
     @EnvironmentObject private var store: AppStore
+    @State private var sortOption: RecipeSortOption = .price
+    @State private var ascending = true
 
     var body: some View {
         List {
+            Section {
+                HStack(spacing: 12) {
+                    Menu {
+                        Picker("Sort recipes by", selection: $sortOption) {
+                            ForEach(RecipeSortOption.allCases) { option in
+                                Label(option.rawValue, systemImage: option.symbol).tag(option)
+                            }
+                        }
+                    } label: {
+                        Label("Sort: \\(sortOption.rawValue)", systemImage: sortOption.symbol)
+                            .font(.subheadline.weight(.semibold))
+                    }
+                    .accessibilityLabel("Sort recipes by \\(sortOption.rawValue)")
+
+                    Spacer()
+
+                    Button {
+                        ascending.toggle()
+                    } label: {
+                        Label(ascending ? "Lowest first" : "Highest first",
+                              systemImage: ascending ? "arrow.up" : "arrow.down")
+                            .font(.subheadline)
+                    }
+                    .accessibilityLabel(ascending ? "Sort lowest to highest" : "Sort highest to lowest")
+                }
+                .padding(.vertical, 4)
+            }
+
             ForEach(MealSlot.allCases) { slot in
                 Section(slot.title) {
-                    ForEach(store.foods.recipes(for: slot)) { recipe in
+                    ForEach(sortedRecipes(store.foods.recipes(for: slot))) { recipe in
                         let nutrition = store.foods.nutrition(of: recipe)
                         NavigationLink {
                             RecipeDetailView(recipeId: recipe.id, mealId: nil)
                         } label: {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(recipe.name)
-                                Text("\(Int(nutrition.kcal)) kcal · \(Int(nutrition.protein)) g protein · \(Units.money(store.foods.costPerServing(of: recipe, overrides: store.state.priceOverrides)))/serving")
+                                Text("\\(Int(nutrition.kcal)) kcal · \\(Int(nutrition.protein)) g protein · \\(Units.money(store.foods.costPerServing(of: recipe, overrides: store.state.priceOverrides)))/serving · \\(recipe.minutes) min")
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
@@ -277,5 +324,28 @@ struct RecipeBrowser: View {
             }
         }
         .navigationTitle("Recipes")
+    }
+
+    private func sortedRecipes(_ recipes: [Recipe]) -> [Recipe] {
+        recipes.sorted { lhs, rhs in
+            let left: Double
+            let right: Double
+            switch sortOption {
+            case .price:
+                left = store.foods.costPerServing(of: lhs, overrides: store.state.priceOverrides)
+                right = store.foods.costPerServing(of: rhs, overrides: store.state.priceOverrides)
+            case .time:
+                left = Double(lhs.minutes)
+                right = Double(rhs.minutes)
+            case .calories:
+                left = store.foods.nutrition(of: lhs).kcal
+                right = store.foods.nutrition(of: rhs).kcal
+            case .protein:
+                left = store.foods.nutrition(of: lhs).protein
+                right = store.foods.nutrition(of: rhs).protein
+            }
+            if left == right { return lhs.name.localizedCaseInsensitiveCompare(rhs.name) == .orderedAscending }
+            return ascending ? left < right : left > right
+        }
     }
 }
