@@ -4,7 +4,11 @@ struct OnboardingView: View {
     @EnvironmentObject private var store: AppStore
     @State private var step = 0
 
-    private let titles = ["Welcome", "About you", "Your lifts", "Bodyweight", "Equipment", "Schedule", "Household"]
+    private var titles: [String] {
+        store.state.trainingMode == .calisthenics
+            ? ["Welcome", "About you", "Bodyweight", "Equipment", "Schedule", "Household"]
+            : ["Welcome", "About you", "Your lifts", "Bodyweight", "Equipment", "Schedule", "Household"]
+    }
     private var lastStep: Int { titles.count - 1 }
 
     var body: some View {
@@ -23,32 +27,54 @@ struct OnboardingView: View {
     }
 
     @ViewBuilder private var content: some View {
-        switch step {
-        case 0:
-            WelcomeStep(units: $store.state.units)
-        case 1:
-            Form { BodySection(profile: $store.state.profile, units: store.state.units) }
+        if store.state.trainingMode == .calisthenics {
+            switch step {
+            case 0:
+                WelcomeStep(units: $store.state.units, trainingMode: $store.state.trainingMode)
+            case 1:
+                Form { BodySection(profile: $store.state.profile, units: store.state.units) }
+                    .scrollDismissesKeyboard(.interactively)
+            case 2:
+                Form { BodyweightSection(strength: $store.state.strength) }
+                    .scrollDismissesKeyboard(.interactively)
+            case 3:
+                Form { CalisthenicsEquipmentSection(equipment: $store.state.equipment) }
+            case 4:
+                Form { ScheduleSection(schedule: $store.state.schedule) }
+            default:
+                Form {
+                    HouseholdSection(household: $store.state.household)
+                    BudgetSection(household: $store.state.household)
+                }
                 .scrollDismissesKeyboard(.interactively)
-        case 2:
-            Form { LiftMaxesSection(strength: $store.state.strength, units: store.state.units) }
-                .scrollDismissesKeyboard(.interactively)
-        case 3:
-            Form { BodyweightSection(strength: $store.state.strength) }
-                .scrollDismissesKeyboard(.interactively)
-        case 4:
-            Form { EquipmentSection(equipment: $store.state.equipment, units: store.state.units) }
-                .scrollDismissesKeyboard(.interactively)
-        case 5:
-            Form { ScheduleSection(schedule: $store.state.schedule) }
-        default:
-            Form {
-                HouseholdSection(household: $store.state.household)
-                BudgetSection(household: $store.state.household)
             }
-            .scrollDismissesKeyboard(.interactively)
+        } else {
+            switch step {
+            case 0:
+                WelcomeStep(units: $store.state.units, trainingMode: $store.state.trainingMode)
+            case 1:
+                Form { BodySection(profile: $store.state.profile, units: store.state.units) }
+                    .scrollDismissesKeyboard(.interactively)
+            case 2:
+                Form { LiftMaxesSection(strength: $store.state.strength, units: store.state.units) }
+                    .scrollDismissesKeyboard(.interactively)
+            case 3:
+                Form { BodyweightSection(strength: $store.state.strength) }
+                    .scrollDismissesKeyboard(.interactively)
+            case 4:
+                Form { EquipmentSection(equipment: $store.state.equipment, units: store.state.units) }
+                    .scrollDismissesKeyboard(.interactively)
+            case 5:
+                Form { ScheduleSection(schedule: $store.state.schedule) }
+            default:
+                Form {
+                    HouseholdSection(household: $store.state.household)
+                    BudgetSection(household: $store.state.household)
+                }
+                .scrollDismissesKeyboard(.interactively)
+            }
         }
     }
-
     private var footer: some View {
         HStack {
             if step > 0 {
@@ -76,6 +102,7 @@ struct OnboardingView: View {
 
 private struct WelcomeStep: View {
     @Binding var units: UnitSystem
+    @Binding var trainingMode: TrainingMode
 
     var body: some View {
         ScrollView {
@@ -89,6 +116,13 @@ private struct WelcomeStep: View {
                 Text("Short home workouts that adapt to you, plus meal plans, a grocery list and a budget for your whole household.")
                     .font(.title3)
                     .foregroundStyle(.secondary)
+                Picker("Workout style", selection: $trainingMode) {
+                    ForEach(TrainingMode.allCases) { mode in
+                        Text(mode.title).tag(mode)
+                    }
+                }
+                .pickerStyle(.segmented)
+                Text(trainingMode.detail).font(.footnote).foregroundStyle(.secondary)
                 Picker("Units", selection: $units) {
                     ForEach(UnitSystem.allCases) { system in
                         Text(system.title).tag(system)

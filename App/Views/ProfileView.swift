@@ -34,6 +34,15 @@ struct ProfileView: View {
                     }
                 }
 
+                Section("Training") {
+                    Picker("Workout style", selection: $store.state.trainingMode) {
+                        ForEach(TrainingMode.allCases) { mode in
+                            Text(mode.title).tag(mode)
+                        }
+                    }
+                    Text(store.state.trainingMode.detail).font(.footnote).foregroundStyle(.secondary)
+                }
+
                 Section("Settings") {
                     NavigationLink {
                         EditorForm(title: "Body & goal") {

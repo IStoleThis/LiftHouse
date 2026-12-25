@@ -31,11 +31,13 @@ Every push to `main` runs the tests, builds a new IPA and publishes a release, s
 **Setup:** your body stats and goal (cut / maintain / bulk), one-rep maxes (or estimate them from any set: weight × reps), max pull-ups, push-ups, sit-ups and bodyweight squats, your equipment, training days, session length, reminder time, household size and weekly grocery budget.
 
 **Workouts**
-- 2-5 lifting days a week (full body or upper/lower); the other days are 15-minute recovery days (walk + mobility).
+- Choose **Strength training** or **Calisthenics only** during setup or later in Me → Training. Strength keeps the existing 4-week lifting program; calisthenics generates bodyweight-only sessions with push, pull, legs and core work, beginner-friendly variations, ability-based rep targets, rest periods and a deload week.
+- 2-5 training days a week (full body or upper/lower); the other days are 15-minute recovery days (walk + mobility).
 - Main lifts run on a 4-week wave from a training max (90% of your 1RM): 5s, 3s, 5-3-1, then a deload week. The last set of each heavy day is "as many good reps as you can"; those reps raise your training maxes after each cycle (or drop them 10% if you missed reps).
 - Sessions are trimmed to fit your time (20/30/45/60 min). Supersets keep them short. A **quick version** (main lift + one superset, ~15 min) is one tap away for busy days.
 - Anti-burnout: deload every 4th week, the program waits for you instead of skipping missed days, two "too much" ratings in a row lighten the next session ~10%, and coming back after 10+ days eases you in.
-- Bodyweight work scales with you: pull-up negatives → clusters → pull-ups → weighted; incline → push-ups → ring push-ups; dead bugs → hanging knee raises → leg raises and ring fallouts. Fixed kettlebell/dumbbell work progresses by reps.
+- In strength mode, bodyweight work scales with you: pull-up negatives → clusters → pull-ups → weighted; incline → push-ups → ring push-ups; dead bugs → hanging knee raises → leg raises and ring fallouts. Fixed kettlebell/dumbbell work progresses by reps.
+- Calisthenics-only mode never assigns external weights; pull-up bar and rings are optional bodyweight-training tools, with floor-based alternatives when they're unavailable.
 - No rack? Squats become goblet + split squats and bench days use the floor press. No barbell at all also works.
 - Guided player: warm-up sets, plate math per side, rest timer (with a notification if you leave the app), per-exercise form cues, and a quick "how did that feel?" at the end.
 

@@ -53,7 +53,13 @@ enum ExerciseCatalog {
             make("ring_face_pull", "Ring Face Pulls", ["Lean back holding the rings", "Pull toward your forehead with elbows high", "Squeeze your upper back"]),
             make("glute_bridge", "Glute Bridges", ["Feet flat, knees bent", "Drive your hips up and squeeze", "Pause one second at the top"]),
             make("dead_hang", "Dead Hang", ["Hang with straight arms", "Relax and breathe; great for shoulders and grip"]),
-            make("burpee", "Burpees", ["Chest to the floor, jump at the top", "Steady pace beats sprinting and stopping"])
+            make("burpee", "Burpees", ["Chest to the floor, jump at the top", "Steady pace beats sprinting and stopping"]),
+            make("pike_push_up", "Pike Push-ups", ["Start in an inverted V with hips high", "Lower the crown of your head toward the floor", "Press the floor away without flaring your elbows"]),
+            make("reverse_lunge_bw", "Reverse Lunges", perSide: true, ["Step back softly and lower under control", "Keep your front knee tracking over your toes", "Push through the front foot to stand"]),
+            make("single_leg_glute_bridge", "Single-Leg Glute Bridges", perSide: true, ["Keep hips level", "Drive through the planted heel", "Pause and squeeze at the top"]),
+            make("hollow_hold", "Hollow Body Hold", ["Press your lower back into the floor", "Keep ribs tucked and legs extended", "Bend knees to make the hold easier"]),
+            make("superman", "Superman Raises", ["Lie face down with arms extended", "Lift arms and legs gently", "Pause briefly, then lower with control"]),
+            make("scapular_pull_up", "Scapular Pull-ups", ["Hang with straight elbows", "Pull shoulder blades down away from ears", "Relax slowly without bending elbows"])
         ]
         var map: [String: ExerciseInfo] = [:]
         for item in list { map[item.id] = item }

@@ -136,6 +136,11 @@ final class AppStore: ObservableObject {
         var program = state.program
         if offset > 0 { program.lightenNext = false }
         let position = ProgramEngine.position(of: state.program, offset: offset, sessionsPerWeek: daysPerWeek)
+        if state.trainingMode == .calisthenics {
+            return CalisthenicsProgramEngine.makeSession(position: position, program: program,
+                                                         equipment: state.equipment, minutes: quick ? 15 : state.schedule.sessionMinutes,
+                                                         quick: quick)
+        }
         return ProgramEngine.makeSession(position: position, program: program, context: programContext, quick: quick)
     }
 
@@ -256,7 +261,9 @@ final class AppStore: ObservableObject {
         let log = SessionLog(id: UUID(), date: Date(), durationSeconds: duration, feedback: feedback,
                              session: session, results: results)
         var program = state.program
-        let messages = ProgramEngine.apply(log: log, to: &program, context: programContext)
+        let messages = state.trainingMode == .calisthenics
+            ? CalisthenicsProgramEngine.apply(log: log, to: &program, sessionsPerWeek: daysPerWeek)
+            : ProgramEngine.apply(log: log, to: &program, context: programContext)
         state.program = program
         state.logs.append(log)
         let minutes = max(1, duration / 60)
