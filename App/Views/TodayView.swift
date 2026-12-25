@@ -6,13 +6,14 @@ struct TodayView: View {
 
     @State private var quick = false
     @State private var activeSession: PlannedSession?
+    @State private var selectedDate = Calendar.current.startOfDay(for: Date())
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
-                    WeekStripCard()
-                    workoutCard
+                    WeekStripCard(selectedDate: $selectedDate)
+                    selectedDayCard
                     TodayMealsCard(selectTab: selectTab)
                     TipCard()
                 }
@@ -43,16 +44,48 @@ struct TodayView: View {
         return name.isEmpty ? part : "\(part), \(name)"
     }
 
-    @ViewBuilder private var workoutCard: some View {
-        if store.didTrainToday {
-            DoneTodayCard()
-        } else if store.isWorkoutDayToday {
-            SessionPreviewCard(session: store.session(quick: quick), quick: $quick, units: store.units) {
-                activeSession = store.session(quick: quick)
+    @ViewBuilder private var selectedDayCard: some View {
+        let calendar = Calendar.current
+        let isToday = calendar.isDateInToday(selectedDate)
+        let loggedSession = store.state.logs.first { calendar.isDate($0.date, inSameDayAs: selectedDate) }?.session
+        let dayPlan = store.upcomingDays(21).first { calendar.isDate($0.date, inSameDayAs: selectedDate) }
+        let plannedSession = dayPlan?.sessionOffset.map { store.session(offset: $0, quick: quick) }
+
+        if let session = loggedSession {
+            Card {
+                Label("Workout completed", systemImage: "checkmark.circle.fill")
+                    .font(.headline).foregroundStyle(Theme.recovery)
+                Text(session.name).font(.title2.weight(.bold))
+                Text(session.focus).font(.subheadline).foregroundStyle(.secondary)
+                Text("Completed on \(selectedDate.formatted(.dateTime.weekday(.wide).month(.abbreviated).day()))")
+                    .font(.caption).foregroundStyle(.secondary)
+                ForEach(session.allExercises) { exercise in
+                    HStack {
+                        Text(exercise.name).font(.subheadline)
+                        Spacer()
+                        Text(ProgramEngine.setSummary(exercise, units: store.units))
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+            }
+        } else if let session = plannedSession {
+            SessionPreviewCard(session: session, quick: $quick, units: store.units,
+                               heading: isToday ? "Today's workout" : selectedDate.formatted(.dateTime.weekday(.wide) .month(.abbreviated).day())) {
+                activeSession = session
+            }
+        } else if dayPlan?.isWorkoutDay == false {
+            Card {
+                Eyebrow(text: isToday ? "Recovery day" : "Rest day", color: Theme.recovery)
+                Text("A day to recover").font(.title3.weight(.bold))
+                Text("No scheduled workout for this day. Rest and recovery are part of the plan.")
+                    .font(.subheadline).foregroundStyle(.secondary)
             }
         } else {
-            RecoveryCard(quick: $quick) {
-                activeSession = store.session(quick: quick)
+            Card {
+                Eyebrow(text: selectedDate.formatted(.dateTime.weekday(.wide).month(.abbreviated).day()))
+                Text("No workout scheduled").font(.title3.weight(.bold))
+                Text("There isn't a planned or recorded workout for this day.")
+                    .font(.subheadline).foregroundStyle(.secondary)
             }
         }
     }
@@ -60,6 +93,7 @@ struct TodayView: View {
 
 struct WeekStripCard: View {
     @EnvironmentObject private var store: AppStore
+    @Binding var selectedDate: Date
 
     var body: some View {
         let progress = store.weekProgress
@@ -79,7 +113,12 @@ struct WeekStripCard: View {
             }
             HStack(spacing: 6) {
                 ForEach(store.currentWeekDays) { day in
-                    DayDot(day: day)
+                    Button {
+                        selectedDate = Calendar.current.startOfDay(for: day.date)
+                    } label: {
+                        DayDot(day: day, isSelected: Calendar.current.isDate(day.date, inSameDayAs: selectedDate))
+                    }
+                    .buttonStyle(.plain)
                 }
             }
         }
@@ -88,6 +127,7 @@ struct WeekStripCard: View {
 
 private struct DayDot: View {
     let day: WeekDayStatus
+    var isSelected: Bool = false
 
     var body: some View {
         VStack(spacing: 6) {
@@ -106,7 +146,8 @@ private struct DayDot: View {
                     Image(systemName: "dumbbell.fill").font(.caption2).foregroundStyle(day.isPast ? Color.secondary : Theme.accent)
                 }
             }
-            .overlay(Circle().stroke(day.isToday ? Theme.accent : Color.clear, lineWidth: 2))
+            .overlay(Circle().stroke(isSelected ? Theme.accent : Color.clear, lineWidth: isSelected ? 3 : 0))
+            .overlay(Circle().stroke(day.isToday && !isSelected ? Theme.accent.opacity(0.55) : Color.clear, lineWidth: 1))
         }
         .frame(maxWidth: .infinity)
     }
@@ -122,13 +163,14 @@ struct SessionPreviewCard: View {
     let session: PlannedSession
     @Binding var quick: Bool
     let units: UnitSystem
+    var heading: String = "Today's workout"
     let onStart: () -> Void
 
     var body: some View {
         Card {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Eyebrow(text: "Today's workout")
+                    Eyebrow(text: heading)
                     Text(session.name).font(.title2.weight(.bold))
                     Text(session.focus).font(.subheadline).foregroundStyle(.secondary)
                     Text(session.weekLabel).font(.caption).foregroundStyle(.secondary)
