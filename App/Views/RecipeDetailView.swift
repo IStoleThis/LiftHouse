@@ -311,7 +311,7 @@ struct MealOptionsView: View {
                             Spacer()
                             Text(weekday(partner, .abbreviated))
                                 .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.secondary)
                         }
                     }
                 }
@@ -349,7 +349,7 @@ struct MealOptionsView: View {
         }
         if found.isEmpty {
             Text("No recipes match \u{201C}\(search)\u{201D}.")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.secondary)
         } else {
             Section {
                 ForEach(found) { option in row(option) }
@@ -367,10 +367,10 @@ struct MealOptionsView: View {
                     .foregroundStyle(Color.primary)
                 Text("You: \(ServingsText.text(option.userServings)) · \(Int(option.nutrition.kcal)) kcal · \(Int(option.nutrition.protein)) g protein")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.secondary)
                 Text("\(store.costText(option.cost, for: option.recipe)) for this meal · \(option.recipe.minutes) min")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.secondary)
             }
         }
     }

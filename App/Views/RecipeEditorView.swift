@@ -131,7 +131,7 @@ struct RecipeEditorView: View {
                 .foregroundStyle(Color.primary)
             Spacer()
             Text(item.unit.text(item.amount, of: ingredient))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.secondary)
         }
     }
 
@@ -316,7 +316,7 @@ private struct IngredientPicker: View {
                 Spacer()
                 if let item = item {
                     Text(item.unit.text(item.amount, of: ingredient))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.secondary)
                     Image(systemName: "checkmark")
                         .foregroundStyle(Theme.accent)
                 }

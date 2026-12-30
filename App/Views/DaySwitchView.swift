@@ -96,7 +96,7 @@ struct DaySwitchView: View {
                         store.moveWorkout(from: other.date, to: date)
                     } label: {
                         SwitchRow(title: "Move \(store.session(offset: other.sessionOffset ?? 0).name) here",
-                                  detail: "\(longDay(other.date)) becomes your rest day", symbol: "arrow.left.arrow.right")
+                                  detail: "\(Calendar.current.isDateInToday(other.date) ? "Today" : longDay(other.date)) becomes your rest day", symbol: "arrow.left.arrow.right")
                     }
                 }
             } header: {
