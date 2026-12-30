@@ -238,6 +238,8 @@ private struct IngredientPicker: View {
     private let startedAt: String?
     @State private var path: [Page]
     @State private var search = ""
+    /// Counts finished ingredients, so the search field closes after each one.
+    @State private var finished = 0
 
     private enum Page: Hashable {
         case amount(String)
@@ -261,6 +263,7 @@ private struct IngredientPicker: View {
                     section(aisle.title, matches.filter { !$0.isCustom && $0.aisle == aisle })
                 }
             }
+            .background(SearchCloser(trigger: finished))
             .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Chicken, rice, onion…")
             .navigationTitle("Add ingredients")
             .navigationBarTitleDisplayMode(.inline)
@@ -371,9 +374,25 @@ private struct IngredientPicker: View {
             // The list, ready for the next one.
             search = ""
             path = []
+            finished += 1
         } else {
             dismiss()
         }
+    }
+}
+
+/// Closes an open search field when `trigger` changes. While it's open it hides the toolbar, Done button included.
+/// It has to sit inside the searchable view to reach the field.
+private struct SearchCloser: View {
+    @Environment(\.dismissSearch) private var dismissSearch
+    let trigger: Int
+
+    var body: some View {
+        Color.clear
+            .onChange(of: trigger) { _ in
+                // Once the list has slid back into view.
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { dismissSearch() }
+            }
     }
 }
 
@@ -502,7 +521,7 @@ private struct IngredientEditor: View {
             }
             Section {
                 NumberField(title: "Price ($)", value: $draft.price, fractionDigits: 2)
-                amountRow(draft.unit == .piece ? "How many you get" : "Package size", $draft.packAmount, $draft.packUnit)
+                amountRow(draft.unit == .piece ? "Pieces per pack" : "Package size", $draft.packAmount, $draft.packUnit)
             } header: {
                 Text("Price (optional)")
             } footer: {
