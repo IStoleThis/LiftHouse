@@ -347,25 +347,32 @@ private struct IngredientPicker: View {
 
     @ViewBuilder private func amountPage(_ id: String) -> some View {
         if let ingredient = store.foods.ingredient(id) {
-            let index = draft.items.firstIndex { $0.ingredientId == id }
             let mine = store.customIngredient(id)
-            AmountEditor(ingredient: ingredient, item: index.map { draft.items[$0] }, servings: draft.servings,
-                         system: store.units, onEditDetails: mine.map { mine in { path.append(.details(mine)) } }) { amount, unit in
-                if let index = index {
-                    draft.items[index].amount = amount
-                    draft.items[index].unit = unit
-                } else {
-                    draft.items.append(CustomRecipeItem(ingredientId: id, amount: amount, unit: unit))
-                }
-                Haptics.tap()
-                if startedAt == nil {
-                    // Back to the list, ready for the next one.
-                    search = ""
-                    path = []
-                } else {
-                    dismiss()
+            AmountEditor(ingredient: ingredient, item: draft.items.first { $0.ingredientId == id }, servings: draft.servings,
+                         system: store.units, onEditDetails: mine.map { mine in { path.append(.details(mine)) } },
+                         onRemove: { finish { draft.items.removeAll { $0.ingredientId == id } } }) { amount, unit in
+                finish {
+                    if let index = draft.items.firstIndex(where: { $0.ingredientId == id }) {
+                        draft.items[index].amount = amount
+                        draft.items[index].unit = unit
+                    } else {
+                        draft.items.append(CustomRecipeItem(ingredientId: id, amount: amount, unit: unit))
+                    }
                 }
             }
+        }
+    }
+
+    /// Changes the recipe, then goes back to where you came from.
+    private func finish(_ change: () -> Void) {
+        change()
+        Haptics.tap()
+        if startedAt == nil {
+            // The list, ready for the next one.
+            search = ""
+            path = []
+        } else {
+            dismiss()
         }
     }
 }
@@ -375,9 +382,11 @@ private struct AmountEditor: View {
     let ingredient: Ingredient
     let servings: Int
     let onEditDetails: (() -> Void)?
+    let onRemove: () -> Void
     let onSave: (Double, AmountUnit) -> Void
     private let units: [AmountUnit]
-    private let isNew: Bool
+    /// Fixed when the page opens, so nothing changes under your finger as it closes.
+    @State private var isNew: Bool
     @State private var amount: Double
     @State private var unit: AmountUnit
 
@@ -386,13 +395,14 @@ private struct AmountEditor: View {
     ]
 
     init(ingredient: Ingredient, item: CustomRecipeItem?, servings: Int, system: UnitSystem,
-         onEditDetails: (() -> Void)?, onSave: @escaping (Double, AmountUnit) -> Void) {
+         onEditDetails: (() -> Void)?, onRemove: @escaping () -> Void, onSave: @escaping (Double, AmountUnit) -> Void) {
         self.ingredient = ingredient
         self.servings = servings
         self.onEditDetails = onEditDetails
+        self.onRemove = onRemove
         self.onSave = onSave
         units = AmountUnit.options(for: ingredient, system: system)
-        isNew = item == nil
+        _isNew = State(initialValue: item == nil)
         _amount = State(initialValue: item?.amount ?? 0)
         _unit = State(initialValue: item?.unit ?? units.first ?? .count)
     }
@@ -437,6 +447,11 @@ private struct AmountEditor: View {
                 .disabled(amount <= 0)
             }
             .listRowBackground(Color.clear)
+            if !isNew {
+                Section {
+                    Button("Remove from recipe", role: .destructive, action: onRemove)
+                }
+            }
         }
         .navigationTitle(ingredient.name)
         .navigationBarTitleDisplayMode(.inline)
