@@ -58,4 +58,9 @@ shot program -demo -tab 1
 shot meals -demo -tab 2
 shot groceries -demo -tab 3
 shot me -demo -tab 4
+shot switch-workout -demo -tab 1 -sheet workout
+shot switch-rest-day -demo -tab 1 -sheet rest
+shot switch-meal -demo -tab 2 -sheet meal
+shot recipe-editor -demo -tab 2 -sheet recipe
+shot ingredients -demo -tab 2 -sheet ingredients
 ls -l "$OUT"

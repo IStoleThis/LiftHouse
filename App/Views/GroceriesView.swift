@@ -73,6 +73,7 @@ private struct BudgetSummary: View {
         let budget = store.state.household.weeklyBudget
         let checkout = list.checkoutCost(have: store.state.shoppingHave, neededStaples: store.state.stapleNeeds)
         let leftover = list.leftoverValue(have: store.state.shoppingHave, neededStaples: store.state.stapleNeeds)
+        let unpriced = list.items.filter { !$0.isPriced && !$0.isStaple && !store.state.shoppingHave.contains($0.id) }.count
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
                 Text("Meals this week").font(.subheadline)
@@ -97,6 +98,11 @@ private struct BudgetSummary: View {
             Text("About \(Units.moneyRounded(leftover)) of that is extra in whole bags, jars and tubs that carries into next week. Swipe left on anything you already have to drop it from the total.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+            if unpriced > 0 {
+                Text("Not counting \(unpriced) item\(unpriced == 1 ? "" : "s") without a price. Add one under Edit grocery prices.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
         }
         .padding(.vertical, 4)
     }
@@ -128,7 +134,7 @@ private struct GroceryRow: View {
                     .foregroundStyle(.secondary)
             }
             Spacer()
-            Text(have ? "Have it" : Units.money(item.checkoutCost))
+            Text(have ? "Have it" : (item.isPriced ? Units.money(item.checkoutCost) : "No price"))
                 .font(.subheadline.monospacedDigit())
                 .foregroundStyle(.secondary)
         }
@@ -167,13 +173,13 @@ private struct StapleRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.ingredient.name)
                     .strikethrough(checked)
-                Text(needed ? "Buying: \(item.packs) × \(item.ingredient.packLabel)" : "Using \(QuantityFormatter.shoppingAmount(item.amount, of: item.ingredient, system: store.units))")
+                Text(needed && item.isPriced ? "Buying: \(item.packs) × \(item.ingredient.packLabel)" : "Using \(QuantityFormatter.shoppingAmount(item.amount, of: item.ingredient, system: store.units))")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
             Spacer()
             if needed {
-                Text(Units.money(item.checkoutCost))
+                Text(item.isPriced ? Units.money(item.checkoutCost) : "No price")
                     .font(.subheadline.monospacedDigit())
                     .foregroundStyle(.secondary)
             }

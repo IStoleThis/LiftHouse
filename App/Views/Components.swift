@@ -70,6 +70,49 @@ struct TagChip: View {
     }
 }
 
+/// The round button next to anything you can switch.
+struct SwitchButton: View {
+    let label: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: "arrow.left.arrow.right")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Theme.accent)
+                .frame(width: 36, height: 36)
+                .background(Theme.accent.opacity(0.14), in: Circle())
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.borderless)
+        .accessibilityLabel(label)
+    }
+}
+
+/// A pill that's either on or off, for picking several things from a short row.
+struct ToggleChip: View {
+    let title: String
+    @Binding var isOn: Bool
+
+    var body: some View {
+        Button {
+            isOn.toggle()
+        } label: {
+            Text(title)
+                .font(.footnote.weight(.semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .padding(.horizontal, 4)
+                .frame(maxWidth: .infinity, minHeight: 38)
+                .background(isOn ? Theme.accent : Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                .foregroundStyle(isOn ? Color.white : Color.primary)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isOn ? .isSelected : [])
+    }
+}
+
 /// A number field that edits as text and writes back a Double as you type.
 struct NumberField: View {
     let title: String
@@ -77,6 +120,8 @@ struct NumberField: View {
     var fractionDigits: Int = 0
     var unit: String?
     var prompt: String = "0"
+    /// Open the keyboard as soon as the field shows up.
+    var startsFocused = false
 
     @State private var text = ""
     @FocusState private var focused: Bool
@@ -103,9 +148,17 @@ struct NumberField: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .onAppear { text = format(value) }
+        .onAppear {
+            text = format(value)
+            if startsFocused {
+                // The screen has to finish sliding in before it can take focus.
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { focused = true }
+            }
+        }
         .onChange(of: value) { newValue in
-            if !focused { text = format(newValue) }
+            // Something other than typing changed it, like a shortcut button.
+            let typed = Double(text.replacingOccurrences(of: ",", with: ".")) ?? 0
+            if !focused || abs(typed - newValue) > 0.0001 { text = format(newValue) }
         }
     }
 

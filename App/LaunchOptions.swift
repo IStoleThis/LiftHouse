@@ -17,4 +17,10 @@ enum LaunchOptions {
 
     /// Open the next workout straight away.
     static var openWorkout: Bool { arguments.contains("-workout") }
+
+    /// A sheet to open on launch (`-sheet recipe`, `ingredients`, `meal`, `workout` or `rest`).
+    static var sheet: String? {
+        guard let index = arguments.firstIndex(of: "-sheet"), index + 1 < arguments.count else { return nil }
+        return arguments[index + 1]
+    }
 }

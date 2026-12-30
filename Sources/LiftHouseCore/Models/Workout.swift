@@ -192,10 +192,31 @@ struct AmrapEntry: Codable, Equatable {
     var reps: Int
 }
 
+/// Where a workout sits in the program.
+struct ProgramPosition: Codable, Hashable, Comparable {
+    var cycle: Int
+    var week: Int
+    var sessionInWeek: Int
+
+    static func < (lhs: ProgramPosition, rhs: ProgramPosition) -> Bool {
+        (lhs.cycle, lhs.week, lhs.sessionInWeek) < (rhs.cycle, rhs.week, rhs.sessionInWeek)
+    }
+}
+
+/// Upcoming workouts you've put in a different order than the program's own.
+struct SessionOrder: Codable, Equatable {
+    /// The number of training days this order was made for.
+    var sessionsPerWeek: Int
+    var positions: [ProgramPosition]
+}
+
 struct ProgramState: Codable, Equatable {
+    /// `cycle`, `week` and `sessionInWeek` are the next workout, or the first one after `order` when that's set.
     var cycle = 1
     var week = 1
     var sessionInWeek = 0
+    /// Set while you have workouts switched around. Optional so older saves still load. See `SessionQueue`.
+    var order: SessionOrder?
     /// Keyed by `Lift.rawValue`.
     var trainingMaxKg: [String: Double] = [:]
     /// Reps you could do in one set right now, keyed by `BodyweightTest.rawValue`.

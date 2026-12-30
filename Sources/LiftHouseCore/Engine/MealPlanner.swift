@@ -90,22 +90,31 @@ enum MealPlanner {
 
         if inputs.household.kids > 0 && inputs.household.shares(slot) && recipe.isKidFriendly { score += 0.5 }
         if slot == .lunch && recipe.tags.contains("meal-prep") { score += 0.3 }
+        // You added it because you like it.
+        if recipe.isCustom { score += 1 }
         return score
     }
 
     // MARK: - Building
 
-    static func makePlan(db: FoodDatabase, inputs: MealPlanInputs) -> MealPlan {
+    /// Builds a week of meals. Meals you picked in `current` stay where they are and the rest is planned around them.
+    static func makePlan(db: FoodDatabase, inputs: MealPlanInputs, keepingPicksFrom current: MealPlan? = nil) -> MealPlan {
         var rng = SeededGenerator(seed: inputs.seed)
         let household = inputs.household
         let slotTargets = NutritionEngine.slotTargets(inputs.targets, includeSnack: household.includeSnack)
         var usage: [String: Int] = [:]
         var lastDay: [String: Int] = [:]
         var meals: [PlannedMeal] = []
+        var picks: [String: Recipe] = [:]
+        for meal in current?.meals ?? [] where meal.isPicked {
+            guard let recipe = db.recipe(meal.recipeId) else { continue }
+            picks[meal.id] = recipe
+            usage[recipe.id, default: 0] += 1
+        }
 
         // Recipes that suit your goal come first; others only if variety caps run out.
         func choose(_ slot: MealSlot, day: Int, target: SlotTarget) -> Recipe? {
-            let all = db.recipes(for: slot)
+            let all = db.recipes(for: slot).filter { $0.autoPlan }
             let onGoal = all.filter { $0.goals.contains(inputs.goal) }
             for pool in [onGoal, all] {
                 var best: Recipe?
@@ -124,26 +133,36 @@ enum MealPlanner {
             return all.first
         }
 
-        func add(_ recipe: Recipe, day: Int, slot: MealSlot, target: SlotTarget, leftovers: Bool = false) {
+        func add(_ recipe: Recipe, day: Int, slot: MealSlot, target: SlotTarget, leftovers: Bool = false, picked: Bool = false) {
             let kcal = db.nutrition(of: recipe).kcal
             meals.append(PlannedMeal(
-                id: "d\(day)-\(slot.rawValue)",
+                id: mealId(day: day, slot: slot),
                 day: day,
                 slot: slot,
                 recipeId: recipe.id,
                 userServings: portion(recipeKcal: kcal, targetKcal: target.calories, slot: slot),
                 householdServings: household.shares(slot) ? household.otherServings : 0,
-                isLeftovers: leftovers
+                isLeftovers: leftovers,
+                picked: picked ? true : nil
             ))
-            if !leftovers { usage[recipe.id, default: 0] += 1 }
+            if !leftovers && !picked { usage[recipe.id, default: 0] += 1 }
             lastDay[recipe.id] = day
+        }
+
+        /// Puts your pick back in its place. False when you didn't choose this meal.
+        func keepPick(_ slot: MealSlot, day: Int, target: SlotTarget) -> Bool {
+            guard let recipe = picks[mealId(day: day, slot: slot)] else { return false }
+            add(recipe, day: day, slot: slot, target: target, picked: true)
+            return true
         }
 
         // Dinners first so lunches can be last night's leftovers.
         var dinners: [Int: Recipe] = [:]
         if let target = slotTargets[.dinner] {
             for day in 0..<7 {
-                if let recipe = choose(.dinner, day: day, target: target) {
+                if keepPick(.dinner, day: day, target: target) {
+                    dinners[day] = picks[mealId(day: day, slot: .dinner)]
+                } else if let recipe = choose(.dinner, day: day, target: target) {
                     dinners[day] = recipe
                     add(recipe, day: day, slot: .dinner, target: target)
                 }
@@ -151,10 +170,11 @@ enum MealPlanner {
         }
 
         for day in 0..<7 {
-            if let target = slotTargets[.breakfast], let recipe = choose(.breakfast, day: day, target: target) {
+            if let target = slotTargets[.breakfast], !keepPick(.breakfast, day: day, target: target),
+               let recipe = choose(.breakfast, day: day, target: target) {
                 add(recipe, day: day, slot: .breakfast, target: target)
             }
-            if let target = slotTargets[.lunch] {
+            if let target = slotTargets[.lunch], !keepPick(.lunch, day: day, target: target) {
                 if household.leftoversForLunch, day > 0, let previous = dinners[day - 1] {
                     add(previous, day: day, slot: .lunch, target: target, leftovers: true)
                 } else if let recipe = choose(.lunch, day: day, target: target) {
@@ -163,7 +183,8 @@ enum MealPlanner {
             }
             if household.includeSnack {
                 let target = snackTarget(day: day, meals: meals, db: db, inputs: inputs)
-                if target.calories >= 90, let recipe = choose(.snack, day: day, target: target) {
+                if !keepPick(.snack, day: day, target: target), target.calories >= 90,
+                   let recipe = choose(.snack, day: day, target: target) {
                     add(recipe, day: day, slot: .snack, target: target)
                 }
             }
@@ -178,6 +199,8 @@ enum MealPlanner {
         return MealPlan(weekStart: inputs.weekStart, meals: meals, seed: inputs.seed,
                         inputsKey: inputsKey(targets: inputs.targets, goal: inputs.goal, household: household))
     }
+
+    private static func mealId(day: Int, slot: MealSlot) -> String { "d\(day)-\(slot.rawValue)" }
 
     /// The snack covers whatever calories and protein the day's meals left over.
     static func snackTarget(day: Int, meals: [PlannedMeal], db: FoodDatabase, inputs: MealPlanInputs) -> SlotTarget {
@@ -215,9 +238,9 @@ enum MealPlanner {
     }
 
     /// Swaps the most expensive meals for cheaper ones that still fit until the plan is under budget.
-    /// A swap never trades away goal fit or protein: if the budget can't be met that way,
-    /// the plan stays over budget and the app says so.
-    private static func fitBudget(_ input: [PlannedMeal], db: FoodDatabase, inputs: MealPlanInputs) -> [PlannedMeal] {
+    /// A swap never trades away goal fit or protein, and never touches a meal you picked:
+    /// if the budget can't be met that way, the plan stays over budget and the app says so.
+    static func fitBudget(_ input: [PlannedMeal], db: FoodDatabase, inputs: MealPlanInputs) -> [PlannedMeal] {
         var meals = input
         let budget = inputs.household.weeklyBudget
         var total = weeklyCost(meals, db: db, prices: inputs.prices)
@@ -228,7 +251,7 @@ enum MealPlanner {
             var bestIndex: Int?
             var bestRecipe: Recipe?
             var bestValue = 0.0
-            for (index, meal) in meals.enumerated() where !meal.isLeftovers {
+            for (index, meal) in meals.enumerated() where !meal.isLeftovers && !meal.isPicked {
                 guard let current = db.recipe(meal.recipeId) else { continue }
                 let target = self.target(for: meal, meals: meals, db: db, inputs: inputs)
                 let linkedLunch = meals.firstIndex { $0.day == meal.day + 1 && $0.slot == .lunch && $0.isLeftovers && $0.recipeId == meal.recipeId && meal.slot == .dinner }
@@ -240,6 +263,7 @@ enum MealPlanner {
                 let currentFit = db.nutrition(of: current).protein * meal.userServings / proteinTarget
                 let currentOnGoal = current.goals.contains(inputs.goal)
                 for alternative in db.recipes(for: meal.slot) where alternative.id != current.id {
+                    guard alternative.autoPlan, db.isCostKnown(alternative, overrides: inputs.prices) else { continue }
                     if (usage[alternative.id] ?? 0) >= (maxUses[meal.slot] ?? 3) { continue }
                     if currentOnGoal && !alternative.goals.contains(inputs.goal) { continue }
                     let altNutrition = db.nutrition(of: alternative)
@@ -287,12 +311,14 @@ enum MealPlanner {
 
     // MARK: - Editing
 
-    static func options(for mealId: String, in plan: MealPlan, db: FoodDatabase, inputs: MealPlanInputs) -> [MealOption] {
+    /// Recipes this meal could be instead, best fit first. `anySlot` includes ones meant for other meals.
+    static func options(for mealId: String, in plan: MealPlan, db: FoodDatabase, inputs: MealPlanInputs,
+                        anySlot: Bool = false) -> [MealOption] {
         guard let meal = plan.meal(id: mealId) else { return [] }
         let target = self.target(for: meal, meals: plan.meals, db: db, inputs: inputs)
         let usage = usageCounts(plan.meals)
         let linked = plan.leftoverLunch(after: meal).map { $0.totalServings } ?? 0
-        let scored: [(MealOption, Double)] = db.recipes(for: meal.slot)
+        let scored: [(MealOption, Double)] = (anySlot ? db.recipes : db.recipes(for: meal.slot))
             .filter { $0.id != meal.recipeId }
             .map { recipe in
                 let nutrition = db.nutrition(of: recipe)
@@ -306,10 +332,62 @@ enum MealPlanner {
         return scored.sorted { $0.1 > $1.1 }.map { $0.0 }
     }
 
+    /// Changes one meal to a recipe you chose. A dinner's leftover lunch follows it.
     static func replace(mealId: String, with recipeId: String, in plan: MealPlan, db: FoodDatabase, inputs: MealPlanInputs) -> MealPlan {
         guard let index = plan.meals.firstIndex(where: { $0.id == mealId }), let recipe = db.recipe(recipeId) else { return plan }
         var updated = plan
         updated.meals = replacing(index: index, with: recipe, in: plan.meals, db: db, inputs: inputs)
+        updated.meals[index].picked = true
+        return updated
+    }
+
+    /// Uses one recipe for every breakfast (or lunch, dinner, snack) from `day` to the end of the week.
+    static func replaceAll(_ slot: MealSlot, from day: Int, with recipeId: String, in plan: MealPlan, db: FoodDatabase,
+                           inputs: MealPlanInputs) -> MealPlan {
+        plan.meals.filter { $0.slot == slot && $0.day >= day }.reduce(plan) { updated, meal in
+            replace(mealId: meal.id, with: recipeId, in: updated, db: db, inputs: inputs)
+        }
+    }
+
+    /// Meals on other days (from `day` on) that this one can trade places with: same slot, something different to eat.
+    static func tradePartners(for mealId: String, from day: Int = 0, in plan: MealPlan) -> [PlannedMeal] {
+        guard let meal = plan.meal(id: mealId), !meal.isLeftovers else { return [] }
+        return plan.meals
+            .filter { $0.slot == meal.slot && $0.day != meal.day && $0.day >= day && !$0.isLeftovers && $0.recipeId != meal.recipeId }
+            .sorted { $0.day < $1.day }
+    }
+
+    /// Trades two meals between their days.
+    static func trade(_ firstId: String, with secondId: String, in plan: MealPlan, db: FoodDatabase, inputs: MealPlanInputs) -> MealPlan {
+        guard let first = plan.meal(id: firstId), let second = plan.meal(id: secondId), first.slot == second.slot else { return plan }
+        let halfway = replace(mealId: firstId, with: second.recipeId, in: plan, db: db, inputs: inputs)
+        return replace(mealId: secondId, with: first.recipeId, in: halfway, db: db, inputs: inputs)
+    }
+
+    /// Fills every meal that uses `recipeId` with the next best fit. Call before deleting that recipe.
+    static func removeRecipe(_ recipeId: String, from plan: MealPlan, db: FoodDatabase, inputs: MealPlanInputs) -> MealPlan {
+        var updated = plan
+        // Cooked meals first: their leftover lunches follow along, so usually nothing is left for the second pass.
+        for leftovers in [false, true] {
+            for meal in plan.meals where meal.isLeftovers == leftovers && updated.meal(id: meal.id)?.recipeId == recipeId {
+                guard let index = updated.meals.firstIndex(where: { $0.id == meal.id }),
+                      let best = options(for: meal.id, in: updated, db: db, inputs: inputs).first(where: { $0.recipe.autoPlan })
+                else { continue }
+                updated.meals = replacing(index: index, with: best.recipe, in: updated.meals, db: db, inputs: inputs)
+                updated.meals[index].picked = nil
+            }
+        }
+        return updated
+    }
+
+    /// Re-sizes your portions after a recipe's nutrition changed.
+    static func resize(recipeId: String, in plan: MealPlan, db: FoodDatabase, inputs: MealPlanInputs) -> MealPlan {
+        var updated = plan
+        let kcal = db.nutrition(ofRecipeId: recipeId).kcal
+        for (index, meal) in plan.meals.enumerated() where meal.recipeId == recipeId {
+            let target = self.target(for: meal, meals: updated.meals, db: db, inputs: inputs)
+            updated.meals[index].userServings = portion(recipeKcal: kcal, targetKcal: target.calories, slot: meal.slot)
+        }
         return updated
     }
 

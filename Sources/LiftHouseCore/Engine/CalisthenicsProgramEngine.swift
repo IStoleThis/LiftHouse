@@ -112,14 +112,9 @@ enum CalisthenicsProgramEngine {
         } else if log.session.isLightened {
             program.lightenNext = false
         }
-        let current = ProgramEngine.position(of: program)
-        let completed = ProgramPosition(cycle: log.session.cycle, week: log.session.week, sessionInWeek: log.session.sessionInWeek)
-        if current == completed {
+        let finished = ProgramPosition(cycle: log.session.cycle, week: log.session.week, sessionInWeek: log.session.sessionInWeek)
+        if SessionQueue.finish(finished, in: &program, sessionsPerWeek: sessionsPerWeek) {
             program.totalCompleted += 1
-            let next = ProgramEngine.advance(completed, sessionsPerWeek: sessionsPerWeek)
-            program.cycle = next.cycle
-            program.week = next.week
-            program.sessionInWeek = next.sessionInWeek
         }
         return ["Bodyweight progression updated from your completed sets."]
     }

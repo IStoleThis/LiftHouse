@@ -39,6 +39,7 @@ Every push to `main` runs the tests, builds a new IPA and publishes a release, s
 - In strength mode, bodyweight work scales with you: pull-up negatives → clusters → pull-ups → weighted; incline → push-ups → ring push-ups; dead bugs → hanging knee raises → leg raises and ring fallouts. Fixed kettlebell/dumbbell work progresses by reps.
 - Calisthenics-only mode never assigns external weights; pull-up bar and rings are optional bodyweight-training tools, with floor-based alternatives when they're unavailable.
 - No rack? Squats become goblet + split squats and bench days use the floor press. No barbell at all also works.
+- **Switch it up:** tap a day on Today or Program to do a different workout, move a workout to a rest day, just rest, or add a workout. Workouts trade places, so nothing in the program gets skipped, and your weekly schedule stays as it was.
 - Guided player: warm-up sets, plate math per side, rest timer (with a notification if you leave the app), per-exercise form cues, and a quick "how did that feel?" at the end.
 
 **Daily reminders:** local notifications that say what today is ("Lower A: Squat focus, about 30 min"), optional recovery-day nudges and a weekly grocery-day reminder. They work in sideloaded apps (no push entitlement needed).
@@ -46,8 +47,9 @@ Every push to `main` runs the tests, builds a new IPA and publishes a release, s
 **Meals**
 - Calorie target from Mifflin-St Jeor × activity, adjusted for your goal (cut ≈ −20%, bulk ≈ +10%), with protein from a reference weight (2.2 g/kg cutting, 1.8 g/kg otherwise).
 - Split into breakfast / lunch / dinner (+ optional snack) targets, each with calories and protein.
-- A 7-day plan from 33 cheap, high-protein recipes. Your portion is sized to your target; everyone else gets standard servings (kids ≈ 60%). Choose which meals you cook for the household, and optionally make lunch from last night's leftovers.
-- Swap any meal from a ranked list; the plan rebuilds automatically each week on your shopping day.
+- A 7-day plan from 45 cheap, high-protein recipes plus your own. Your portion is sized to your target; everyone else gets standard servings (kids ≈ 60%). Choose which meals you cook for the household, and optionally make lunch from last night's leftovers.
+- Tap ⇄ on any meal to trade it with another day, pick from a ranked list, search every recipe, or use one recipe for the rest of the week. Meals you picked stay put when the plan updates; a new plan is made each week on your shopping day.
+- **Your own recipes:** add one from scratch or start from a built-in recipe. Pick ingredients from the list or add your own with a price and nutrition, enter amounts the way you cook (cups, ounces, pieces), and let the app work out calories and cost or type them in. Your recipes are planned, scaled and put on the grocery list like the rest.
 
 **Groceries & budget**
 - One list for the week, by aisle, with amounts, package counts and prices. Check items off, swipe "Have it" to drop them from the total, share the list as text.
@@ -77,7 +79,7 @@ project.yml               XcodeGen spec for the iOS target
 scripts/                  Data validator, AltStore source generator, icon generator
 ```
 
-Add or edit recipes in `Sources/LiftHouseCore/Resources/foods.json` (quantities are per serving; nutrition and cost are computed from the ingredients), then run the validator.
+Add or edit the built-in recipes in `Sources/LiftHouseCore/Resources/foods.json` (quantities are per serving; nutrition and cost are computed from the ingredients), then run the validator.
 
 ## Disclaimer
 

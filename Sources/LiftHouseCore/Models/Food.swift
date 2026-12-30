@@ -100,6 +100,30 @@ struct Ingredient: Decodable, Identifiable, Equatable {
         case measure
     }
 
+    init(id: String, name: String, aisle: Aisle, unit: MeasureUnit, single: String?, plural: String?, per: Double,
+         kcal: Double, protein: Double, carbs: Double, fat: Double, packSize: Double, packLabel: String,
+         defaultPrice: Double, byWeight: Bool = false, staple: Bool = false, gramsPerCup: Double? = nil,
+         measure: Measure? = nil) {
+        self.id = id
+        self.name = name
+        self.aisle = aisle
+        self.unit = unit
+        self.single = single
+        self.plural = plural
+        self.per = per
+        self.kcal = kcal
+        self.protein = protein
+        self.carbs = carbs
+        self.fat = fat
+        self.packSize = packSize
+        self.packLabel = packLabel
+        self.defaultPrice = defaultPrice
+        self.byWeight = byWeight
+        self.staple = staple
+        self.gramsPerCup = gramsPerCup
+        self.measure = measure
+    }
+
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         id = try c.decode(String.self, forKey: .id)
@@ -122,6 +146,9 @@ struct Ingredient: Decodable, Identifiable, Equatable {
         measure = try c.decodeIfPresent(Measure.self, forKey: .measure)
     }
 
+    /// One you added, rather than one from the bundled list.
+    var isCustom: Bool { id.hasPrefix(CustomFood.idPrefix) }
+
     func nutrition(quantity: Double) -> Nutrition {
         let factor = quantity / per
         return Nutrition(kcal: kcal * factor, protein: protein * factor, carbs: carbs * factor, fat: fat * factor)
@@ -143,8 +170,17 @@ struct Recipe: Decodable, Identifiable, Equatable {
     let items: [RecipeItem]
     let steps: [String]
     let tip: String?
+    /// Whether new meal plans may pick it on their own.
+    var autoPlan = true
+
+    // `autoPlan` isn't in foods.json: every bundled recipe can be planned.
+    enum CodingKeys: String, CodingKey {
+        case id, name, slots, goals, tags, minutes, items, steps, tip
+    }
 
     var isKidFriendly: Bool { tags.contains("kid-friendly") }
+    /// One you added, rather than one from the bundled list.
+    var isCustom: Bool { id.hasPrefix(CustomFood.idPrefix) }
 }
 
 private struct FoodFile: Decodable {
@@ -157,7 +193,7 @@ enum FoodDatabaseError: Error {
     case unknownIngredient(recipe: String, ingredient: String)
 }
 
-/// The bundled ingredient and recipe catalog with nutrition precomputed per serving.
+/// The ingredient and recipe catalog (bundled, plus anything you added) with nutrition precomputed per serving.
 struct FoodDatabase {
     let ingredients: [Ingredient]
     let recipes: [Recipe]
@@ -168,27 +204,44 @@ struct FoodDatabase {
 
     init(data: Data) throws {
         let file = try JSONDecoder().decode(FoodFile.self, from: data)
+        let known = Set(file.ingredients.map { $0.id })
+        for recipe in file.recipes {
+            if let missing = recipe.items.first(where: { !known.contains($0.id) }) {
+                throw FoodDatabaseError.unknownIngredient(recipe: recipe.id, ingredient: missing.id)
+            }
+        }
+        self.init(ingredients: file.ingredients, recipes: file.recipes, pricesNote: file.pricesNote ?? "", entered: [:])
+    }
+
+    /// `entered` holds per-serving nutrition you typed in, which wins over what the ingredients add up to.
+    private init(ingredients: [Ingredient], recipes: [Recipe], pricesNote: String, entered: [String: Nutrition]) {
         var ingredientIndex: [String: Ingredient] = [:]
-        for ingredient in file.ingredients { ingredientIndex[ingredient.id] = ingredient }
+        for ingredient in ingredients { ingredientIndex[ingredient.id] = ingredient }
         var recipeIndex: [String: Recipe] = [:]
         var nutritionIndex: [String: Nutrition] = [:]
-        for recipe in file.recipes {
-            var total = Nutrition()
-            for item in recipe.items {
-                guard let ingredient = ingredientIndex[item.id] else {
-                    throw FoodDatabaseError.unknownIngredient(recipe: recipe.id, ingredient: item.id)
-                }
-                total = total + ingredient.nutrition(quantity: item.qty)
-            }
+        for recipe in recipes {
             recipeIndex[recipe.id] = recipe
-            nutritionIndex[recipe.id] = total
+            nutritionIndex[recipe.id] = entered[recipe.id] ?? recipe.items.reduce(Nutrition()) { total, item in
+                total + (ingredientIndex[item.id]?.nutrition(quantity: item.qty) ?? Nutrition())
+            }
         }
-        self.ingredients = file.ingredients
-        self.recipes = file.recipes
-        self.pricesNote = file.pricesNote ?? ""
+        self.ingredients = ingredients
+        self.recipes = recipes
+        self.pricesNote = pricesNote
         self.ingredientIndex = ingredientIndex
         self.recipeIndex = recipeIndex
         self.nutritionIndex = nutritionIndex
+    }
+
+    /// This catalog plus the ingredients and recipes you added.
+    func adding(ingredients mine: [CustomIngredient], recipes myRecipes: [CustomRecipe]) -> FoodDatabase {
+        let allIngredients = ingredients + mine.map { $0.ingredient }
+        var index = ingredientIndex
+        for ingredient in allIngredients { index[ingredient.id] = ingredient }
+        var entered: [String: Nutrition] = [:]
+        for recipe in myRecipes where recipe.entersNutrition { entered[recipe.id] = recipe.enteredNutrition }
+        return FoodDatabase(ingredients: allIngredients, recipes: recipes + myRecipes.map { $0.recipe { index[$0] } },
+                            pricesNote: pricesNote, entered: entered)
     }
 
     static func bundled() -> FoodDatabase {
@@ -234,6 +287,36 @@ struct FoodDatabase {
         }
         return total
     }
+
+    /// False for an ingredient you added without saying what it costs.
+    func isPriceKnown(_ ingredient: Ingredient, overrides: [String: Double]) -> Bool {
+        overrides[ingredient.id] != nil || ingredient.defaultPrice > 0
+    }
+
+    /// Ingredients the recipe's cost leaves out because nobody has priced them (staples are too small to matter).
+    func unpriced(in recipe: Recipe, overrides: [String: Double]) -> [Ingredient] {
+        recipe.items.compactMap { ingredientIndex[$0.id] }.filter { !$0.staple && !isPriceKnown($0, overrides: overrides) }
+    }
+
+    /// False when `costPerServing` leaves something out, so a recipe is never picked for looking cheap.
+    func isCostKnown(_ recipe: Recipe, overrides: [String: Double]) -> Bool {
+        !recipe.items.isEmpty && unpriced(in: recipe, overrides: overrides).isEmpty
+    }
+
+    /// Your own ingredients in the recipe that have no nutrition numbers yet.
+    func withoutNutrition(in recipe: Recipe) -> [Ingredient] {
+        recipe.items.compactMap { ingredientIndex[$0.id] }.filter {
+            $0.isCustom && !$0.staple && $0.kcal == 0 && $0.protein == 0 && $0.carbs == 0 && $0.fat == 0
+        }
+    }
+
+    /// What a recipe you're still editing comes to per serving.
+    func nutrition(ofDraft draft: CustomRecipe) -> Nutrition {
+        if draft.entersNutrition { return draft.enteredNutrition }
+        return draft.recipe { ingredientIndex[$0] }.items.reduce(Nutrition()) { total, item in
+            total + (ingredientIndex[item.id]?.nutrition(quantity: item.qty) ?? Nutrition())
+        }
+    }
 }
 
 /// Turns ingredient quantities into kitchen-friendly text.
@@ -262,6 +345,10 @@ enum QuantityFormatter {
         return count > 1.01 ? plural : single
     }
 
+    private static func counted(_ count: String, _ name: String) -> String {
+        name.isEmpty ? count : "\(count) \(name)"
+    }
+
     /// Recipe-style amount, e.g. "1½ cups", "3 eggs", "6 oz".
     static func describe(_ quantity: Double, of ingredient: Ingredient, system: UnitSystem) -> String {
         if let measure = ingredient.measure {
@@ -270,7 +357,7 @@ enum QuantityFormatter {
         }
         switch ingredient.unit {
         case .piece:
-            return "\(fraction(quantity)) \(pieceName(ingredient, quantity))"
+            return counted(fraction(quantity), pieceName(ingredient, quantity))
         case .tsp:
             return spoons(teaspoons: quantity)
         case .ml:
@@ -297,8 +384,8 @@ enum QuantityFormatter {
     static func shoppingAmount(_ quantity: Double, of ingredient: Ingredient, system: UnitSystem) -> String {
         switch ingredient.unit {
         case .piece:
-            let count = Int((quantity - 0.001).rounded(.up))
-            return "\(max(count, 1)) \(pieceName(ingredient, Double(max(count, 1))))"
+            let count = max(Int((quantity - 0.001).rounded(.up)), 1)
+            return counted("\(count)", pieceName(ingredient, Double(count)))
         case .tsp:
             return spoons(teaspoons: quantity)
         case .ml:
