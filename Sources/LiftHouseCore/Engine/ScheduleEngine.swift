@@ -10,8 +10,16 @@ struct DayPlan: Identifiable, Equatable {
 }
 
 enum ScheduleEngine {
-    static func isWorkoutDay(_ date: Date, schedule: TrainingSchedule, calendar: Calendar) -> Bool {
-        schedule.workoutWeekdays.contains(calendar.component(.weekday, from: date))
+    /// Names a calendar day in `AppState.dayOverrides`, e.g. "2026-12-29".
+    static func dayKey(_ date: Date, calendar: Calendar) -> String {
+        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
+    }
+
+    /// Follows the weekly schedule unless you switched that date (`overrides`, true = workout).
+    static func isWorkoutDay(_ date: Date, schedule: TrainingSchedule, overrides: [String: Bool] = [:], calendar: Calendar) -> Bool {
+        if !overrides.isEmpty, let switched = overrides[dayKey(date, calendar: calendar)] { return switched }
+        return schedule.workoutWeekdays.contains(calendar.component(.weekday, from: date))
     }
 
     static func didTrain(on date: Date, logs: [SessionLog], calendar: Calendar) -> Bool {
@@ -20,8 +28,8 @@ enum ScheduleEngine {
 
     /// The next `count` days starting today. Workout days are mapped to upcoming sessions in order,
     /// so a missed day never skips a workout: the plan simply waits for you.
-    static func upcomingDays(from now: Date, count: Int, schedule: TrainingSchedule, logs: [SessionLog],
-                             calendar: Calendar) -> [DayPlan] {
+    static func upcomingDays(from now: Date, count: Int, schedule: TrainingSchedule, overrides: [String: Bool] = [:],
+                             logs: [SessionLog], calendar: Calendar) -> [DayPlan] {
         var result: [DayPlan] = []
         var offset = 0
         let today = calendar.startOfDay(for: now)
@@ -31,7 +39,7 @@ enum ScheduleEngine {
                 result.append(DayPlan(date: date, isWorkoutDay: true, sessionOffset: nil, isCompleted: true))
                 continue
             }
-            if isWorkoutDay(date, schedule: schedule, calendar: calendar) {
+            if isWorkoutDay(date, schedule: schedule, overrides: overrides, calendar: calendar) {
                 result.append(DayPlan(date: date, isWorkoutDay: true, sessionOffset: offset, isCompleted: false))
                 offset += 1
             } else {
@@ -60,27 +68,41 @@ enum ScheduleEngine {
         logs.filter { $0.date >= interval.start && $0.date < interval.end }.count
     }
 
-    static func weekProgress(logs: [SessionLog], schedule: TrainingSchedule, now: Date, calendar: Calendar) -> (done: Int, planned: Int) {
+    /// Workouts planned in the week starting at `start`, counting days you switched.
+    private static func planned(inWeekFrom start: Date, schedule: TrainingSchedule, overrides: [String: Bool], calendar: Calendar) -> Int {
+        guard !overrides.isEmpty else { return schedule.daysPerWeek }
+        return (0..<7).filter { offset in
+            guard let date = calendar.date(byAdding: .day, value: offset, to: start) else { return false }
+            return isWorkoutDay(date, schedule: schedule, overrides: overrides, calendar: calendar)
+        }.count
+    }
+
+    static func weekProgress(logs: [SessionLog], schedule: TrainingSchedule, overrides: [String: Bool] = [:], now: Date,
+                             calendar: Calendar) -> (done: Int, planned: Int) {
         guard let interval = calendar.dateInterval(of: .weekOfYear, for: now) else { return (0, schedule.daysPerWeek) }
-        return (count(logs, in: interval), schedule.daysPerWeek)
+        return (count(logs, in: interval),
+                planned(inWeekFrom: interval.start, schedule: schedule, overrides: overrides, calendar: calendar))
     }
 
     /// Consecutive weeks (ending now) in which you hit your planned number of workouts.
     /// The current week only counts once it's complete, so it never breaks mid-week.
-    static func weekStreak(logs: [SessionLog], schedule: TrainingSchedule, now: Date, calendar: Calendar) -> Int {
+    /// A week you switched entirely to rest doesn't count either way.
+    static func weekStreak(logs: [SessionLog], schedule: TrainingSchedule, overrides: [String: Bool] = [:], now: Date,
+                           calendar: Calendar) -> Int {
         guard let current = calendar.dateInterval(of: .weekOfYear, for: now) else { return 0 }
-        let target = max(1, schedule.daysPerWeek)
-        var streak = count(logs, in: current) >= target ? 1 : 0
+        func target(_ week: DateInterval) -> Int {
+            planned(inWeekFrom: week.start, schedule: schedule, overrides: overrides, calendar: calendar)
+        }
+        let thisWeek = count(logs, in: current)
+        var streak = thisWeek > 0 && thisWeek >= target(current) ? 1 : 0
         var cursor = current.start
         for _ in 0..<520 {
             guard let previousDay = calendar.date(byAdding: .day, value: -1, to: cursor),
                   let previous = calendar.dateInterval(of: .weekOfYear, for: previousDay) else { break }
-            if count(logs, in: previous) >= target {
-                streak += 1
-                cursor = previous.start
-            } else {
-                break
-            }
+            let done = count(logs, in: previous)
+            guard done >= target(previous) else { break }
+            if done > 0 { streak += 1 }
+            cursor = previous.start
         }
         return streak
     }

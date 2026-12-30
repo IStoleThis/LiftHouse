@@ -4,6 +4,8 @@ struct MealsView: View {
     @EnvironmentObject private var store: AppStore
     @State private var selectedDay = 0
     @State private var confirmNewPlan = false
+    @State private var switching: PlannedMeal?
+    @State private var editing: CustomRecipe?
 
     var body: some View {
         NavigationStack {
@@ -16,11 +18,19 @@ struct MealsView: View {
                     DayPicker(selected: $selectedDay)
                     dayMeals
                     weekSummary
-                    NavigationLink {
-                        RecipeBrowser()
-                    } label: {
-                        Label("Browse all recipes", systemImage: "book.fill")
-                            .frame(maxWidth: .infinity)
+                    HStack(spacing: 10) {
+                        NavigationLink {
+                            RecipeBrowser()
+                        } label: {
+                            Label("All recipes", systemImage: "book.fill")
+                                .frame(maxWidth: .infinity)
+                        }
+                        Button {
+                            editing = CustomRecipe()
+                        } label: {
+                            Label("Add a recipe", systemImage: "plus")
+                                .frame(maxWidth: .infinity)
+                        }
                     }
                     .buttonStyle(.bordered)
                 }
@@ -38,14 +48,38 @@ struct MealsView: View {
                 }
             }
             .confirmationDialog("Make a new meal plan for this week?", isPresented: $confirmNewPlan, titleVisibility: .visible) {
-                Button("New meal plan") { store.rebuildMealPlan() }
+                if store.hasPickedMeals {
+                    Button("Keep the meals I picked") { store.rebuildMealPlan(keepingPicks: true) }
+                    Button("Replace everything") { store.rebuildMealPlan(keepingPicks: false) }
+                } else {
+                    Button("New meal plan") { store.rebuildMealPlan(keepingPicks: false) }
+                }
             } message: {
-                Text("Your swaps and grocery check-offs for this week will be replaced.")
+                Text("Your grocery check-offs for this week start over.")
+            }
+            .sheet(item: $switching) { meal in
+                MealOptionsView(mealId: meal.id)
+                    .environmentObject(store)
+            }
+            .sheet(item: $editing) { recipe in
+                RecipeEditorView(recipe: recipe)
+                    .environmentObject(store)
             }
             .onAppear {
                 store.ensureMealPlan()
                 selectedDay = store.todayPlanIndex ?? 0
+                openLaunchSheet()
             }
+        }
+    }
+
+    /// Opens a sheet right away for the CI screenshots.
+    private func openLaunchSheet() {
+        guard switching == nil, editing == nil else { return }
+        switch LaunchOptions.sheet {
+        case "meal": switching = store.state.mealPlan?.meal(id: "d\(selectedDay)-dinner")
+        case "recipe", "ingredients": editing = store.state.customRecipes.first
+        default: break
         }
     }
 
@@ -53,10 +87,12 @@ struct MealsView: View {
         Card {
             Label("Your targets, household or budget changed", systemImage: "exclamationmark.arrow.triangle.2.circlepath")
                 .font(.subheadline.weight(.semibold))
-            Text("Rebuild this week's plan so portions, servings and costs match.")
+            Text(store.hasPickedMeals
+                 ? "Rebuild this week's plan so portions, servings and costs match. Meals you picked stay."
+                 : "Rebuild this week's plan so portions, servings and costs match.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
-            Button("Update meal plan") { store.rebuildMealPlan() }
+            Button("Update meal plan") { store.rebuildMealPlan(keepingPicks: true) }
                 .buttonStyle(.borderedProminent)
         }
     }
@@ -67,12 +103,7 @@ struct MealsView: View {
             let eaten = MealPlanner.dayNutrition(plan, day: selectedDay, db: store.foods)
             VStack(spacing: 10) {
                 ForEach(meals) { meal in
-                    NavigationLink {
-                        RecipeDetailView(recipeId: meal.recipeId, mealId: meal.id)
-                    } label: {
-                        MealCard(meal: meal)
-                    }
-                    .buttonStyle(.plain)
+                    MealCard(meal: meal) { switching = meal }
                 }
                 HStack {
                     Text("Day total")
@@ -97,7 +128,7 @@ struct MealsView: View {
             HStack {
                 Text("Food cost")
                 Spacer()
-                Text("\(Units.money(cost)) of \(Units.moneyRounded(budget))")
+                Text("\(Units.money(cost))\(store.isWeeklyCostKnown ? "" : "+") of \(Units.moneyRounded(budget))")
                     .font(.headline.monospacedDigit())
                     .foregroundStyle(cost > budget ? Color.red : Color.primary)
             }
@@ -108,6 +139,11 @@ struct MealsView: View {
                  : "Cooking for \(store.state.household.peopleSummary.lowercased()). Leftover package contents (rice, oats, sauces) carry into next week.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+            if !store.isWeeklyCostKnown {
+                Text("Some of your recipes have no price yet, so the real cost is higher.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 }
@@ -196,22 +232,46 @@ private struct DayPicker: View {
     }
 }
 
+/// Tap the meal for its recipe, or the round button to switch it.
 struct MealCard: View {
     @EnvironmentObject private var store: AppStore
     let meal: PlannedMeal
+    let onSwitch: () -> Void
 
     var body: some View {
+        HStack(spacing: 4) {
+            NavigationLink {
+                RecipeDetailView(recipeId: meal.recipeId, mealId: meal.id)
+            } label: {
+                details
+            }
+            .buttonStyle(.plain)
+            SwitchButton(label: "Switch \(meal.slot.title.lowercased())", action: onSwitch)
+        }
+        .padding(.vertical, 14)
+        .padding(.leading, 14)
+        .padding(.trailing, 8)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+
+    private var details: some View {
         let recipe = store.foods.recipe(meal.recipeId)
         let nutrition = store.foods.nutrition(ofRecipeId: meal.recipeId).scaled(meal.userServings)
-        HStack(alignment: .top, spacing: 12) {
+        return HStack(alignment: .top, spacing: 12) {
             Image(systemName: meal.slot.symbol)
                 .font(.title3)
                 .foregroundStyle(Theme.accent)
                 .frame(width: 30)
             VStack(alignment: .leading, spacing: 4) {
-                Text(meal.slot.title.uppercased())
-                    .font(.caption2.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                HStack(spacing: 4) {
+                    Text(meal.slot.title.uppercased())
+                    if meal.isPicked {
+                        Image(systemName: "pin.fill")
+                            .accessibilityLabel("Your pick")
+                    }
+                }
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(.secondary)
                 Text(recipe?.name ?? "Recipe")
                     .font(.headline)
                     .foregroundStyle(.primary)
@@ -224,23 +284,17 @@ struct MealCard: View {
                         .font(.caption)
                         .foregroundStyle(Theme.recovery)
                 } else if meal.householdServings > 0 {
-                    Text("Cooks \(ServingsText.text(cookServings)) for everyone · \(Units.money(store.mealCost(meal)))")
+                    Text("Cooks \(ServingsText.text(cookServings)) for everyone · \(store.costText(store.mealCost(meal), for: recipe))")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 } else {
-                    Text(Units.money(store.mealCost(meal)))
+                    Text(store.costText(store.mealCost(meal), for: recipe))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
             }
-            Spacer()
-            Image(systemName: "chevron.right")
-                .font(.caption)
-                .foregroundStyle(.tertiary)
-                .padding(.top, 4)
+            Spacer(minLength: 0)
         }
-        .padding(14)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .contentShape(Rectangle())
     }
 
@@ -255,9 +309,11 @@ struct MealCard: View {
 
 struct RecipeBrowser: View {
     @EnvironmentObject private var store: AppStore
+    @State private var editing: CustomRecipe?
 
     var body: some View {
         List {
+            yourRecipes
             ForEach(MealSlot.allCases) { slot in
                 Section(slot.title) {
                     ForEach(store.foods.recipes(for: slot)) { recipe in
@@ -277,5 +333,31 @@ struct RecipeBrowser: View {
             }
         }
         .navigationTitle("Recipes")
+        .sheet(item: $editing) { recipe in
+            RecipeEditorView(recipe: recipe)
+                .environmentObject(store)
+        }
+    }
+
+    private var yourRecipes: some View {
+        Section("Your recipes") {
+            ForEach(store.foods.recipes.filter { $0.isCustom }) { recipe in
+                NavigationLink {
+                    RecipeDetailView(recipeId: recipe.id, mealId: nil)
+                } label: {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(recipe.name)
+                        Text(recipe.slots.map { $0.title }.joined(separator: ", "))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+            Button {
+                editing = CustomRecipe()
+            } label: {
+                Label("Add your own recipe", systemImage: "plus.circle.fill")
+            }
+        }
     }
 }

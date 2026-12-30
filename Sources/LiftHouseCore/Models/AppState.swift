@@ -22,13 +22,23 @@ struct AppState: Codable, Equatable {
     var stapleNeeds: Set<String> = []
     /// Start-of-day dates of recovery days you ticked off.
     var recoveryDone: [Date] = []
+    /// Single dates switched between workout and rest, keyed like "2026-12-29" (true = workout).
+    var dayOverrides: [String: Bool] = [:]
+    var customIngredients: [CustomIngredient] = []
+    var customRecipes: [CustomRecipe] = []
 
     init() {}
+
+    /// Workouts in one program week. Switching single days doesn't change it.
+    var sessionsPerWeek: Int {
+        min(max(schedule.daysPerWeek, TrainingSchedule.allowedDays.lowerBound), TrainingSchedule.allowedDays.upperBound)
+    }
 
     enum CodingKeys: String, CodingKey {
         case schemaVersion, onboarded, units, profile, trainingMode, strength, equipment, schedule, household
         case priceOverrides, program, logs, weightLog, mealPlan
         case shoppingChecked, shoppingHave, stapleNeeds, recoveryDone
+        case dayOverrides, customIngredients, customRecipes
     }
 
     /// Lenient decoding: any missing or unreadable section falls back to its default
@@ -53,5 +63,9 @@ struct AppState: Codable, Equatable {
         shoppingHave = (try? c.decode(Set<String>.self, forKey: .shoppingHave)) ?? []
         stapleNeeds = (try? c.decode(Set<String>.self, forKey: .stapleNeeds)) ?? []
         recoveryDone = (try? c.decode([Date].self, forKey: .recoveryDone)) ?? []
+        dayOverrides = c.value(.dayOverrides, or: [:])
+        // One unreadable recipe shouldn't cost you the others.
+        customIngredients = c.list(.customIngredients, of: CustomIngredient.self)
+        customRecipes = c.list(.customRecipes, of: CustomRecipe.self)
     }
 }

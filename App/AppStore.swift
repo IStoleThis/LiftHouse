@@ -18,20 +18,36 @@ struct WorkoutSummary: Identifiable {
     let messages: [String]
 }
 
+/// A workout you could do on a day instead of the planned one.
+struct WorkoutChoice: Identifiable {
+    var id: Int { place }
+    /// Its place in line now (0 = the next workout).
+    let place: Int
+    let session: PlannedSession
+    /// The day it's planned for now.
+    let date: Date?
+}
+
 /// Owns the app state, persists it, and exposes everything views need.
 final class AppStore: ObservableObject {
     @Published var state: AppState
     @Published var workoutSummary: WorkoutSummary?
 
-    let foods: FoodDatabase
+    /// Bundled ingredients and recipes plus the ones you added.
+    private(set) var foods: FoodDatabase
+    private let catalog: FoodDatabase
     private let fileURL: URL
     private var cancellables = Set<AnyCancellable>()
     private var calendar: Calendar { Calendar.current }
 
     init() {
-        foods = FoodDatabase.bundled()
-        fileURL = AppStore.storageURL()
-        state = AppStore.load(from: fileURL)
+        let bundled = FoodDatabase.bundled()
+        let url = AppStore.storageURL()
+        let saved = AppStore.load(from: url)
+        catalog = bundled
+        foods = bundled.adding(ingredients: saved.customIngredients, recipes: saved.customRecipes)
+        fileURL = url
+        state = saved
         $state
             .dropFirst()
             .debounce(for: .milliseconds(500), scheduler: RunLoop.main)
@@ -71,7 +87,11 @@ final class AppStore: ObservableObject {
             demo.weightLog.append(WeightEntry(date: date, kg: Units.kilograms(fromDisplay: pounds, .imperial)))
         }
         demo.onboarded = true
+        let (chili, avocado) = AppStore.demoRecipe()
+        demo.customIngredients = [avocado]
+        demo.customRecipes = [chili]
         state = demo
+        refreshFoods()
         for daysAgo in [6, 4, 2] {
             let planned = self.session(offset: 0)
             var results: [SetResult] = []
@@ -90,7 +110,33 @@ final class AppStore: ObservableObject {
             state.logs.append(log)
         }
         ensureMealPlan(force: true)
+        replaceMeal("d\(todayPlanIndex ?? 0)-dinner", with: chili.id)
         saveNow()
+    }
+
+    private static func demoRecipe() -> (CustomRecipe, CustomIngredient) {
+        var avocado = CustomIngredient()
+        avocado.name = "Avocado"
+        avocado.aisle = .produce
+        avocado.measure(by: .piece, system: .imperial)
+        avocado.price = 1.19
+        (avocado.kcal, avocado.protein, avocado.carbs, avocado.fat) = (240, 3, 13, 22)
+        var chili = CustomRecipe()
+        chili.name = "Mom's turkey chili"
+        chili.slots = [.lunch, .dinner]
+        chili.servings = 4
+        chili.minutes = 45
+        chili.items = [
+            CustomRecipeItem(ingredientId: "ground_turkey", amount: 1.5, unit: .lb),
+            CustomRecipeItem(ingredientId: "black_beans", amount: 2, unit: .cup),
+            CustomRecipeItem(ingredientId: "crushed_tomatoes", amount: 3, unit: .cup),
+            CustomRecipeItem(ingredientId: "onion", amount: 1, unit: .count),
+            CustomRecipeItem(ingredientId: "chili_powder", amount: 2, unit: .tbsp),
+            CustomRecipeItem(ingredientId: avocado.id, amount: 1, unit: .count)
+        ]
+        chili.steps = ["Brown the turkey with the diced onion.", "Stir in the chili powder, beans and tomatoes.",
+                       "Simmer 25 minutes and top with avocado."]
+        return (chili, avocado)
     }
 
     // MARK: - Persistence
@@ -124,7 +170,7 @@ final class AppStore: ObservableObject {
 
     var units: UnitSystem { state.units }
     var targets: NutritionTargets { NutritionEngine.targets(for: state.profile) }
-    var daysPerWeek: Int { min(max(state.schedule.daysPerWeek, 2), 5) }
+    var daysPerWeek: Int { state.sessionsPerWeek }
 
     var programContext: ProgramContext {
         ProgramContext(equipment: state.equipment, goal: state.profile.goal, units: state.units,
@@ -147,11 +193,16 @@ final class AppStore: ObservableObject {
     var didTrainToday: Bool { ScheduleEngine.didTrain(on: Date(), logs: state.logs, calendar: calendar) }
 
     var isWorkoutDayToday: Bool {
-        ScheduleEngine.isWorkoutDay(Date(), schedule: state.schedule, calendar: calendar)
+        ScheduleEngine.isWorkoutDay(Date(), schedule: state.schedule, overrides: state.dayOverrides, calendar: calendar)
+    }
+
+    /// The program position of the first workout you haven't done.
+    var programPosition: ProgramPosition {
+        SessionQueue.earliest(state.program, sessionsPerWeek: daysPerWeek)
     }
 
     func upcomingDays(_ count: Int) -> [DayPlan] {
-        ScheduleEngine.upcomingDays(from: Date(), count: count, schedule: state.schedule, logs: state.logs, calendar: calendar)
+        DayEditor.upcomingDays(state, count: count, now: Date(), calendar: calendar)
     }
 
     /// The next scheduled workout day that hasn't happened yet (today counts if not trained).
@@ -166,11 +217,13 @@ final class AppStore: ObservableObject {
     }
 
     var weekProgress: (done: Int, planned: Int) {
-        ScheduleEngine.weekProgress(logs: state.logs, schedule: state.schedule, now: Date(), calendar: calendar)
+        ScheduleEngine.weekProgress(logs: state.logs, schedule: state.schedule, overrides: state.dayOverrides,
+                                    now: Date(), calendar: calendar)
     }
 
     var weekStreak: Int {
-        ScheduleEngine.weekStreak(logs: state.logs, schedule: state.schedule, now: Date(), calendar: calendar)
+        ScheduleEngine.weekStreak(logs: state.logs, schedule: state.schedule, overrides: state.dayOverrides,
+                                  now: Date(), calendar: calendar)
     }
 
     var currentWeekDays: [WeekDayStatus] {
@@ -180,7 +233,7 @@ final class AppStore: ObservableObject {
             guard let date = calendar.date(byAdding: .day, value: offset, to: interval.start) else { return nil }
             return WeekDayStatus(
                 date: date,
-                isWorkoutDay: ScheduleEngine.isWorkoutDay(date, schedule: state.schedule, calendar: calendar),
+                isWorkoutDay: ScheduleEngine.isWorkoutDay(date, schedule: state.schedule, overrides: state.dayOverrides, calendar: calendar),
                 trained: ScheduleEngine.didTrain(on: date, logs: state.logs, calendar: calendar),
                 isToday: calendar.isDateInToday(date),
                 recoveryDone: state.recoveryDone.contains { calendar.isDate($0, inSameDayAs: date) },
@@ -227,14 +280,9 @@ final class AppStore: ObservableObject {
 
     /// Call after schedule edits: keeps the program position valid and refreshes reminders.
     func scheduleChanged() {
-        if state.program.sessionInWeek >= daysPerWeek {
-            state.program.sessionInWeek = 0
-            state.program.week += 1
-            if state.program.week > 4 {
-                state.program.week = 1
-                state.program.cycle += 1
-            }
-        }
+        var program = state.program
+        SessionQueue.fitToWeek(&program, sessionsPerWeek: daysPerWeek)
+        state.program = program
         if state.schedule.remindersOn || state.schedule.shoppingReminderOn {
             NotificationScheduler.requestAuthorization { [weak self] _ in
                 self?.rescheduleNotifications()
@@ -251,7 +299,50 @@ final class AppStore: ObservableObject {
     func resetAll() {
         NotificationScheduler.replaceScheduled(with: [])
         state = AppState()
+        refreshFoods()
         saveNow()
+    }
+
+    // MARK: - Switching workouts and rest days
+
+    /// The day `date` falls on if you can still switch it: within the next week and not trained yet.
+    func switchableDay(on date: Date) -> DayPlan? {
+        upcomingDays(DayEditor.window).first { calendar.isDate($0.date, inSameDayAs: date) && !$0.isCompleted }
+    }
+
+    /// The other workouts `day` could have, each with the day it would trade places with.
+    func otherWorkouts(for day: DayPlan) -> [WorkoutChoice] {
+        guard let place = day.sessionOffset else { return [] }
+        let sessions = (0...(place + daysPerWeek * 2)).map { session(offset: $0) }
+        let days = upcomingDays(42)
+        return SessionQueue.alternatives(to: place, names: sessions.map { $0.name }).map { other in
+            WorkoutChoice(place: other, session: sessions[other], date: days.first { $0.sessionOffset == other }?.date)
+        }
+    }
+
+    /// Trades the workout on `day` with another one in line.
+    func switchWorkout(on day: DayPlan, with choice: WorkoutChoice) {
+        guard let place = day.sessionOffset else { return }
+        var program = state.program
+        SessionQueue.swap(place, choice.place, in: &program, sessionsPerWeek: daysPerWeek)
+        state.program = program
+        rescheduleNotifications()
+    }
+
+    /// Trades a workout day with a rest day.
+    func moveWorkout(from: Date, to: Date) {
+        var updated = state
+        DayEditor.moveWorkout(from: from, to: to, in: &updated, now: Date(), calendar: calendar)
+        state = updated
+        rescheduleNotifications()
+    }
+
+    /// Makes one day a workout or a rest day without touching the weekly schedule.
+    func setWorkoutDay(_ isWorkout: Bool, on date: Date) {
+        var updated = state
+        DayEditor.setWorkoutDay(isWorkout, on: date, in: &updated, calendar: calendar)
+        state = updated
+        rescheduleNotifications()
     }
 
     // MARK: - Workouts
@@ -329,15 +420,20 @@ final class AppStore: ObservableObject {
         buildPlan(weekStart: start, seed: UInt64(max(1, Int(start.timeIntervalSince1970))))
     }
 
-    func rebuildMealPlan() {
-        buildPlan(weekStart: planWeekStart, seed: UInt64.random(in: 1...UInt64.max))
+    /// Plans this week again. With `keepingPicks`, meals you chose yourself stay where they are.
+    func rebuildMealPlan(keepingPicks: Bool) {
+        buildPlan(weekStart: planWeekStart, seed: UInt64.random(in: 1...UInt64.max), keepingPicks: keepingPicks)
     }
 
-    private func buildPlan(weekStart: Date, seed: UInt64) {
+    /// Whether this week's plan has meals you chose yourself.
+    var hasPickedMeals: Bool { state.mealPlan?.meals.contains { $0.isPicked } ?? false }
+
+    private func buildPlan(weekStart: Date, seed: UInt64, keepingPicks: Bool = false) {
         var inputs = mealPlanInputs
         inputs.weekStart = weekStart
         inputs.seed = seed
-        state.mealPlan = MealPlanner.makePlan(db: foods, inputs: inputs)
+        let current = state.mealPlan.flatMap { calendar.isDate($0.weekStart, inSameDayAs: weekStart) ? $0 : nil }
+        state.mealPlan = MealPlanner.makePlan(db: foods, inputs: inputs, keepingPicksFrom: keepingPicks ? current : nil)
         state.shoppingChecked = []
         state.shoppingHave = []
     }
@@ -357,14 +453,32 @@ final class AppStore: ObservableObject {
         return calendar.date(byAdding: .day, value: day, to: start) ?? start
     }
 
-    func mealOptions(for mealId: String) -> [MealOption] {
+    /// Recipes a meal could be instead, best fit first. `anySlot` includes ones meant for other meals.
+    func mealOptions(for mealId: String, anySlot: Bool = false) -> [MealOption] {
         guard let plan = state.mealPlan else { return [] }
-        return MealPlanner.options(for: mealId, in: plan, db: foods, inputs: mealPlanInputs)
+        return MealPlanner.options(for: mealId, in: plan, db: foods, inputs: mealPlanInputs, anySlot: anySlot)
     }
 
     func replaceMeal(_ mealId: String, with recipeId: String) {
         guard let plan = state.mealPlan else { return }
         state.mealPlan = MealPlanner.replace(mealId: mealId, with: recipeId, in: plan, db: foods, inputs: mealPlanInputs)
+    }
+
+    /// Uses one recipe for this meal and the same meal on every later day of the week.
+    func replaceMeals(from meal: PlannedMeal, with recipeId: String) {
+        guard let plan = state.mealPlan else { return }
+        state.mealPlan = MealPlanner.replaceAll(meal.slot, from: meal.day, with: recipeId, in: plan, db: foods, inputs: mealPlanInputs)
+    }
+
+    /// The same meal on other days, from today on, that `mealId` can trade places with.
+    func tradePartners(for mealId: String) -> [PlannedMeal] {
+        guard let plan = state.mealPlan else { return [] }
+        return MealPlanner.tradePartners(for: mealId, from: todayPlanIndex ?? 0, in: plan)
+    }
+
+    func tradeMeals(_ mealId: String, with otherId: String) {
+        guard let plan = state.mealPlan else { return }
+        state.mealPlan = MealPlanner.trade(mealId, with: otherId, in: plan, db: foods, inputs: mealPlanInputs)
     }
 
     func mealCost(_ meal: PlannedMeal) -> Double {
@@ -374,6 +488,86 @@ final class AppStore: ObservableObject {
     var weeklyFoodCost: Double {
         guard let plan = state.mealPlan else { return 0 }
         return MealPlanner.weeklyCost(plan.meals, db: foods, prices: state.priceOverrides)
+    }
+
+    /// False when a planned recipe has something nobody has priced, so the real total is higher.
+    var isWeeklyCostKnown: Bool {
+        (state.mealPlan?.meals ?? []).allSatisfy { meal in
+            foods.recipe(meal.recipeId).map { foods.isCostKnown($0, overrides: state.priceOverrides) } ?? true
+        }
+    }
+
+    /// "$4.20", "$4.20+" when an ingredient has no price yet, or "no price yet" when nothing does.
+    func costText(_ cost: Double, for recipe: Recipe?) -> String {
+        guard let recipe = recipe, !foods.isCostKnown(recipe, overrides: state.priceOverrides) else { return Units.money(cost) }
+        return cost >= 0.005 ? "\(Units.money(cost))+" : "no price yet"
+    }
+
+    // MARK: - Your recipes
+
+    private func refreshFoods() {
+        foods = catalog.adding(ingredients: state.customIngredients, recipes: state.customRecipes)
+    }
+
+    func customRecipe(_ id: String) -> CustomRecipe? { state.customRecipes.first { $0.id == id } }
+    func customIngredient(_ id: String) -> CustomIngredient? { state.customIngredients.first { $0.id == id } }
+
+    /// Adds or updates one of your recipes.
+    func saveRecipe(_ recipe: CustomRecipe) {
+        if let index = state.customRecipes.firstIndex(where: { $0.id == recipe.id }) {
+            state.customRecipes[index] = recipe
+        } else {
+            state.customRecipes.append(recipe)
+        }
+        refreshFoods()
+        resizePortions(of: [recipe])
+        saveNow()
+    }
+
+    /// Deletes one of your recipes. Meals planned with it get the next best fit.
+    func deleteRecipe(_ id: String) {
+        if let plan = state.mealPlan {
+            state.mealPlan = MealPlanner.removeRecipe(id, from: plan, db: foods, inputs: mealPlanInputs)
+        }
+        state.customRecipes.removeAll { $0.id == id }
+        refreshFoods()
+        saveNow()
+    }
+
+    func saveIngredient(_ ingredient: CustomIngredient) {
+        if let index = state.customIngredients.firstIndex(where: { $0.id == ingredient.id }) {
+            state.customIngredients[index] = ingredient
+        } else {
+            state.customIngredients.append(ingredient)
+        }
+        // The price just entered replaces one set on the Grocery prices screen.
+        state.priceOverrides[ingredient.id] = nil
+        refreshFoods()
+        resizePortions(of: recipes(using: ingredient.id))
+        saveNow()
+    }
+
+    /// Your recipes that contain an ingredient.
+    func recipes(using ingredientId: String) -> [CustomRecipe] {
+        state.customRecipes.filter { recipe in recipe.items.contains { $0.ingredientId == ingredientId } }
+    }
+
+    /// Deletes an ingredient you added, unless a recipe still needs it.
+    func deleteIngredient(_ id: String) {
+        guard recipes(using: id).isEmpty else { return }
+        state.customIngredients.removeAll { $0.id == id }
+        state.priceOverrides[id] = nil
+        refreshFoods()
+        saveNow()
+    }
+
+    /// Keeps your portions on target after a recipe's nutrition changed.
+    private func resizePortions(of recipes: [CustomRecipe]) {
+        guard var plan = state.mealPlan else { return }
+        for recipe in recipes {
+            plan = MealPlanner.resize(recipeId: recipe.id, in: plan, db: foods, inputs: mealPlanInputs)
+        }
+        state.mealPlan = plan
     }
 
     // MARK: - Groceries
@@ -419,6 +613,9 @@ final class AppStore: ObservableObject {
     func refreshOnForeground() {
         guard state.onboarded else { return }
         ensureMealPlan()
+        var tidied = state
+        DayEditor.prune(&tidied, now: Date(), calendar: calendar)
+        if tidied != state { state = tidied }
         if let days = ScheduleEngine.daysSinceLastWorkout(logs: state.logs, now: Date(), calendar: calendar),
            days >= 10, !state.program.lightenNext {
             // Coming back after a break: ease in instead of picking up where you left off.

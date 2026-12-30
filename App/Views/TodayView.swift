@@ -7,6 +7,7 @@ struct TodayView: View {
     @State private var quick = false
     @State private var activeSession: PlannedSession?
     @State private var selectedDate = Calendar.current.startOfDay(for: Date())
+    @State private var switching: SwitchTarget?
 
     var body: some View {
         NavigationStack {
@@ -23,6 +24,10 @@ struct TodayView: View {
             .navigationTitle(greeting)
             .fullScreenCover(item: $activeSession) { session in
                 WorkoutPlayerView(session: session)
+                    .environmentObject(store)
+            }
+            .sheet(item: $switching) { target in
+                DaySwitchView(date: target.date)
                     .environmentObject(store)
             }
             .onAppear {
@@ -50,6 +55,7 @@ struct TodayView: View {
         let loggedSession = store.state.logs.first { calendar.isDate($0.date, inSameDayAs: selectedDate) }?.session
         let dayPlan = store.upcomingDays(21).first { calendar.isDate($0.date, inSameDayAs: selectedDate) }
         let plannedSession = dayPlan?.sessionOffset.map { store.session(offset: $0, quick: quick) }
+        let canSwitch = store.switchableDay(on: selectedDate) != nil
 
         if let session = loggedSession {
             Card {
@@ -70,7 +76,8 @@ struct TodayView: View {
             }
         } else if let session = plannedSession {
             SessionPreviewCard(session: session, quick: $quick, units: store.units,
-                               heading: isToday ? "Today's workout" : selectedDate.formatted(.dateTime.weekday(.wide).month(.abbreviated).day())) {
+                               heading: isToday ? "Today's workout" : selectedDate.formatted(.dateTime.weekday(.wide).month(.abbreviated).day()),
+                               onSwitch: canSwitch ? { switching = SwitchTarget(date: selectedDate) } : nil) {
                 activeSession = session
             }
         } else if dayPlan?.isWorkoutDay == false {
@@ -79,6 +86,16 @@ struct TodayView: View {
                 Text("A day to recover").font(.title3.weight(.bold))
                 Text("No scheduled workout for this day. Rest and recovery are part of the plan.")
                     .font(.subheadline).foregroundStyle(.secondary)
+                if canSwitch {
+                    Button {
+                        switching = SwitchTarget(date: selectedDate)
+                    } label: {
+                        Label("Switch to a workout", systemImage: "arrow.left.arrow.right")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.large)
+                }
             }
         } else {
             Card {
@@ -121,6 +138,9 @@ struct WeekStripCard: View {
                     .buttonStyle(.plain)
                 }
             }
+            Text("Tap a day to see its workout or switch it.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
         }
     }
 }
@@ -164,6 +184,7 @@ struct SessionPreviewCard: View {
     @Binding var quick: Bool
     let units: UnitSystem
     var heading: String = "Today's workout"
+    var onSwitch: (() -> Void)?
     let onStart: () -> Void
 
     var body: some View {
@@ -209,6 +230,14 @@ struct SessionPreviewCard: View {
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
+            if let onSwitch = onSwitch {
+                Button(action: onSwitch) {
+                    Label("Switch workout or rest", systemImage: "arrow.left.arrow.right")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.large)
+            }
         }
     }
 }
@@ -289,6 +318,7 @@ struct DoneTodayCard: View {
 struct TodayMealsCard: View {
     @EnvironmentObject private var store: AppStore
     var selectTab: (Int) -> Void
+    @State private var switching: PlannedMeal?
 
     var body: some View {
         let targets = store.targets
@@ -310,14 +340,21 @@ struct TodayMealsCard: View {
                 Text("Your meal plan appears here.").font(.subheadline).foregroundStyle(.secondary)
             } else {
                 ForEach(meals) { meal in
-                    NavigationLink {
-                        RecipeDetailView(recipeId: meal.recipeId, mealId: meal.id)
-                    } label: {
-                        TodayMealRow(meal: meal)
+                    HStack(spacing: 4) {
+                        NavigationLink {
+                            RecipeDetailView(recipeId: meal.recipeId, mealId: meal.id)
+                        } label: {
+                            TodayMealRow(meal: meal)
+                        }
+                        .buttonStyle(.plain)
+                        SwitchButton(label: "Switch \(meal.slot.title.lowercased())") { switching = meal }
                     }
-                    .buttonStyle(.plain)
                 }
             }
+        }
+        .sheet(item: $switching) { meal in
+            MealOptionsView(mealId: meal.id)
+                .environmentObject(store)
         }
     }
 }
@@ -341,7 +378,6 @@ private struct TodayMealRow: View {
                     .foregroundStyle(.secondary)
             }
             Spacer()
-            Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
         }
         .contentShape(Rectangle())
     }

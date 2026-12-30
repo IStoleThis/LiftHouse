@@ -39,8 +39,12 @@ struct PlannedMeal: Codable, Equatable, Identifiable {
     var householdServings: Double
     /// Lunch made from last night's dinner: nothing new to cook.
     var isLeftovers: Bool = false
+    /// True when you chose this meal yourself. Optional so older saves still load.
+    var picked: Bool?
 
     var totalServings: Double { userServings + householdServings }
+    /// A meal you chose stays put when the plan is rebuilt.
+    var isPicked: Bool { picked == true }
 }
 
 struct MealPlan: Codable, Equatable {

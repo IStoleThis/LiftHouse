@@ -3,15 +3,30 @@ import SwiftUI
 struct ProgramView: View {
     @EnvironmentObject private var store: AppStore
     @State private var confirmRestart = false
+    @State private var switching: SwitchTarget?
 
     var body: some View {
         NavigationStack {
             List {
                 cycleSection
-                Section("Next 7 days") {
-                    ForEach(store.upcomingDays(7)) { day in
-                        DayPlanRow(day: day)
+                Section {
+                    ForEach(store.upcomingDays(DayEditor.window)) { day in
+                        if day.isCompleted {
+                            DayPlanRow(day: day)
+                        } else {
+                            Button {
+                                switching = SwitchTarget(date: day.date)
+                            } label: {
+                                DayPlanRow(day: day)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityHint("Switches this day's workout or makes it a rest day")
+                        }
                     }
+                } header: {
+                    Text("Next 7 days")
+                } footer: {
+                    Text("Tap a day to switch its workout, or to trade a workout day with a rest day.")
                 }
                 if store.state.trainingMode == .strength {
                 Section {
@@ -71,6 +86,16 @@ struct ProgramView: View {
                 }
             }
             .navigationTitle("Program")
+            .sheet(item: $switching) { target in
+                DaySwitchView(date: target.date)
+                    .environmentObject(store)
+            }
+            .onAppear {
+                guard let sheet = LaunchOptions.sheet, sheet == "workout" || sheet == "rest", switching == nil else { return }
+                switching = store.upcomingDays(DayEditor.window)
+                    .first { $0.isWorkoutDay == (sheet == "workout") && !$0.isCompleted }
+                    .map { SwitchTarget(date: $0.date) }
+            }
             .confirmationDialog("Restart the program?", isPresented: $confirmRestart, titleVisibility: .visible) {
                 Button("Restart at week 1", role: .destructive) { store.restartProgram() }
             } message: {
@@ -80,7 +105,7 @@ struct ProgramView: View {
     }
 
     private var cycleSection: some View {
-        let program = store.state.program
+        let program = store.programPosition
         return Section {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Cycle \(program.cycle)")
@@ -166,7 +191,13 @@ private struct DayPlanRow: View {
                     .foregroundStyle(.secondary)
             }
             Spacer()
+            if !day.isCompleted {
+                Image(systemName: "arrow.left.arrow.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Theme.accent)
+            }
         }
+        .contentShape(Rectangle())
     }
 }
 

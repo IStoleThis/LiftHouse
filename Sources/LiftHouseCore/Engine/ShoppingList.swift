@@ -12,6 +12,8 @@ struct ShoppingItem: Identifiable, Equatable {
     let checkoutCost: Double
     /// What this week's meals actually use (leftover package contents carry over).
     let usedCost: Double
+    /// False for an ingredient you added without a price: it's on the list, but not in the totals.
+    var isPriced = true
 
     var isStaple: Bool { ingredient.staple }
 }
@@ -72,17 +74,18 @@ enum ShoppingListBuilder {
         for (id, amount) in totals where amount > 0 {
             guard let ingredient = db.ingredient(id) else { continue }
             let price = db.price(of: ingredient, overrides: prices)
+            let isPriced = db.isPriceKnown(ingredient, overrides: prices)
             let unitPrice = price / ingredient.packSize
             if ingredient.byWeight {
                 let step = ingredient.packSize / 4
                 let buy = (amount / step - 1e-9).rounded(.up) * step
                 items.append(ShoppingItem(ingredient: ingredient, amount: amount, packs: 0, buyAmount: buy,
-                                          checkoutCost: buy * unitPrice, usedCost: amount * unitPrice))
+                                          checkoutCost: buy * unitPrice, usedCost: amount * unitPrice, isPriced: isPriced))
             } else {
                 let packs = max(1, Int((amount / ingredient.packSize - 1e-9).rounded(.up)))
                 items.append(ShoppingItem(ingredient: ingredient, amount: amount, packs: packs,
                                           buyAmount: Double(packs) * ingredient.packSize,
-                                          checkoutCost: Double(packs) * price, usedCost: amount * unitPrice))
+                                          checkoutCost: Double(packs) * price, usedCost: amount * unitPrice, isPriced: isPriced))
             }
         }
         let aisleOrder = Aisle.allCases
@@ -98,6 +101,8 @@ enum ShoppingListBuilder {
     /// e.g. "need 2.3 lb · buy ≈ 2.5 lb" or "need 1¼ cups · buy 1 × 2 lb bag".
     static func purchaseText(_ item: ShoppingItem, system: UnitSystem) -> String {
         let need = QuantityFormatter.shoppingAmount(item.amount, of: item.ingredient, system: system)
+        // No price means nobody has said what a package is, so don't guess at one.
+        if !item.isPriced { return need }
         if item.ingredient.byWeight {
             let buy = QuantityFormatter.shoppingAmount(item.buyAmount, of: item.ingredient, system: system)
             return buy == need ? "≈ \(buy)" : "\(need) (buy ≈ \(buy))"

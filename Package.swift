@@ -18,7 +18,8 @@ let package = Package(
         .testTarget(
             name: "LiftHouseCoreTests",
             dependencies: ["LiftHouseCore"],
-            path: "Tests/LiftHouseCoreTests"
+            path: "Tests/LiftHouseCoreTests",
+            resources: [.copy("Fixtures")]
         )
     ]
 )

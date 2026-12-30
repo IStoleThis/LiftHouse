@@ -9,12 +9,6 @@ struct ProgramContext {
     var daysPerWeek: Int
 }
 
-struct ProgramPosition: Equatable {
-    var cycle: Int
-    var week: Int
-    var sessionInWeek: Int
-}
-
 enum MainScheme: Equatable {
     /// The week's heavy work: 3 sets on a 4-week wave, last set for max reps.
     case wave
@@ -171,13 +165,9 @@ enum ProgramEngine {
         return next
     }
 
+    /// The workout `offset` places from now, counting any you've switched around.
     static func position(of state: ProgramState, offset: Int, sessionsPerWeek: Int) -> ProgramPosition {
-        var current = position(of: state)
-        if current.sessionInWeek >= sessionsPerWeek { current.sessionInWeek = 0 }
-        for _ in 0..<max(0, offset) {
-            current = advance(current, sessionsPerWeek: sessionsPerWeek)
-        }
-        return current
+        SessionQueue.upcoming(state, count: max(0, offset) + 1, sessionsPerWeek: sessionsPerWeek).last ?? position(of: state)
     }
 
     static func weekLabel(_ week: Int) -> String {
@@ -929,22 +919,19 @@ enum ProgramEngine {
             messages.append("Noted. If the next one feels like that too, the plan lightens up automatically.")
         }
 
-        // Advance only when this was the current session.
-        let current = position(of: program)
-        let sessionPosition = ProgramPosition(cycle: session.cycle, week: session.week, sessionInWeek: session.sessionInWeek)
-        if sessionPosition == current || (current.sessionInWeek >= context.daysPerWeek && session.sessionInWeek == 0) {
+        // Move on only when this workout was still waiting to be done.
+        let finished = ProgramPosition(cycle: session.cycle, week: session.week, sessionInWeek: session.sessionInWeek)
+        let before = SessionQueue.earliest(program, sessionsPerWeek: context.daysPerWeek)
+        if SessionQueue.finish(finished, in: &program, sessionsPerWeek: context.daysPerWeek) {
             program.totalCompleted += 1
-            let next = advance(sessionPosition, sessionsPerWeek: context.daysPerWeek)
-            program.cycle = next.cycle
-            program.week = next.week
-            program.sessionInWeek = next.sessionInWeek
-            if next.cycle > sessionPosition.cycle {
-                messages.append(contentsOf: completeCycle(&program, cycle: sessionPosition.cycle, context: context))
-            } else if next.week != sessionPosition.week {
+            let next = SessionQueue.earliest(program, sessionsPerWeek: context.daysPerWeek)
+            if next.cycle > before.cycle {
+                messages.append(contentsOf: completeCycle(&program, cycle: before.cycle, context: context))
+            } else if next.week != before.week {
                 if next.week == 4 {
                     messages.append("Week 3 done. Next week is a deload: same days, much lighter. It's how you keep progressing without burning out.")
                 } else {
-                    messages.append("Week \(sessionPosition.week) done. On to \(weekLabel(next.week).lowercased()).")
+                    messages.append("Week \(before.week) done. On to \(weekLabel(next.week).lowercased()).")
                 }
             }
         }
