@@ -1,0 +1,58 @@
+# Temporary: drives the new screens in the Simulator and publishes what it saw to tmp/shots-*.
+name: tmp-screens
+on:
+  push:
+    branches: [tmp/screens]
+permissions:
+  contents: write
+concurrency:
+  group: tmp-screens
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  shots:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up
+        run: |
+          NEWEST=$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -E 'Xcode_[0-9.]+\.app$' | sed -E 's|.*/Xcode_([0-9.]+)\.app$|\1|' | sort -V | tail -1)
+          if [ -n "$NEWEST" ]; then sudo xcode-select -s "/Applications/Xcode_${NEWEST}.app"; fi
+          xcodebuild -version
+          curl -fsSL -o "$RUNNER_TEMP/x.zip" https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip
+          unzip -q "$RUNNER_TEMP/x.zip" -d "$RUNNER_TEMP/xcodegen"
+          "$(find "$RUNNER_TEMP/xcodegen" -type f -name xcodegen -perm -u+x | head -1)" generate
+          command -v xcbeautify || brew install xcbeautify
+      - name: Boot a simulator
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 scripts/pick_simulator.py)
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b >/dev/null
+      - name: Taps
+        run: |
+          set -o pipefail
+          UDID=$(xcrun simctl list devices booted -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for v in d.values() for x in v][0])")
+          xcodebuild test -project LiftHouse.xcodeproj -scheme LiftHouse -destination "id=$UDID" -derivedDataPath build-sim \
+            -only-testing:LiftHouseUITests/FlowTests/test4NewRecipe \
+            CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=- 2>&1 | tee ui.log \
+            | grep -E "error:|Test Case|missing:|TEST|Executed" | cut -c1-600
+      - name: Publish
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p screenshots && cp -R /tmp/ui screenshots/ 2>/dev/null || true
+          cp ui.log screenshots/ 2>/dev/null || true
+          cd screenshots
+          git init -q -b "tmp/shots-${{ matrix.os }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Temporary screenshots for ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "tmp/shots-${{ matrix.os }}"

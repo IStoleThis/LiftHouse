@@ -48,11 +48,25 @@ targets:
         CODE_SIGNING_ALLOWED: "NO"
         DEVELOPMENT_TEAM: ""
         ENABLE_PREVIEWS: "YES"
+  LiftHouseUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: LiftHouse
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: "YES"
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.istolethis.lifthouse.uitests
+        TEST_TARGET_NAME: LiftHouse
 schemes:
   LiftHouse:
     build:
       targets:
         LiftHouse: all
+        LiftHouseUITests: [test]
+    test:
+      targets: [LiftHouseUITests]
     run:
       config: Debug
     archive:

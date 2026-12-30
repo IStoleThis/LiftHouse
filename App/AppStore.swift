@@ -43,6 +43,7 @@ final class AppStore: ObservableObject {
     init() {
         let bundled = FoodDatabase.bundled()
         let url = AppStore.storageURL()
+        if ProcessInfo.processInfo.arguments.contains("-reset") { try? FileManager.default.removeItem(at: url) }
         let saved = AppStore.load(from: url)
         catalog = bundled
         foods = bundled.adding(ingredients: saved.customIngredients, recipes: saved.customRecipes)
