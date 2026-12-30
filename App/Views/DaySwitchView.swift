@@ -63,18 +63,18 @@ struct DaySwitchView: View {
             }
         }
         Section {
+            option {
+                store.setWorkoutDay(false, on: date)
+            } label: {
+                SwitchRow(title: "Just rest", detail: "\(planned.name) waits for your next workout day", symbol: "leaf.fill",
+                          color: Theme.recovery)
+            }
             ForEach(nearbyDays.filter { !$0.isWorkoutDay }) { rest in
                 option {
                     store.moveWorkout(from: date, to: rest.date)
                 } label: {
                     SwitchRow(title: "Move it to \(longDay(rest.date))", symbol: "calendar")
                 }
-            }
-            option {
-                store.setWorkoutDay(false, on: date)
-            } label: {
-                SwitchRow(title: "Just rest", detail: "\(planned.name) waits for your next workout day", symbol: "leaf.fill",
-                          color: Theme.recovery)
             }
         } header: {
             Text("Make it a rest day")
