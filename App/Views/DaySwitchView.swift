@@ -35,7 +35,6 @@ struct DaySwitchView: View {
                 }
             }
         }
-        .presentationDetents([.medium, .large])
     }
 
     // MARK: Workout day

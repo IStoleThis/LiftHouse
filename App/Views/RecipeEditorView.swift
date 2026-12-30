@@ -11,6 +11,7 @@ struct RecipeEditorView: View {
     @State private var steps: String
     @State private var picker: PickerStart?
     @State private var confirmDiscard = false
+    @FocusState private var isNaming: Bool
 
     init(recipe: CustomRecipe, onSaved: @escaping (CustomRecipe) -> Void = { _ in }) {
         original = recipe
@@ -47,7 +48,7 @@ struct RecipeEditorView: View {
             .navigationTitle(store.customRecipe(original.id) == nil ? "New recipe" : "Edit recipe")
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
-            .keyboardDoneButton()
+            .keyboardDoneButton(isShown: !isNaming)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") {
@@ -87,6 +88,8 @@ struct RecipeEditorView: View {
     private var basicsSection: some View {
         Section {
             TextField("Recipe name", text: $draft.name)
+                .focused($isNaming)
+                .submitLabel(.done)
             VStack(alignment: .leading, spacing: 8) {
                 Text("Good for")
                 HStack(spacing: 6) {
@@ -193,6 +196,7 @@ struct RecipeEditorView: View {
         Binding(
             get: { draft.slots.contains(slot) },
             set: { isOn in
+                Keyboard.dismiss()
                 if isOn {
                     draft.slots.append(slot)
                 } else {

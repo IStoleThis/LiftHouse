@@ -128,7 +128,7 @@ struct MealsView: View {
             HStack {
                 Text("Food cost")
                 Spacer()
-                Text("\(Units.money(cost)) of \(Units.moneyRounded(budget))")
+                Text("\(Units.money(cost))\(store.isWeeklyCostKnown ? "" : "+") of \(Units.moneyRounded(budget))")
                     .font(.headline.monospacedDigit())
                     .foregroundStyle(cost > budget ? Color.red : Color.primary)
             }
@@ -139,6 +139,11 @@ struct MealsView: View {
                  : "Cooking for \(store.state.household.peopleSummary.lowercased()). Leftover package contents (rice, oats, sauces) carry into next week.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+            if !store.isWeeklyCostKnown {
+                Text("Some of your recipes have no price yet, so the real cost is higher.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 }

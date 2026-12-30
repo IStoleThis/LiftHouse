@@ -33,20 +33,34 @@ xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --
   --cellularBars 4 --wifiBars 3 || true
 xcrun simctl install "$UDID" "$APP"
 
+# Succeeds once the app has drawn something below the status bar.
+drawn() {
+  local tiny
+  tiny=$(mktemp -d)/tiny.bmp
+  sips -s format bmp -z 60 30 "$1" --out "$tiny" >/dev/null
+  python3 scripts/is_drawn.py "$tiny"
+}
+
 shot() {
   local name=$1
   shift
   xcrun simctl launch "$UDID" "$BUNDLE" "$@" >/dev/null
   sleep 8
-  # Capture first: `grep -q` exiting early would break the pipe and look like a failure.
+  # The Intel runner can take much longer than that to draw the first screen, so look before moving on.
   local running
-  running=$(xcrun simctl spawn "$UDID" launchctl list 2>/dev/null || true)
-  if ! grep -q "$BUNDLE" <<<"$running"; then
-    echo "::error::LiftHouse is not running after launching '$name' (crash on launch?)"
-    find ~/Library/Logs/DiagnosticReports -name 'LiftHouse*' -mmin -10 -print -exec head -80 {} \; || true
-    exit 1
-  fi
-  xcrun simctl io "$UDID" screenshot "$OUT/$name.png"
+  for _ in 1 2 3 4 5 6 7 8; do
+    # Capture first: `grep -q` exiting early would break the pipe and look like a failure.
+    running=$(xcrun simctl spawn "$UDID" launchctl list 2>/dev/null || true)
+    if ! grep -q "$BUNDLE" <<<"$running"; then
+      echo "::error::LiftHouse is not running after launching '$name' (crash on launch?)"
+      find ~/Library/Logs/DiagnosticReports -name 'LiftHouse*' -mmin -10 -print -exec head -80 {} \; || true
+      exit 1
+    fi
+    xcrun simctl io "$UDID" screenshot "$OUT/$name.png"
+    if drawn "$OUT/$name.png"; then break; fi
+    echo "'$name' is still blank, waiting"
+    sleep 5
+  done
   xcrun simctl terminate "$UDID" "$BUNDLE" || true
   sleep 2
 }

@@ -490,6 +490,13 @@ final class AppStore: ObservableObject {
         return MealPlanner.weeklyCost(plan.meals, db: foods, prices: state.priceOverrides)
     }
 
+    /// False when a planned recipe has something nobody has priced, so the real total is higher.
+    var isWeeklyCostKnown: Bool {
+        (state.mealPlan?.meals ?? []).allSatisfy { meal in
+            foods.recipe(meal.recipeId).map { foods.isCostKnown($0, overrides: state.priceOverrides) } ?? true
+        }
+    }
+
     /// "$4.20", "$4.20+" when an ingredient has no price yet, or "no price yet" when nothing does.
     func costText(_ cost: Double, for recipe: Recipe?) -> String {
         guard let recipe = recipe, !foods.isCostKnown(recipe, overrides: state.priceOverrides) else { return Units.money(cost) }

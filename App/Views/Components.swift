@@ -186,15 +186,22 @@ extension Binding where Value == Double {
 
 extension View {
     /// Adds a Done button above number pads, which have no return key.
-    func keyboardDoneButton() -> some View {
+    /// Hide it while a field with a return key is focused: rows behind the bar can't be tapped.
+    func keyboardDoneButton(isShown: Bool = true) -> some View {
         toolbar {
             ToolbarItemGroup(placement: .keyboard) {
-                Spacer()
-                Button("Done") {
-                    UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                if isShown {
+                    Spacer()
+                    Button("Done") { Keyboard.dismiss() }
                 }
             }
         }
+    }
+}
+
+enum Keyboard {
+    static func dismiss() {
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
     }
 }
 
