@@ -1,0 +1,1155 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test -project LiftHouse.xcodeproj -scheme LiftHouse -destination id=8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F -derivedDataPath build-sim "-only-testing:LiftHouseUITests/FlowTests/test4NewRecipe" CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=-
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = -
+    CODE_SIGNING_ALLOWED = YES
+    CODE_SIGNING_REQUIRED = NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
+note: Using codesigning identity override: -
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'LiftHouseUITests' in project 'LiftHouse'
+        ➜ Explicit dependency on target 'LiftHouse' in project 'LiftHouse'
+    Target 'LiftHouse' in project 'LiftHouse' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/LiftHouse/LiftHouse/App/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: d07c94fc9679b55c8a22cf02d3d0efc8
+Build description path: /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/XCBuildData/d07c94fc9679b55c8a22cf02d3d0efc8.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /Users/runner/work/LiftHouse/LiftHouse/build-sim/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/LiftHouse/LiftHouse/LiftHouse.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /Users/runner/work/LiftHouse/LiftHouse/build-sim/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products
+    cd /Users/runner/work/LiftHouse/LiftHouse/LiftHouse.xcodeproj
+    builtin-create-build-directory /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products
+
+CreateBuildDirectory /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex
+    cd /Users/runner/work/LiftHouse/LiftHouse/LiftHouse.xcodeproj
+    builtin-create-build-directory /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse-ecc428b7966bfb3e694b15c4b9134daa-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/LiftHouse/LiftHouse/LiftHouse.xcodeproj
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse-ecc428b7966bfb3e694b15c4b9134daa-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/LiftHouse/LiftHouse/LiftHouse.xcodeproj
+    builtin-create-build-directory /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/LiftHouse/LiftHouse/LiftHouse.xcodeproj
+    builtin-create-build-directory /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/LiftHouse/LiftHouse/LiftHouse.xcodeproj
+    builtin-create-build-directory /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/LiftHouse/LiftHouse/LiftHouse.xcodeproj
+    builtin-create-build-directory /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/empty-LiftHouseUITests.plist (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/empty-LiftHouseUITests.plist
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/ProductTypeInfoPlistAdditions.plist (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/ProductTypeInfoPlistAdditions.plist
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests_const_extract_protocols.json (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests.SwiftFileList (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests.SwiftConstValuesFileList (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests.LinkFileList (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests-OutputFileMap.json (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests.hmap (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests.hmap
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests.DependencyStaticMetadataFileList (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests.DependencyMetadataFileList (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests-project-headers.hmap (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests-own-target-headers.hmap (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests-generated-files.hmap (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests-all-target-headers.hmap (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests-all-non-framework-target-headers.hmap (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/DerivedSources/Entitlements-Simulated.plist (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/DerivedSources/Entitlements-Simulated.plist
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse_const_extract_protocols.json (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse.SwiftFileList (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse.SwiftConstValuesFileList (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse.LinkFileList (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse-OutputFileMap.json (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse.hmap (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse.hmap
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse.DependencyStaticMetadataFileList (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse.DependencyMetadataFileList (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-project-headers.hmap (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-own-target-headers.hmap (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-generated-files.hmap (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-all-target-headers.hmap (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-all-non-framework-target-headers.hmap (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-DebugDylibPath-normal-arm64.txt (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-DebugDylibInstallName-normal-arm64.txt (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-DebugDylibInstallName-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/DerivedSources/Entitlements-Simulated.plist (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    write-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/DerivedSources/Entitlements-Simulated.plist
+
+MkDir /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    /bin/mkdir -p /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest
+
+MkDir /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    /bin/mkdir -p /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app
+
+ProcessProductPackaging "" /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse.app-Simulated.xcent (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+    Entitlements:
+    
+    {
+    "application-identifier" = "FAKETEAMID.io.github.istolethis.lifthouse";
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse.app-Simulated.xcent
+
+ProcessProductPackagingDER /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse.app-Simulated.xcent /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse.app-Simulated.xcent.der (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    /usr/bin/derq query -f xml -i /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse.app-Simulated.xcent -o /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse.app-Simulated.xcent.der --raw
+
+Ld /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/__preview.dylib normal (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator -F/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator -install_name @rpath/LiftHouse.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse_dependency_info.dat -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse.app-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/__preview.dylib
+
+MkDir /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/assetcatalog_output/unthinned (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    /bin/mkdir -p /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/assetcatalog_output/thinned (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    /bin/mkdir -p /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/LiftHouse/LiftHouse/App/Assets.xcassets (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/LiftHouse/LiftHouse/App/Assets.xcassets --compile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/assetcatalog_generated_info.plist --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 16.0 --platform iphonesimulator --bundle-identifier io.github.istolethis.lifthouse --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CpResource /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/foods.json /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Resources/foods.json (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Resources/foods.json /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app
+
+CompileAssetCatalogVariant thinned /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app /Users/runner/work/LiftHouse/LiftHouse/App/Assets.xcassets (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/LiftHouse/LiftHouse/App/Assets.xcassets --compile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --filter-for-thinning-device-configuration iPhone18,1 --filter-for-device-os-version 26.5 --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 16.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver LiftHouse normal arm64 com.apple.xcode.tools.swift.compiler (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LiftHouse -Onone @/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator -F /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/LiftHouse/LiftHouse/build-sim/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-generated-files.hmap -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-own-target-headers.hmap -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-project-headers.hmap -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse-Swift.h -working-directory /Users/runner/work/LiftHouse/LiftHouse -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/_Builtin_float-W1WL3BLU4DYK5WL6JYSDRD85.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/DeveloperToolsSupport-7VN98JGBAGK29MC6VBRWB628Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/_Builtin_stdarg-5HH2M24J3AKKYT9CRR3PC7KAY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/_Builtin_stddef-99P6RNGYR2ZLMHNI3BST2D2G3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/_AvailabilityInternal-3GKIO1ATTYDO0BY898T5XS5CJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/ptrcheck-4X59MICT7409N9BVQ9N7XER3K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/_SwiftConcurrencyShims-CQV10X9QO5DXMGLWD2Q8Z87PB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/SwiftShims-94QOKPQR56RJD0VXWR61OCU1E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/ptrauth-EJBHW2BEMDY5UJGDWA4QYNSYH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/_DarwinFoundation1-C72NDF5ZPN7OLC38TCUXDWADO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/_Builtin_stdbool-4C78KHCU39Y2HT2ALSOASPU2K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/_DarwinFoundation2-EXJBMF0JY8YNGK8H07LY0OZMC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/_Builtin_limits-BR80J3BV8TZR8JQGNOSQO9N0V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/sys_types-5G6N06YT9Q6VB8GCP3DECQZ61.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/_Builtin_tgmath-BJXC4F9IOTP7CLGI975F6NT9M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/_Builtin_stdint-7N3PXLB7KK33HHQXXXJ1NB3NN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/_Builtin_intrinsics-DCW1NWCDLS81EK6ATILTFC0G3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/_Builtin_stdatomic-52O2VI21GSEI8OGZBWLE31U4I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/_DarwinFoundation3-2IDQAPSYMQ485L36PBY6VJ0EZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/_Builtin_inttypes-7U6J7NMT3J5AFQY91D7THVVNA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/Darwin-40Y3TFO5NAYOHZXAXZAH4Y3ES.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/simd-4RD00R85IIV5N5YR8BOS8HK8F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/ObjectiveC-20N48P6P317GG8DU8QE2EQ06P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/MachO-7C7XS90ES6J7N2F5VCINRU2WU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/os_object-2LD3BQEHZS2VI2RXYYAT3PYCG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/Spatial-ATPVN7ASHNYRSB3K7GNHIZO35.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/os_workgroup-7HYD34EE2PC46V7WMZTEF3GVI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/Dispatch-B9TMUG3EG2Q8A7HJ11LMU3OC5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/CoreFoundation-7EY6DT97LQMMF57UO0ZBQGQFT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/XPC-8LK23EG3ET0X3HKFUCWNKVRK2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/os-3IBI3MI9B6QRPY7T84QA6UT0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/Security-6GM30E95B3UIUQEA9HC8NDXQ8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/CFNetwork-ETTPEJ5K5C4JWHAPHPS1J9VSI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/CoreGraphics-5JTSYOZJ3N2F5HS5LEM2X03N4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/Foundation-D3W35CE87DQ85R6D4LL2NL4Q0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/CoreText-107KIO45LB0BT0V2L2218EVLR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/ImageIO-8Z6UTDL6ZOA3DMO7GV6OTJ9TY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/DataDetection-B6ENZ52D4D73W9G436RQFR2GA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/UIUtilities-D0D8R8EUTE6TXC5H957HR9DX6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/OSLog-ARZPQCXRZ4YZEQDGF61GM2ASA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/Symbols-653RO8EJFD0Y05MPPH7N513R0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/CoreTransferable-93CN08G9FAMYA7W7KOL5461CK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/CoreData-APCC8XCANM6E8A2QDTMY0UQRD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/OpenGLES-5XUZLH34KLI42N22W5WZHP0WE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/IOSurface-7SDH0LNHPOCNBMH751EUR92CR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/FileProvider-9K7K8R2LSLQBO6KXODR1F6G19.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/UniformTypeIdentifiers-9X3C7QQZ6RUFTEN1478BLRRYY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/Metal-W77TXVN7NEG1HOZ17YAZC4UC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/UserNotifications-AJUU8LOASOYXXD2VN21VIKQOS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/Accessibility-49QG5JXB9VEJ347C95R7R8B22.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/CoreVideo-1SLMMTPPT6HCMTI8SHEP3E5T3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/QuartzCore-DYFLYI39VJXBDU5UDRBVHWH5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/CoreImage-E2HLHG9UA4XHLNTFZ8DADE5BA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/SwiftUICore-8K4B8JK4R71QB3GUYUJXEV4GH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/UIKit-AZH76LK6TMVUZGFXK931QRPO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/SwiftUI-E1VBGQZ8BXJ5AHOW1ZD3Q4W5A.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ LiftHouse (in target 'LiftHouse' from project 'LiftHouse')
+
+EmitSwiftModule normal arm64 (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 Compiling\ RecipeEditorView.swift,\ RootView.swift,\ ScheduleEngine.swift,\ SessionQueue.swift,\ SettingsSections.swift,\ ShoppingList.swift,\ TodayView.swift,\ Units.swift,\ Workout.swift,\ WorkoutPlayerView.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/LiftHouse/LiftHouse/App/Views/RecipeEditorView.swift /Users/runner/work/LiftHouse/LiftHouse/App/Views/RootView.swift /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Engine/ScheduleEngine.swift /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Engine/SessionQueue.swift /Users/runner/work/LiftHouse/LiftHouse/App/Views/SettingsSections.swift /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Engine/ShoppingList.swift /Users/runner/work/LiftHouse/LiftHouse/App/Views/TodayView.swift /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Models/Units.swift /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Models/Workout.swift /Users/runner/work/LiftHouse/LiftHouse/App/Views/WorkoutPlayerView.swift /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'LiftHouse' from project 'LiftHouse')
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/App/Views/RecipeEditorView.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/App/Views/RootView.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Engine/ScheduleEngine.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Engine/SessionQueue.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/App/Views/SettingsSections.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Engine/ShoppingList.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/App/Views/TodayView.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Models/Units.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Models/Workout.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/App/Views/WorkoutPlayerView.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 Compiling\ AppState.swift,\ AppStore.swift,\ CalisthenicsProgramEngine.swift,\ Components.swift,\ CustomFood.swift,\ DayEditor.swift,\ DaySwitchView.swift,\ Food.swift,\ GroceriesView.swift,\ LaunchOptions.swift,\ LiftHouseApp.swift /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Models/AppState.swift /Users/runner/work/LiftHouse/LiftHouse/App/AppStore.swift /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Engine/CalisthenicsProgramEngine.swift /Users/runner/work/LiftHouse/LiftHouse/App/Views/Components.swift /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Models/CustomFood.swift /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Engine/DayEditor.swift /Users/runner/work/LiftHouse/LiftHouse/App/Views/DaySwitchView.swift /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Models/Food.swift /Users/runner/work/LiftHouse/LiftHouse/App/Views/GroceriesView.swift /Users/runner/work/LiftHouse/LiftHouse/App/LaunchOptions.swift /Users/runner/work/LiftHouse/LiftHouse/App/LiftHouseApp.swift (in target 'LiftHouse' from project 'LiftHouse')
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Models/AppState.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/App/AppStore.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Engine/CalisthenicsProgramEngine.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/App/Views/Components.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Models/CustomFood.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Engine/DayEditor.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/App/Views/DaySwitchView.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Models/Food.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/App/Views/GroceriesView.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/App/LaunchOptions.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/App/LiftHouseApp.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for LiftHouse (in target 'LiftHouse' from project 'LiftHouse')
+
+SwiftDriver\ Compilation\ Requirements LiftHouse normal arm64 com.apple.xcode.tools.swift.compiler (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LiftHouse -Onone @/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator -F /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/LiftHouse/LiftHouse/build-sim/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-generated-files.hmap -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-own-target-headers.hmap -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-project-headers.hmap -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse-Swift.h -working-directory /Users/runner/work/LiftHouse/LiftHouse -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling RecipeEditorView.swift, RootView.swift, ScheduleEngine.swift, SessionQueue.swift, SettingsSections.swift, ShoppingList.swift, TodayView.swift, Units.swift, Workout.swift, WorkoutPlayerView.swift, GeneratedAssetSymbols.swift (in target 'LiftHouse' from project 'LiftHouse')
+
+SwiftCompile normal arm64 Compiling\ MealPlan.swift,\ MealPlanner.swift,\ MealsView.swift,\ NotificationScheduler.swift,\ NutritionEngine.swift,\ OnboardingView.swift,\ Profile.swift,\ ProfileView.swift,\ ProgramEngine.swift,\ ProgramView.swift,\ RecipeDetailView.swift /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Models/MealPlan.swift /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Engine/MealPlanner.swift /Users/runner/work/LiftHouse/LiftHouse/App/Views/MealsView.swift /Users/runner/work/LiftHouse/LiftHouse/App/NotificationScheduler.swift /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Engine/NutritionEngine.swift /Users/runner/work/LiftHouse/LiftHouse/App/Views/OnboardingView.swift /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Models/Profile.swift /Users/runner/work/LiftHouse/LiftHouse/App/Views/ProfileView.swift /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Engine/ProgramEngine.swift /Users/runner/work/LiftHouse/LiftHouse/App/Views/ProgramView.swift /Users/runner/work/LiftHouse/LiftHouse/App/Views/RecipeDetailView.swift (in target 'LiftHouse' from project 'LiftHouse')
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Models/MealPlan.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Engine/MealPlanner.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/App/Views/MealsView.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/App/NotificationScheduler.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Engine/NutritionEngine.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/App/Views/OnboardingView.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Models/Profile.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/App/Views/ProfileView.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/Sources/LiftHouseCore/Engine/ProgramEngine.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/App/Views/ProgramView.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/App/Views/RecipeDetailView.swift (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling AppState.swift, AppStore.swift, CalisthenicsProgramEngine.swift, Components.swift, CustomFood.swift, DayEditor.swift, DaySwitchView.swift, Food.swift, GroceriesView.swift, LaunchOptions.swift, LiftHouseApp.swift (in target 'LiftHouse' from project 'LiftHouse')
+
+SwiftMergeGeneratedHeaders /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/DerivedSources/LiftHouse-Swift.h /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse-Swift.h (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse-Swift.h -o /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/DerivedSources/LiftHouse-Swift.h
+
+Copy /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse.swiftmodule (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse.swiftmodule /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse.swiftdoc (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse.swiftdoc /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse.abi.json (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse.abi.json /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse.swiftsourceinfo (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse.swiftsourceinfo /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+ProcessProductPackaging "" /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests.xctest-Simulated.xcent (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+    Entitlements:
+    
+    {
+    "application-identifier" = "FAKETEAMID.io.github.istolethis.lifthouse.uitests.xctrunner";
+    "keychain-access-groups" =     (
+        "FAKETEAMID.io.github.istolethis.lifthouse.uitests.xctrunner"
+    );
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests.xctest-Simulated.xcent
+
+ProcessProductPackagingDER /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests.xctest-Simulated.xcent /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests.xctest-Simulated.xcent.der (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    /usr/bin/derq query -f xml -i /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests.xctest-Simulated.xcent -o /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests.xctest-Simulated.xcent.der --raw
+
+SwiftDriver LiftHouseUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LiftHouseUITests -Onone @/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/LiftHouse/LiftHouse/build-sim/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests-generated-files.hmap -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests-project-headers.hmap -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests-Swift.h -working-directory /Users/runner/work/LiftHouse/LiftHouse -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-54YGZYCP8AFGQNLNJYCWY2NAO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-5NAIPEGXFGTUI7W1CR6PCF4RP.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-2PUJ643VH4X66.swiftmodule
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-2HL1X1UTS0PVL.swiftmodule
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ LiftHouseUITests (in target 'LiftHouseUITests' from project 'LiftHouse')
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/UITests/FlowTests.swift (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftCompile normal arm64 Compiling\ FlowTests.swift /Users/runner/work/LiftHouse/LiftHouse/UITests/FlowTests.swift (in target 'LiftHouseUITests' from project 'LiftHouse')
+
+SwiftCompile normal arm64 /Users/runner/work/LiftHouse/LiftHouse/UITests/FlowTests.swift (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for LiftHouseUITests (in target 'LiftHouseUITests' from project 'LiftHouse')
+
+SwiftDriver\ Compilation\ Requirements LiftHouseUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LiftHouseUITests -Onone @/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/LiftHouse/LiftHouse/build-sim/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests-generated-files.hmap -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests-project-headers.hmap -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests-Swift.h -working-directory /Users/runner/work/LiftHouse/LiftHouse -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling FlowTests.swift (in target 'LiftHouseUITests' from project 'LiftHouse')
+
+SwiftDriver\ Compilation LiftHouseUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LiftHouseUITests -Onone @/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/LiftHouse/LiftHouse/build-sim/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests-generated-files.hmap -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests-project-headers.hmap -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests-Swift.h -working-directory /Users/runner/work/LiftHouse/LiftHouse -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/DerivedSources/LiftHouseUITests-Swift.h /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests-Swift.h (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests-Swift.h -o /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/DerivedSources/LiftHouseUITests-Swift.h
+
+Copy /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests.swiftmodule (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests.swiftmodule /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests.swiftdoc (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests.swiftdoc /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests.abi.json (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests.abi.json /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests.swiftsourceinfo (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests.swiftsourceinfo /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling MealPlan.swift, MealPlanner.swift, MealsView.swift, NotificationScheduler.swift, NutritionEngine.swift, OnboardingView.swift, Profile.swift, ProfileView.swift, ProgramEngine.swift, ProgramView.swift, RecipeDetailView.swift (in target 'LiftHouse' from project 'LiftHouse')
+
+SwiftDriver\ Compilation LiftHouse normal arm64 com.apple.xcode.tools.swift.compiler (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LiftHouse -Onone @/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator -F /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/LiftHouse/LiftHouse/build-sim/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-generated-files.hmap -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-own-target-headers.hmap -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-project-headers.hmap -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse-Swift.h -working-directory /Users/runner/work/LiftHouse/LiftHouse -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/LiftHouse.debug.dylib normal (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator -F/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse.LinkFileList -install_name @rpath/LiftHouse.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse.swiftmodule @/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/LiftHouse.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-ExecutorLinkFileList-normal-arm64.txt (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    construct-stub-executor-link-file-list /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/LiftHouse.debug.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'LiftHouse' from project 'LiftHouse')
+
+Ld /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/LiftHouse normal (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator -F/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse-ExecutorLinkFileList-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse.app-Simulated.xcent.der /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/LiftHouse.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/LiftHouse
+
+LinkAssetCatalog /Users/runner/work/LiftHouse/LiftHouse/App/Assets.xcassets (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-linkAssetCatalog --thinned /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app --plist-output /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/AppIcon76x76@2x~ipad.png (in target 'LiftHouse' from project 'LiftHouse')
+note: Emplaced /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/AppIcon60x60@2x.png (in target 'LiftHouse' from project 'LiftHouse')
+note: Emplaced /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/Assets.car (in target 'LiftHouse' from project 'LiftHouse')
+
+ProcessInfoPlistFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/Info.plist /Users/runner/work/LiftHouse/LiftHouse/Config/Info.plist (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-infoPlistUtility /Users/runner/work/LiftHouse/LiftHouse/Config/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/assetcatalog_generated_info.plist -o /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/Info.plist
+
+ExtractAppIntentsMetadata (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.9Z9Fjp/Metal.xctoolchain --module-name LiftHouse --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 16.0 --bundle-identifier io.github.istolethis.lifthouse --output /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app --target-triple arm64-apple-ios16.0-simulator --binary-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/LiftHouse --dependency-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse_dependency_info.dat --stringsdata-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse.SwiftFileList --metadata-file-list /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/Objects-normal/arm64/LiftHouse.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-30 02:07:13.301 appintentsmetadataprocessor[4463:19370] Starting appintentsmetadataprocessor export
+2026-12-30 02:07:13.349 appintentsmetadataprocessor[4463:19370] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/LiftHouse.debug.dylib --scan-folder /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/Frameworks --scan-folder /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/PlugIns --scan-folder /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/SystemExtensions --scan-folder /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.9Z9Fjp/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+AppIntentsSSUTraining (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/Info.plist --temp-dir-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/ssu --bundle-id io.github.istolethis.lifthouse --product-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app --extracted-metadata-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/Metadata.appintents --metadata-file-list /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouse.build/LiftHouse.DependencyMetadataFileList --source-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/Info.plist --archive-ssu-assets
+2026-12-30 02:07:13.450 appintentsnltrainingprocessor[4465:19380] Parsing options for appintentsnltrainingprocessor
+2026-12-30 02:07:13.451 appintentsnltrainingprocessor[4465:19380] Starting AppIntents SSU YAML Generation
+2026-12-30 02:07:13.455 appintentsnltrainingprocessor[4465:19380] No AppShortcuts found - Skipping.
+
+CodeSign /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/LiftHouse.debug.dylib (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/LiftHouse.debug.dylib
+
+CodeSign /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/__preview.dylib (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app/__preview.dylib
+
+CodeSign /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app
+
+RegisterExecutionPolicyException /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-RegisterExecutionPolicyException /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app
+
+Validate /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-validationUtility /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app (in target 'LiftHouse' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    /usr/bin/touch -c /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouse.app
+
+ProcessInfoPlistFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest/Info.plist /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/empty-LiftHouseUITests.plist (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-infoPlistUtility /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/empty-LiftHouseUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest/Info.plist
+
+Ld /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest/LiftHouseUITests normal (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -bundle -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests.swiftmodule @/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests-linker-args.resp -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests.xctest-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests.xctest-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest/LiftHouseUITests
+
+ExtractAppIntentsMetadata (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.9Z9Fjp/Metal.xctoolchain --module-name LiftHouseUITests --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 16.0 --bundle-identifier io.github.istolethis.lifthouse.uitests --output /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest --target-triple arm64-apple-ios16.0-simulator --binary-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest/LiftHouseUITests --dependency-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests_dependency_info.dat --stringsdata-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests.SwiftFileList --metadata-file-list /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/Objects-normal/arm64/LiftHouseUITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-30 02:07:15.011 appintentsmetadataprocessor[4473:19437] Starting appintentsmetadataprocessor export
+2026-12-30 02:07:15.015 appintentsmetadataprocessor[4473:19437] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest/LiftHouseUITests --scan-folder /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest/Frameworks --scan-folder /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest/PlugIns --scan-folder /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.9Z9Fjp/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+AppIntentsSSUTraining (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest/Info.plist --temp-dir-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/ssu --bundle-id io.github.istolethis.lifthouse.uitests --product-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest --extracted-metadata-path /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Intermediates.noindex/LiftHouse.build/Debug-iphonesimulator/LiftHouseUITests.build/LiftHouseUITests.DependencyMetadataFileList --source-file /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest/Info.plist --archive-ssu-assets
+2026-12-30 02:07:15.045 appintentsnltrainingprocessor[4474:19438] Parsing options for appintentsnltrainingprocessor
+2026-12-30 02:07:15.046 appintentsnltrainingprocessor[4474:19438] Starting AppIntents SSU YAML Generation
+2026-12-30 02:07:15.046 appintentsnltrainingprocessor[4474:19438] No AppShortcuts found - Skipping.
+
+MkDir /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    /bin/mkdir -p /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app
+
+CopyPlistFile /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/Info.plist /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME LiftHouseUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER io.github.istolethis.lifthouse.uitests.xctrunner --macro-expansion TESTPRODUCTNAME LiftHouseUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER io.github.istolethis.lifthouse.uitests --copy-value UIDeviceFamily /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest/Info.plist --outdir /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app -- /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+CopyAndPreserveArchs /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/LiftHouseUITests-Runner (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/LiftHouseUITests-Runner -extract arm64
+
+Copy /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PkgInfo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app
+
+Copy /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/Frameworks
+
+CodeSign /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest
+
+CodeSign /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app
+/Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app: replacing existing signature
+
+RegisterExecutionPolicyException /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    builtin-RegisterExecutionPolicyException /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest
+
+Touch /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest (in target 'LiftHouseUITests' from project 'LiftHouse')
+    cd /Users/runner/work/LiftHouse/LiftHouse
+    /usr/bin/touch -c /Users/runner/work/LiftHouse/LiftHouse/build-sim/Build/Products/Debug-iphonesimulator/LiftHouseUITests-Runner.app/PlugIns/LiftHouseUITests.xctest
+
+2026-12-30 02:07:41.174681+0000 LiftHouseUITests-Runner[5019:21076] [Default] Running tests...
+objc[5019]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106f74310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106ffc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-30 02:07:46.182.
+Test Suite 'LiftHouseUITests.xctest' started at 2026-12-30 02:07:46.183.
+Test Suite 'FlowTests' started at 2026-12-30 02:07:46.183.
+Test Case '-[LiftHouseUITests.FlowTests test4NewRecipe]' started.
+    t =     0.00s Start Test at 2026-12-30 02:07:46.184
+    t =     0.85s Set Up
+    t =     0.85s Open io.github.istolethis.lifthouse
+    t =     0.85s     Launch io.github.istolethis.lifthouse
+2026-12-30 02:07:48.079 xcodebuild[2425:12727] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-30 02:07:48.079 xcodebuild[2425:12727] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    12.21s         Setting up automation session
+    t =    14.02s         Wait for io.github.istolethis.lifthouse to idle
+    t =    16.63s Waiting 60.0s for "Switch breakfast" Button to exist
+    t =    17.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Switch breakfast" Button`
+    t =    17.64s         Checking existence of `"Switch breakfast" Button`
+    t =    17.87s Checking existence of `"Add a recipe" Button`
+    t =    17.97s Find the "Add a recipe" Button
+    t =    18.07s Swipe up Target Application 'io.github.istolethis.lifthouse'
+    t =    18.07s     Wait for io.github.istolethis.lifthouse to idle
+    t =    18.07s     Find the Target Application 'io.github.istolethis.lifthouse'
+    t =    18.13s     Check for interrupting elements affecting "LiftHouse" Application
+    t =    18.22s     Synthesize event
+    t =    19.37s     Wait for io.github.istolethis.lifthouse to idle
+    t =    19.39s Checking existence of `"Add a recipe" Button`
+    t =    19.48s Find the "Add a recipe" Button
+    t =    19.59s Swipe up Target Application 'io.github.istolethis.lifthouse'
+    t =    19.59s     Wait for io.github.istolethis.lifthouse to idle
+    t =    19.59s     Find the Target Application 'io.github.istolethis.lifthouse'
+    t =    19.65s     Check for interrupting elements affecting "LiftHouse" Application
+    t =    19.96s     Synthesize event
+    t =    20.40s     Wait for io.github.istolethis.lifthouse to idle
+    t =    21.15s Checking existence of `"Add a recipe" Button`
+    t =    21.22s Find the "Add a recipe" Button
+    t =    21.33s Checking existence of `"Add a recipe" Button`
+    t =    21.44s Find the "Add a recipe" Button
+    t =    21.52s Checking existence of `"Add a recipe" Button`
+    t =    21.62s Find the "Add a recipe" Button
+    t =    21.73s Checking existence of `"Add a recipe" Button`
+    t =    21.81s Find the "Add a recipe" Button
+    t =    21.93s Checking existence of `"Add a recipe" Button`
+    t =    22.00s Find the "Add a recipe" Button
+    t =    22.08s Checking existence of `"Add a recipe" Button`
+    t =    22.14s Find the "Add a recipe" Button
+    t =    22.25s Waiting 15.0s for "Add a recipe" Button to exist
+    t =    23.27s     Checking `Expect predicate `existsNoRetry == 1` for object "Add a recipe" Button`
+    t =    23.27s         Checking existence of `"Add a recipe" Button`
+    t =    23.34s Find the "Add a recipe" Button
+    t =    23.44s Find the Target Application 'io.github.istolethis.lifthouse'
+    t =    23.49s Swipe up Target Application 'io.github.istolethis.lifthouse'
+    t =    23.49s     Wait for io.github.istolethis.lifthouse to idle
+    t =    23.49s     Find the Target Application 'io.github.istolethis.lifthouse'
+    t =    23.54s     Check for interrupting elements affecting "LiftHouse" Application
+    t =    23.62s     Synthesize event
+    t =    24.98s     Wait for io.github.istolethis.lifthouse to idle
+    t =    28.20s Tap "Add a recipe" Button
+    t =    28.20s     Wait for io.github.istolethis.lifthouse to idle
+    t =    28.20s     Find the "Add a recipe" Button
+    t =    28.31s     Check for interrupting elements affecting "Add a recipe" Button
+    t =    28.38s     Synthesize event
+    t =    28.68s     Wait for io.github.istolethis.lifthouse to idle
+    t =    34.31s Waiting 15.0s for "Recipe name" TextField to exist
+    t =    35.37s     Checking `Expect predicate `existsNoRetry == 1` for object "Recipe name" TextField`
+    t =    35.37s         Checking existence of `"Recipe name" TextField`
+    t =    36.11s Find the "Save" Button
+    t =    36.30s Tap "Recipe name" TextField
+    t =    36.30s     Wait for io.github.istolethis.lifthouse to idle
+    t =    36.71s     Find the "Recipe name" TextField
+    t =    36.87s     Check for interrupting elements affecting "Recipe name" TextField
+    t =    37.00s     Synthesize event
+    t =    37.32s     Wait for io.github.istolethis.lifthouse to idle
+    t =    51.91s Type 'Test tacos' into "Recipe name" TextField
+    t =    51.91s     Wait for io.github.istolethis.lifthouse to idle
+    t =    52.73s     Find the "Recipe name" TextField
+    t =    53.04s     Check for interrupting elements affecting "Recipe name" TextField
+    t =    53.30s     Synthesize event
+    t =    53.80s     Wait for io.github.istolethis.lifthouse to idle
+    t =    54.83s Tap "Add ingredients" Button
+    t =    54.83s     Wait for io.github.istolethis.lifthouse to idle
+    t =    54.84s     Find the "Add ingredients" Button
+    t =    55.07s     Check for interrupting elements affecting "Add ingredients" Button
+    t =    55.27s     Synthesize event
+    t =    55.78s     Wait for io.github.istolethis.lifthouse to idle
+    t =    56.27s Waiting 15.0s for "Add ingredients" NavigationBar to exist
+    t =    57.29s     Checking `Expect predicate `existsNoRetry == 1` for object "Add ingredients" NavigationBar`
+    t =    57.30s         Checking existence of `"Add ingredients" NavigationBar`
+    t =    57.93s Tap "Done" Button
+    t =    57.93s     Wait for io.github.istolethis.lifthouse to idle
+    t =    57.94s     Find the "Done" Button
+    t =    60.51s     Check for interrupting elements affecting "Done" Button
+    t =    61.11s     Synthesize event
+    t =    61.50s     Wait for io.github.istolethis.lifthouse to idle
+    t =    62.81s Waiting 15.0s for "Recipe name" TextField to exist
+    t =    63.96s     Checking `Expect predicate `existsNoRetry == 1` for object "Recipe name" TextField`
+    t =    63.96s         Checking existence of `"Recipe name" TextField`
+    t =    68.58s Tap "Dinner" Button
+    t =    68.58s     Wait for io.github.istolethis.lifthouse to idle
+    t =    68.61s     Find the "Dinner" Button
+    t =    70.73s     Check for interrupting elements affecting "Dinner" Button
+    t =    70.95s     Synthesize event
+    t =    71.65s     Wait for io.github.istolethis.lifthouse to idle
+    t =    73.10s Tap "Add ingredients" Button
+    t =    73.10s     Wait for io.github.istolethis.lifthouse to idle
+    t =    73.11s     Find the "Add ingredients" Button
+    t =    73.35s     Check for interrupting elements affecting "Add ingredients" Button
+    t =    73.61s     Synthesize event
+    t =    73.99s     Wait for io.github.istolethis.lifthouse to idle
+    t =    74.93s Waiting 15.0s for SearchField (First Match) to exist
+    t =    76.00s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =    76.00s         Checking existence of `SearchField (First Match)`
+    t =    76.22s Tap SearchField (First Match)
+    t =    76.22s     Wait for io.github.istolethis.lifthouse to idle
+    t =    76.23s     Find the SearchField (First Match)
+    t =    77.10s     Check for interrupting elements affecting "Chicken, rice, onion…" SearchField
+    t =    77.27s     Synthesize event
+    t =    77.57s     Wait for io.github.istolethis.lifthouse to idle
+    t =    97.01s Type 'turkey' into "Chicken, rice, onion…" SearchField
+    t =    97.01s     Wait for io.github.istolethis.lifthouse to idle
+    t =    98.00s     Find the "Chicken, rice, onion…" SearchField
+    t =    98.33s     Check for interrupting elements affecting "Chicken, rice, onion…" SearchField
+    t =    98.51s     Synthesize event
+    t =    98.88s     Wait for io.github.istolethis.lifthouse to idle
+    t =    98.96s Waiting 15.0s for Button (First Match) to exist
+    t =   100.04s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   100.04s         Checking existence of `Button (First Match)`
+    t =   100.38s Tap Button (First Match)
+    t =   100.38s     Wait for io.github.istolethis.lifthouse to idle
+    t =   100.38s     Find the Button (First Match)
+    t =   100.77s     Check for interrupting elements affecting "Ground turkey, 93% lean" Button
+    t =   100.91s     Synthesize event
+    t =   101.21s     Wait for io.github.istolethis.lifthouse to idle
+    t =   101.39s Waiting 15.0s for "Add to recipe" Button to exist
+    t =   102.44s     Checking `Expect predicate `existsNoRetry == 1` for object "Add to recipe" Button`
+    t =   102.44s         Checking existence of `"Add to recipe" Button`
+    t =   106.61s Get number of matches for: Descendants matching type Keyboard
+    t =   106.77s Type '1' into Target Application 'io.github.istolethis.lifthouse'
+    t =   106.77s     Wait for io.github.istolethis.lifthouse to idle
+    t =   106.78s     Find the Target Application 'io.github.istolethis.lifthouse'
+    t =   106.89s     Check for interrupting elements affecting "LiftHouse" Application
+    t =   107.02s     Synthesize event
+    t =   107.03s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   107.38s     Wait for io.github.istolethis.lifthouse to idle
+    t =   108.03s Tap "½" Button
+    t =   108.03s     Wait for io.github.istolethis.lifthouse to idle
+    t =   108.03s     Find the "½" Button
+    t =   108.23s     Check for interrupting elements affecting "½" Button
+    t =   108.41s     Synthesize event
+    t =   108.73s     Wait for io.github.istolethis.lifthouse to idle
+    t =   109.73s Checking existence of `TextField (First Match)`
+    t =   110.11s Find the "Add to recipe" Button
+    t =   110.30s Tap "Add to recipe" Button
+    t =   110.30s     Wait for io.github.istolethis.lifthouse to idle
+    t =   110.30s     Find the "Add to recipe" Button
+    t =   110.48s     Check for interrupting elements affecting "Add to recipe" Button
+    t =   110.64s     Synthesize event
+    t =   110.94s     Wait for io.github.istolethis.lifthouse to idle
+    t =   111.82s Waiting 15.0s for SearchField (First Match) to exist
+    t =   112.86s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =   112.86s         Checking existence of `SearchField (First Match)`
+    t =   112.93s Tap SearchField (First Match)
+    t =   112.93s     Wait for io.github.istolethis.lifthouse to idle
+    t =   112.93s     Find the SearchField (First Match)
+    t =   113.01s     Check for interrupting elements affecting "Chicken, rice, onion…" SearchField
+    t =   113.17s     Synthesize event
+    t =   113.55s     Wait for io.github.istolethis.lifthouse to idle
+    t =   114.63s Type 'Zucchini' into "Chicken, rice, onion…" SearchField
+    t =   114.64s     Wait for io.github.istolethis.lifthouse to idle
+    t =   114.64s     Find the "Chicken, rice, onion…" SearchField
+    t =   114.81s     Check for interrupting elements affecting "Chicken, rice, onion…" SearchField
+    t =   114.98s     Synthesize event
+    t =   115.33s     Wait for io.github.istolethis.lifthouse to idle
+    t =   115.34s Waiting 15.0s for Button (First Match) to exist
+    t =   116.39s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   116.39s         Checking existence of `Button (First Match)`
+    t =   116.71s Tap Button (First Match)
+    t =   116.71s     Wait for io.github.istolethis.lifthouse to idle
+    t =   116.71s     Find the Button (First Match)
+    t =   117.11s     Check for interrupting elements affecting "Add “Zucchini” as a new ingredient" Button
+    t =   117.25s     Synthesize event
+    t =   117.55s     Wait for io.github.istolethis.lifthouse to idle
+    t =   117.74s Waiting 15.0s for "Count" Button to exist
+    t =   118.78s     Checking `Expect predicate `existsNoRetry == 1` for object "Count" Button`
+    t =   118.78s         Checking existence of `"Count" Button`
+    t =   119.19s Tap "Count" Button
+    t =   119.19s     Wait for io.github.istolethis.lifthouse to idle
+    t =   119.20s     Find the "Count" Button
+    t =   119.48s     Check for interrupting elements affecting "Count" Button
+    t =   119.63s     Synthesize event
+    t =   119.94s     Wait for io.github.istolethis.lifthouse to idle
+    t =   122.02s Tap "Save" Button
+    t =   122.02s     Wait for io.github.istolethis.lifthouse to idle
+    t =   122.02s     Find the "Save" Button
+    t =   122.16s     Check for interrupting elements affecting "Save" Button
+    t =   122.37s     Synthesize event
+    t =   122.49s         Scroll element to visible
+    t =   122.50s         Find the "Save" Button
+    t =   122.75s         Computed hit point {-1, -1} after scrolling to visible
+    t =   123.06s     Wait for io.github.istolethis.lifthouse to idle
+    t =   124.10s Waiting 15.0s for "Add to recipe" Button to exist
+    t =   125.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Add to recipe" Button`
+    t =   125.15s         Checking existence of `"Add to recipe" Button`
+    t =   126.84s Get number of matches for: Descendants matching type Keyboard
+    t =   126.96s Type '2' into Target Application 'io.github.istolethis.lifthouse'
+    t =   126.96s     Wait for io.github.istolethis.lifthouse to idle
+    t =   126.96s     Find the Target Application 'io.github.istolethis.lifthouse'
+    t =   127.09s     Check for interrupting elements affecting "LiftHouse" Application
+    t =   127.25s     Synthesize event
+    t =   127.25s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =   127.58s     Wait for io.github.istolethis.lifthouse to idle
+    t =   128.11s Find the "Add to recipe" Button
+    t =   128.28s Tap "Add to recipe" Button
+    t =   128.28s     Wait for io.github.istolethis.lifthouse to idle
+    t =   128.28s     Find the "Add to recipe" Button
+    t =   128.44s     Check for interrupting elements affecting "Add to recipe" Button
+    t =   128.59s     Synthesize event
+    t =   128.89s     Wait for io.github.istolethis.lifthouse to idle
+    t =   129.66s Waiting 15.0s for SearchField (First Match) to exist
+    t =   130.69s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =   130.69s         Checking existence of `SearchField (First Match)`
+    t =   130.76s Waiting 15.0s for "Done" Button to exist
+    t =   131.80s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   131.80s         Checking existence of `"Done" Button`
+    t =   133.06s Tap "Done" Button
+    t =   133.06s     Wait for io.github.istolethis.lifthouse to idle
+    t =   133.06s     Find the "Done" Button
+    t =   133.21s     Check for interrupting elements affecting "Done" Button
+    t =   133.42s     Synthesize event
+    t =   133.74s     Wait for io.github.istolethis.lifthouse to idle
+    t =   134.52s Waiting 15.0s for Button (First Match) to exist
+    t =   135.58s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   135.58s         Checking existence of `Button (First Match)`
+    t =   137.23s Tap Button (First Match)
+    t =   137.24s     Wait for io.github.istolethis.lifthouse to idle
+    t =   137.24s     Find the Button (First Match)
+    t =   137.94s     Check for interrupting elements affecting "Zucchini, 2" Button
+    t =   138.10s     Synthesize event
+    t =   138.42s     Wait for io.github.istolethis.lifthouse to idle
+    t =   138.64s Waiting 15.0s for "Remove from recipe" Button to exist
+    t =   139.67s     Checking `Expect predicate `existsNoRetry == 1` for object "Remove from recipe" Button`
+    t =   139.67s         Checking existence of `"Remove from recipe" Button`
+    t =   140.83s Tap "Remove from recipe" Button
+    t =   140.83s     Wait for io.github.istolethis.lifthouse to idle
+    t =   140.84s     Find the "Remove from recipe" Button
+    t =   141.05s     Check for interrupting elements affecting "Remove from recipe" Button
+    t =   141.19s     Synthesize event
+    t =   141.50s     Wait for io.github.istolethis.lifthouse to idle
+    t =   141.96s Waiting 15.0s for "Add ingredients" Button to exist
+    t =   142.97s     Checking `Expect predicate `existsNoRetry == 1` for object "Add ingredients" Button`
+    t =   142.97s         Checking existence of `"Add ingredients" Button`
+    t =   143.12s Waiting 2.0s for Button (First Match) to exist
+    t =   144.15s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   144.15s         Checking existence of `Button (First Match)`
+    t =   144.53s         Capturing element debug description
+    t =   145.12s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   145.12s         Checking existence of `Button (First Match)`
+    t =   145.42s         Capturing element debug description
+    t =   145.42s     Checking existence of `Button (First Match)`
+    t =   145.81s Collecting debug information to assist test failure triage
+    t =   145.81s     Requesting snapshot of accessibility hierarchy for app with pid 6028
+    t =   146.10s Checking existence of `Button (First Match)`
+    t =   146.34s Swipe up Target Application 'io.github.istolethis.lifthouse'
+    t =   146.34s     Wait for io.github.istolethis.lifthouse to idle
+    t =   146.35s     Find the Target Application 'io.github.istolethis.lifthouse'
+    t =   146.47s     Check for interrupting elements affecting "LiftHouse" Application
+    t =   146.60s     Synthesize event
+    t =   147.03s     Wait for io.github.istolethis.lifthouse to idle
+    t =   148.10s Checking existence of `TextField (First Match)`
+    t =   148.45s Tap TextField (First Match)
+    t =   148.45s     Wait for io.github.istolethis.lifthouse to idle
+    t =   148.46s     Find the TextField (First Match)
+    t =   148.67s     Check for interrupting elements affecting "One step per line" TextField
+    t =   148.83s     Synthesize event
+    t =   149.22s     Wait for io.github.istolethis.lifthouse to idle
+    t =   150.18s Type '1. Brown the turke...' into "One step per line" TextField
+    t =   150.18s     Wait for io.github.istolethis.lifthouse to idle
+    t =   150.18s     Find the "One step per line" TextField
+    t =   150.50s     Check for interrupting elements affecting "One step per line" TextField
+    t =   150.63s     Synthesize event
+    t =   151.53s     Wait for io.github.istolethis.lifthouse to idle
+    t =   152.57s Tap "Done" Button
+    t =   152.57s     Wait for io.github.istolethis.lifthouse to idle
+    t =   152.58s     Find the "Done" Button
+    t =   152.90s     Check for interrupting elements affecting "Done" Button
+    t =   153.04s     Synthesize event
+    t =   153.34s     Wait for io.github.istolethis.lifthouse to idle
+    t =   154.20s Swipe up Target Application 'io.github.istolethis.lifthouse'
+    t =   154.20s     Wait for io.github.istolethis.lifthouse to idle
+    t =   154.21s     Find the Target Application 'io.github.istolethis.lifthouse'
+    t =   154.32s     Check for interrupting elements affecting "LiftHouse" Application
+    t =   154.43s     Synthesize event
+    t =   154.85s     Wait for io.github.istolethis.lifthouse to idle
+    t =   156.33s Find the "Save" Button
+    t =   156.52s Tap "Save" Button
+    t =   156.52s     Wait for io.github.istolethis.lifthouse to idle
+    t =   156.52s     Find the "Save" Button
+    t =   156.63s     Check for interrupting elements affecting "Save" Button
+    t =   156.77s     Synthesize event
+    t =   157.12s     Wait for io.github.istolethis.lifthouse to idle
+    t =   157.89s Waiting 15.0s for "All recipes" Button to exist
+    t =   158.90s     Checking `Expect predicate `existsNoRetry == 1` for object "All recipes" Button`
+    t =   158.90s         Checking existence of `"All recipes" Button`
+    t =   158.97s Find the "All recipes" Button
+    t =   159.09s Tap "All recipes" Button
+    t =   159.09s     Wait for io.github.istolethis.lifthouse to idle
+    t =   159.09s     Find the "All recipes" Button
+    t =   159.18s     Check for interrupting elements affecting "All recipes" Button
+    t =   159.24s     Synthesize event
+    t =   159.55s     Wait for io.github.istolethis.lifthouse to idle
+    t =   160.56s Waiting 15.0s for Button (First Match) to exist
+    t =   161.56s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   161.56s         Checking existence of `Button (First Match)`
+    t =   161.73s Tap Button (First Match)
+    t =   161.73s     Wait for io.github.istolethis.lifthouse to idle
+    t =   161.73s     Find the Button (First Match)
+    t =   161.89s     Check for interrupting elements affecting "Test tacos, Dinner" Button
+    t =   161.95s     Synthesize event
+    t =   162.25s     Wait for io.github.istolethis.lifthouse to idle
+    t =   162.35s Waiting 15.0s for "Brown the turkey" StaticText to exist
+    t =   163.41s     Checking `Expect predicate `existsNoRetry == 1` for object "Brown the turkey" StaticText`
+    t =   163.41s         Checking existence of `"Brown the turkey" StaticText`
+    t =   164.45s Swipe up Target Application 'io.github.istolethis.lifthouse'
+    t =   164.45s     Wait for io.github.istolethis.lifthouse to idle
+    t =   164.45s     Find the Target Application 'io.github.istolethis.lifthouse'
+    t =   164.51s     Check for interrupting elements affecting "LiftHouse" Application
+    t =   164.55s     Synthesize event
+    t =   164.99s     Wait for io.github.istolethis.lifthouse to idle
+    t =   166.29s Swipe up Target Application 'io.github.istolethis.lifthouse'
+    t =   166.29s     Wait for io.github.istolethis.lifthouse to idle
+    t =   166.30s     Find the Target Application 'io.github.istolethis.lifthouse'
+    t =   166.37s     Check for interrupting elements affecting "LiftHouse" Application
+    t =   166.45s     Synthesize event
+    t =   166.92s     Wait for io.github.istolethis.lifthouse to idle
+    t =   168.42s Tear Down
+Test Case '-[LiftHouseUITests.FlowTests test4NewRecipe]' passed (169.091 seconds).
+Test Suite 'FlowTests' passed at 2026-12-30 02:10:35.275.
+	 Executed 1 test, with 0 failures (0 unexpected) in 169.091 (169.092) seconds
+Test Suite 'LiftHouseUITests.xctest' passed at 2026-12-30 02:10:35.275.
+	 Executed 1 test, with 0 failures (0 unexpected) in 169.091 (169.093) seconds
+Test Suite 'Selected tests' passed at 2026-12-30 02:10:35.276.
+	 Executed 1 test, with 0 failures (0 unexpected) in 169.091 (169.094) seconds
+2026-12-30 02:11:03.903 xcodebuild[2425:12727] [MT] IDETestOperationsObserverDebug: 228.133 elapsed -- Testing started completed.
+2026-12-30 02:11:03.903 xcodebuild[2425:12727] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-30 02:11:03.903 xcodebuild[2425:12727] [MT] IDETestOperationsObserverDebug: 228.133 sec, +228.133 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/LiftHouse/LiftHouse/build-sim/Logs/Test/Test-LiftHouse-2026.12.30_02-05-49-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
