@@ -480,6 +480,7 @@ private struct AmountEditor: View {
     private var summary: String {
         guard amount > 0, let quantity = unit.baseQuantity(CustomFood.clean(amount, max: 100_000), of: ingredient) else { return "" }
         let share = ingredient.nutrition(quantity: quantity / Double(max(servings, 1)))
+        if ingredient.isCustom && share == Nutrition() { return "No nutrition info yet, so it counts as zero." }
         return "Adds \(Int(share.kcal)) kcal and \(Int(share.protein)) g protein to each serving."
     }
 }
