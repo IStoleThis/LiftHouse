@@ -75,7 +75,8 @@ enum MealPlanner {
         let servings = portion(recipeKcal: nutrition.kcal, targetKcal: target.calories, slot: slot)
         let proteinFit = min(1.0, nutrition.protein * servings / max(target.protein, 1))
 
-        var score = 3.0 * proteinFit
+        // Protein is especially important during a cut; make low-protein choices lose clearly.
+        var score = (inputs.goal == .cut ? 8.0 : 4.0) * proteinFit
         score += recipe.goals.contains(inputs.goal) ? 1.5 : -1.0
         if rawPortion < 0.75 { score -= (0.75 - rawPortion) * 4 }
         if rawPortion > 1.75 { score -= (rawPortion - 1.75) * 2.5 }
@@ -269,7 +270,8 @@ enum MealPlanner {
                     let altNutrition = db.nutrition(of: alternative)
                     let servings = portion(recipeKcal: altNutrition.kcal, targetKcal: target.calories, slot: meal.slot)
                     let altFit = altNutrition.protein * servings / proteinTarget
-                    if altFit < min(0.8, currentFit) { continue }
+                    let minimumProteinFit = inputs.goal == .cut ? 0.9 : 0.8
+                    if altFit < max(minimumProteinFit, min(0.98, currentFit)) { continue }
                     let altCost = db.costPerServing(of: alternative, overrides: inputs.prices) * (servings + meal.householdServings + extraServings)
                     let saving = currentCost - altCost
                     guard saving > 0.25 else { continue }
