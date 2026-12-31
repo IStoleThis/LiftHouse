@@ -74,6 +74,26 @@ struct PantryView: View {
                           (Double(quantity) ?? 0) <= 0 || unit.trimmingCharacters(in: .whitespaces).isEmpty)
             }
 
+            if !store.state.pantryItems.isEmpty {
+                Section("Meals from your pantry") {
+                    ForEach(suggestedRecipes.prefix(8)) { recipe in
+                        NavigationLink {
+                            RecipeDetailView(recipeId: recipe.id, mealId: nil)
+                        } label: {
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(recipe.name).font(.headline)
+                                Text("\\(Int(store.pantryCoverage(for: recipe) * 100))% of ingredients on hand · \\(recipe.minutes) min")
+                                    .font(.caption).foregroundStyle(.secondary)
+                                if store.pantryExpiringMatches(for: recipe) > 0 {
+                                    Label("Uses food expiring soon", systemImage: "clock")
+                                        .font(.caption).foregroundStyle(.orange)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
             Section {
                 if store.pantryItemsByExpiry.isEmpty {
                     VStack(spacing: 8) {
@@ -124,6 +144,19 @@ struct PantryView: View {
             }
             .ignoresSafeArea()
         }
+    }
+
+    private var suggestedRecipes: [Recipe] {
+        store.foods.recipes.filter { !$0.items.isEmpty && store.pantryCoverage(for: $0) > 0 }
+            .sorted { first, second in
+                let firstExpiring = store.pantryExpiringMatches(for: first)
+                let secondExpiring = store.pantryExpiringMatches(for: second)
+                if firstExpiring != secondExpiring { return firstExpiring > secondExpiring }
+                let firstCoverage = store.pantryCoverage(for: first)
+                let secondCoverage = store.pantryCoverage(for: second)
+                if abs(firstCoverage - secondCoverage) > 0.001 { return firstCoverage > secondCoverage }
+                return first.minutes < second.minutes
+            }
     }
 
     private func addItem() {
