@@ -464,6 +464,63 @@ final class AppStore: ObservableObject {
         state.mealPlan = MealPlanner.replace(mealId: mealId, with: recipeId, in: plan, db: foods, inputs: mealPlanInputs)
     }
 
+    /// Adds a recipe to a specific day and meal slot, replacing that slot's current meal.
+    func addRecipeToWeek(_ recipeId: String, day: Int, slot: MealSlot) {
+        guard (0..<7).contains(day), let recipe = foods.recipe(recipeId), var plan = state.mealPlan else { return }
+        let id = "d\\(day)-\\(slot.rawValue)"
+        if plan.meal(id: id) != nil {
+            state.mealPlan = MealPlanner.replace(mealId: id, with: recipeId, in: plan, db: foods, inputs: mealPlanInputs)
+            return
+        }
+        let target = NutritionEngine.slotTargets(targets, includeSnack: state.household.includeSnack)[slot]
+            ?? SlotTarget(calories: targets.calories / 3, protein: targets.protein / 3)
+        plan.meals.append(PlannedMeal(
+            id: id, day: day, slot: slot, recipeId: recipeId,
+            userServings: MealPlanner.portion(recipeKcal: foods.nutrition(of: recipe).kcal,
+                                               targetKcal: target.calories, slot: slot),
+            householdServings: state.household.shares(slot) ? state.household.otherServings : 0,
+            isLeftovers: false, picked: true
+        ))
+        state.mealPlan = plan
+    }
+
+    // MARK: - Pantry
+
+    var pantryItemsByExpiry: [PantryItem] {
+        state.pantryItems.sorted {
+            switch ($0.expiresOn, $1.expiresOn) {
+            case let (a?, b?): return a < b
+            case (_?, nil): return true
+            case (nil, _?): return false
+            case (nil, nil): return $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending
+            }
+        }
+    }
+
+    func savePantryItem(_ item: PantryItem) {
+        guard !item.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              item.quantity.isFinite, item.quantity > 0 else { return }
+        if let index = state.pantryItems.firstIndex(where: { $0.id == item.id }) {
+            state.pantryItems[index] = item
+        } else {
+            state.pantryItems.append(item)
+        }
+    }
+
+    func deletePantryItem(_ id: UUID) {
+        state.pantryItems.removeAll { $0.id == id }
+    }
+
+    /// Fraction of a recipe's ingredient lines already covered by the pantry for one serving.
+    func pantryCoverage(for recipe: Recipe) -> Double {
+        guard !recipe.items.isEmpty else { return 0 }
+        let covered = recipe.items.filter { line in
+            guard let item = state.pantryItems.first(where: { $0.ingredientId == line.id }) else { return false }
+            return item.quantity >= line.qty
+        }.count
+        return Double(covered) / Double(recipe.items.count)
+    }
+
     /// Uses one recipe for this meal and the same meal on every later day of the week.
     func replaceMeals(from meal: PlannedMeal, with recipeId: String) {
         guard let plan = state.mealPlan else { return }
