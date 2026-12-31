@@ -26,6 +26,7 @@ struct AppState: Codable, Equatable {
     var dayOverrides: [String: Bool] = [:]
     var customIngredients: [CustomIngredient] = []
     var customRecipes: [CustomRecipe] = []
+    var pantryItems: [PantryItem] = []
 
     init() {}
 
@@ -38,7 +39,7 @@ struct AppState: Codable, Equatable {
         case schemaVersion, onboarded, units, profile, trainingMode, strength, equipment, schedule, household
         case priceOverrides, program, logs, weightLog, mealPlan
         case shoppingChecked, shoppingHave, stapleNeeds, recoveryDone
-        case dayOverrides, customIngredients, customRecipes
+        case dayOverrides, customIngredients, customRecipes, pantryItems
     }
 
     /// Lenient decoding: any missing or unreadable section falls back to its default
@@ -67,5 +68,6 @@ struct AppState: Codable, Equatable {
         // One unreadable recipe shouldn't cost you the others.
         customIngredients = c.list(.customIngredients, of: CustomIngredient.self)
         customRecipes = c.list(.customRecipes, of: CustomRecipe.self)
+        pantryItems = c.list(.pantryItems, of: PantryItem.self)
     }
 }
