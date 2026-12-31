@@ -3108,6 +3108,1236 @@
         "Slice banana over the top.",
         "Add oats and peanut butter; stir or leave layered."
       ]
+    },
+    {
+      "id": "bean_cheese_rice_bowl",
+      "name": "Cheesy Black Bean Rice Bowl",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick",
+        "vegetarian",
+        "one-pan"
+      ],
+      "minutes": 12,
+      "items": [
+        {
+          "id": "rice",
+          "qty": 65
+        },
+        {
+          "id": "black_beans",
+          "qty": 130
+        },
+        {
+          "id": "cheddar",
+          "qty": 20
+        },
+        {
+          "id": "salsa",
+          "qty": 45
+        }
+      ],
+      "steps": [
+        "Cook rice according to package directions (or use prepared rice).",
+        "Warm drained black beans with a splash of water and chili powder.",
+        "Serve beans over rice; top with salsa and cheddar."
+      ]
+    },
+    {
+      "id": "tomato_egg_rice",
+      "name": "Tomato Egg Rice",
+      "slots": [
+        "breakfast",
+        "lunch"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick",
+        "one-pan"
+      ],
+      "minutes": 12,
+      "items": [
+        {
+          "id": "egg",
+          "qty": 2
+        },
+        {
+          "id": "rice",
+          "qty": 60
+        },
+        {
+          "id": "tomato",
+          "qty": 100
+        },
+        {
+          "id": "onion",
+          "qty": 0.15
+        }
+      ],
+      "steps": [
+        "Cook rice according to package directions.",
+        "Soften diced onion and tomato in a nonstick skillet.",
+        "Scramble in the eggs until fully set and serve over rice."
+      ]
+    },
+    {
+      "id": "peanut_noodle_bowl",
+      "name": "Quick Peanut Butter Noodles",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "goals": [
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick",
+        "vegetarian"
+      ],
+      "minutes": 15,
+      "items": [
+        {
+          "id": "spaghetti",
+          "qty": 85
+        },
+        {
+          "id": "peanut_butter",
+          "qty": 20
+        },
+        {
+          "id": "soy_sauce",
+          "qty": 12
+        },
+        {
+          "id": "carrots",
+          "qty": 60
+        }
+      ],
+      "steps": [
+        "Boil spaghetti until tender; reserve a little cooking water.",
+        "Stir peanut butter and soy sauce with warm water until smooth.",
+        "Toss noodles with sauce and shredded carrots."
+      ]
+    },
+    {
+      "id": "tuna_pasta",
+      "name": "Budget Tuna Tomato Pasta",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick",
+        "meal-prep"
+      ],
+      "minutes": 15,
+      "items": [
+        {
+          "id": "spaghetti",
+          "qty": 85
+        },
+        {
+          "id": "tuna",
+          "qty": 1
+        },
+        {
+          "id": "crushed_tomatoes",
+          "qty": 100
+        },
+        {
+          "id": "italian_seasoning",
+          "qty": 0.25
+        }
+      ],
+      "steps": [
+        "Boil spaghetti until tender.",
+        "Warm crushed tomatoes with Italian seasoning.",
+        "Stir in drained tuna, heat through, and toss with pasta."
+      ]
+    },
+    {
+      "id": "black_bean_quesadilla",
+      "name": "Black Bean & Cheese Quesadilla",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick",
+        "vegetarian"
+      ],
+      "minutes": 10,
+      "items": [
+        {
+          "id": "tortilla",
+          "qty": 1
+        },
+        {
+          "id": "black_beans",
+          "qty": 100
+        },
+        {
+          "id": "cheddar",
+          "qty": 25
+        },
+        {
+          "id": "salsa",
+          "qty": 30
+        }
+      ],
+      "steps": [
+        "Mash black beans lightly with a fork.",
+        "Spread beans and cheddar over half the tortilla; fold.",
+        "Toast in a dry skillet until crisp and cheese melts; serve with salsa."
+      ]
+    },
+    {
+      "id": "egg_bean_tacos",
+      "name": "Egg & Black Bean Breakfast Tacos",
+      "slots": [
+        "breakfast",
+        "lunch"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick",
+        "vegetarian"
+      ],
+      "minutes": 12,
+      "items": [
+        {
+          "id": "egg",
+          "qty": 2
+        },
+        {
+          "id": "black_beans",
+          "qty": 80
+        },
+        {
+          "id": "corn_tortilla",
+          "qty": 2
+        },
+        {
+          "id": "salsa",
+          "qty": 30
+        }
+      ],
+      "steps": [
+        "Warm beans in a small pan.",
+        "Scramble eggs until fully set.",
+        "Warm tortillas and fill with eggs, beans and salsa."
+      ]
+    },
+    {
+      "id": "potato_egg_microwave",
+      "name": "Microwave Potato & Egg Bowl",
+      "slots": [
+        "breakfast",
+        "lunch"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick"
+      ],
+      "minutes": 12,
+      "items": [
+        {
+          "id": "potato",
+          "qty": 220
+        },
+        {
+          "id": "egg",
+          "qty": 2
+        },
+        {
+          "id": "cheddar",
+          "qty": 15
+        }
+      ],
+      "steps": [
+        "Pierce potato several times and microwave until tender, turning once.",
+        "Scramble eggs in a nonstick skillet until fully set.",
+        "Split potato and top with eggs and cheddar."
+      ]
+    },
+    {
+      "id": "banana_oat_pancakes_simple",
+      "name": "Two-Ingredient Banana Oat Pancakes",
+      "slots": [
+        "breakfast"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick",
+        "vegetarian"
+      ],
+      "minutes": 12,
+      "items": [
+        {
+          "id": "banana",
+          "qty": 1
+        },
+        {
+          "id": "egg",
+          "qty": 2
+        },
+        {
+          "id": "oats",
+          "qty": 35
+        }
+      ],
+      "steps": [
+        "Mash banana and mix with eggs and oats.",
+        "Spoon small pancakes into a lightly greased skillet.",
+        "Cook over medium-low heat until set, flip and cook through."
+      ]
+    },
+    {
+      "id": "savory_oats_egg",
+      "name": "Savory Egg & Cheddar Oatmeal",
+      "slots": [
+        "breakfast"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick",
+        "vegetarian"
+      ],
+      "minutes": 8,
+      "items": [
+        {
+          "id": "oats",
+          "qty": 45
+        },
+        {
+          "id": "egg",
+          "qty": 1
+        },
+        {
+          "id": "cheddar",
+          "qty": 15
+        },
+        {
+          "id": "spinach",
+          "qty": 25
+        }
+      ],
+      "steps": [
+        "Cook oats with water according to package directions.",
+        "Wilt spinach into the hot oats.",
+        "Top with a fully cooked fried or scrambled egg and cheddar."
+      ]
+    },
+    {
+      "id": "yogurt_oat_apple",
+      "name": "Apple Oat Yogurt Cup",
+      "slots": [
+        "breakfast",
+        "snack"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick",
+        "no-cook"
+      ],
+      "minutes": 5,
+      "items": [
+        {
+          "id": "greek_yogurt",
+          "qty": 170
+        },
+        {
+          "id": "apple",
+          "qty": 0.5
+        },
+        {
+          "id": "oats",
+          "qty": 25
+        },
+        {
+          "id": "peanut_butter",
+          "qty": 8
+        }
+      ],
+      "steps": [
+        "Spoon yogurt into a bowl or container.",
+        "Dice apple and add oats.",
+        "Finish with a small spoon of peanut butter."
+      ]
+    },
+    {
+      "id": "cottage_cheese_pasta",
+      "name": "Creamy Cottage Cheese Pasta",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "goals": [
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick",
+        "vegetarian"
+      ],
+      "minutes": 15,
+      "items": [
+        {
+          "id": "spaghetti",
+          "qty": 85
+        },
+        {
+          "id": "cottage_cheese",
+          "qty": 100
+        },
+        {
+          "id": "parmesan",
+          "qty": 10
+        },
+        {
+          "id": "spinach",
+          "qty": 30
+        }
+      ],
+      "steps": [
+        "Boil spaghetti until tender; reserve a little pasta water.",
+        "Stir cottage cheese with parmesan and a splash of pasta water until creamy.",
+        "Toss with hot pasta and spinach until spinach wilts."
+      ]
+    },
+    {
+      "id": "chicken_tomato_rice",
+      "name": "Chicken & Tomato Rice Skillet",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "one-pan",
+        "quick"
+      ],
+      "minutes": 20,
+      "items": [
+        {
+          "id": "chicken_thigh",
+          "qty": 120
+        },
+        {
+          "id": "rice",
+          "qty": 60
+        },
+        {
+          "id": "crushed_tomatoes",
+          "qty": 100
+        },
+        {
+          "id": "frozen_mixed_veg",
+          "qty": 80
+        }
+      ],
+      "steps": [
+        "Dice chicken and cook in a skillet until it reaches 165°F (74°C).",
+        "Add rice, tomatoes, vegetables and water according to rice directions.",
+        "Cover and simmer until rice is tender and liquid is absorbed; check chicken temperature again."
+      ]
+    },
+    {
+      "id": "chicken_black_bean_tacos",
+      "name": "Chicken & Black Bean Tacos",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick"
+      ],
+      "minutes": 15,
+      "items": [
+        {
+          "id": "chicken_thigh",
+          "qty": 100
+        },
+        {
+          "id": "black_beans",
+          "qty": 75
+        },
+        {
+          "id": "corn_tortilla",
+          "qty": 3
+        },
+        {
+          "id": "salsa",
+          "qty": 30
+        }
+      ],
+      "steps": [
+        "Dice chicken and cook in a skillet to 165°F (74°C).",
+        "Warm drained black beans with a spoonful of salsa.",
+        "Fill warm tortillas with chicken, beans and remaining salsa."
+      ]
+    },
+    {
+      "id": "turkey_cabbage_free",
+      "name": "Turkey Veggie Rice Bowl",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick",
+        "meal-prep"
+      ],
+      "minutes": 18,
+      "items": [
+        {
+          "id": "ground_turkey",
+          "qty": 110
+        },
+        {
+          "id": "rice",
+          "qty": 60
+        },
+        {
+          "id": "frozen_mixed_veg",
+          "qty": 120
+        },
+        {
+          "id": "soy_sauce",
+          "qty": 10
+        }
+      ],
+      "steps": [
+        "Cook rice according to package directions.",
+        "Brown ground turkey until it reaches 165°F (74°C).",
+        "Add frozen vegetables and soy sauce; cook until hot throughout and serve over rice."
+      ]
+    },
+    {
+      "id": "tilapia_tacos",
+      "name": "Easy Tilapia Tacos",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick"
+      ],
+      "minutes": 15,
+      "items": [
+        {
+          "id": "tilapia",
+          "qty": 140
+        },
+        {
+          "id": "corn_tortilla",
+          "qty": 3
+        },
+        {
+          "id": "romaine",
+          "qty": 35
+        },
+        {
+          "id": "lemon_juice",
+          "qty": 5
+        }
+      ],
+      "steps": [
+        "Cook tilapia in a skillet until opaque and it reaches 145°F (63°C).",
+        "Flake fish and season with lemon juice, pepper and salt.",
+        "Serve in warm tortillas with shredded romaine."
+      ]
+    },
+    {
+      "id": "bean_tomato_soup",
+      "name": "Fast Tomato & Bean Soup",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick",
+        "vegetarian",
+        "one-pan"
+      ],
+      "minutes": 15,
+      "items": [
+        {
+          "id": "black_beans",
+          "qty": 130
+        },
+        {
+          "id": "crushed_tomatoes",
+          "qty": 160
+        },
+        {
+          "id": "frozen_mixed_veg",
+          "qty": 80
+        },
+        {
+          "id": "cheddar",
+          "qty": 10
+        }
+      ],
+      "steps": [
+        "Add tomatoes, drained beans and vegetables to a saucepan with water.",
+        "Simmer until vegetables are tender and soup is hot throughout.",
+        "Season with garlic powder and chili powder; top with a little cheddar."
+      ]
+    },
+    {
+      "id": "potato_black_bean_hash",
+      "name": "Black Bean Potato Hash",
+      "slots": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "one-pan",
+        "vegetarian"
+      ],
+      "minutes": 18,
+      "items": [
+        {
+          "id": "potato",
+          "qty": 200
+        },
+        {
+          "id": "black_beans",
+          "qty": 90
+        },
+        {
+          "id": "egg",
+          "qty": 1
+        },
+        {
+          "id": "onion",
+          "qty": 0.15
+        }
+      ],
+      "steps": [
+        "Dice potato small and microwave until almost tender.",
+        "Cook onion and potato in a nonstick skillet until browned.",
+        "Stir in beans until hot; top with a fully cooked egg."
+      ]
+    },
+    {
+      "id": "marinara_bean_pasta",
+      "name": "Three-Ingredient Bean Marinara Pasta",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick",
+        "vegetarian"
+      ],
+      "minutes": 15,
+      "items": [
+        {
+          "id": "spaghetti",
+          "qty": 85
+        },
+        {
+          "id": "marinara",
+          "qty": 130
+        },
+        {
+          "id": "black_beans",
+          "qty": 75
+        }
+      ],
+      "steps": [
+        "Boil spaghetti until tender.",
+        "Warm marinara and drained black beans in a saucepan.",
+        "Toss pasta with the sauce and beans."
+      ]
+    },
+    {
+      "id": "tuna_quesadilla",
+      "name": "Tuna Melt Quesadilla",
+      "slots": [
+        "lunch"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick"
+      ],
+      "minutes": 10,
+      "items": [
+        {
+          "id": "tortilla",
+          "qty": 1
+        },
+        {
+          "id": "tuna",
+          "qty": 1
+        },
+        {
+          "id": "cheddar",
+          "qty": 20
+        },
+        {
+          "id": "greek_yogurt",
+          "qty": 15
+        }
+      ],
+      "steps": [
+        "Drain tuna and mix with Greek yogurt and pepper.",
+        "Spread tuna and cheddar over half the tortilla; fold.",
+        "Toast in a skillet until golden and the cheese is melted."
+      ]
+    },
+    {
+      "id": "chicken_spinach_pasta",
+      "name": "Chicken Spinach Marinara Pasta",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "quick",
+        "meal-prep"
+      ],
+      "minutes": 20,
+      "items": [
+        {
+          "id": "chicken_thigh",
+          "qty": 100
+        },
+        {
+          "id": "spaghetti",
+          "qty": 75
+        },
+        {
+          "id": "marinara",
+          "qty": 100
+        },
+        {
+          "id": "spinach",
+          "qty": 30
+        }
+      ],
+      "steps": [
+        "Boil spaghetti until tender.",
+        "Cook diced chicken in a skillet to 165°F (74°C).",
+        "Add marinara and spinach; simmer until hot and wilted, then toss with pasta."
+      ]
+    },
+    {
+      "id": "egg_fried_rice_budget",
+      "name": "Egg & Vegetable Fried Rice",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick",
+        "one-pan",
+        "vegetarian"
+      ],
+      "minutes": 12,
+      "items": [
+        {
+          "id": "rice",
+          "qty": 65
+        },
+        {
+          "id": "egg",
+          "qty": 2
+        },
+        {
+          "id": "frozen_mixed_veg",
+          "qty": 100
+        },
+        {
+          "id": "soy_sauce",
+          "qty": 10
+        }
+      ],
+      "steps": [
+        "Use chilled cooked rice for the best texture.",
+        "Scramble eggs in a hot nonstick skillet, then add vegetables.",
+        "Stir in rice and soy sauce; cook until steaming hot throughout."
+      ]
+    },
+    {
+      "id": "turkey_potato_skilet",
+      "name": "Ground Turkey & Potato Skillet",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "one-pan",
+        "meal-prep"
+      ],
+      "minutes": 20,
+      "items": [
+        {
+          "id": "ground_turkey",
+          "qty": 100
+        },
+        {
+          "id": "potato",
+          "qty": 180
+        },
+        {
+          "id": "onion",
+          "qty": 0.15
+        },
+        {
+          "id": "frozen_green_beans",
+          "qty": 80
+        }
+      ],
+      "steps": [
+        "Dice potato small and microwave until nearly tender.",
+        "Brown turkey and onion until turkey reaches 165°F (74°C).",
+        "Add potato and green beans; cook until hot and potatoes are tender."
+      ]
+    },
+    {
+      "id": "apple_peanut_oats",
+      "name": "Peanut Butter Apple Oat Bowl",
+      "slots": [
+        "breakfast",
+        "snack"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick",
+        "no-cook"
+      ],
+      "minutes": 5,
+      "items": [
+        {
+          "id": "oats",
+          "qty": 40
+        },
+        {
+          "id": "milk",
+          "qty": 120
+        },
+        {
+          "id": "apple",
+          "qty": 0.5
+        },
+        {
+          "id": "peanut_butter",
+          "qty": 12
+        }
+      ],
+      "steps": [
+        "Add oats and milk to a bowl; microwave until soft or soak overnight.",
+        "Dice apple and stir or layer on top.",
+        "Add peanut butter and a splash of milk to loosen."
+      ]
+    },
+    {
+      "id": "banana_cottage_bowl",
+      "name": "Banana Cottage Cheese Bowl",
+      "slots": [
+        "breakfast",
+        "snack"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick",
+        "no-cook",
+        "high-protein"
+      ],
+      "minutes": 3,
+      "items": [
+        {
+          "id": "cottage_cheese",
+          "qty": 180
+        },
+        {
+          "id": "banana",
+          "qty": 1
+        },
+        {
+          "id": "oats",
+          "qty": 15
+        }
+      ],
+      "steps": [
+        "Spoon cottage cheese into a bowl.",
+        "Slice banana over the top.",
+        "Sprinkle with oats."
+      ]
+    },
+    {
+      "id": "tomato_cheese_toast",
+      "name": "Cheesy Tomato Toast",
+      "slots": [
+        "breakfast",
+        "lunch",
+        "snack"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick",
+        "vegetarian"
+      ],
+      "minutes": 8,
+      "items": [
+        {
+          "id": "bread",
+          "qty": 2
+        },
+        {
+          "id": "tomato",
+          "qty": 70
+        },
+        {
+          "id": "cheddar",
+          "qty": 25
+        }
+      ],
+      "steps": [
+        "Top bread with sliced tomato and cheddar.",
+        "Toast in a toaster oven or covered skillet until cheese melts.",
+        "Season with pepper and serve."
+      ]
+    },
+    {
+      "id": "chicken_broccoli_rice",
+      "name": "Chicken Broccoli Rice Bowl",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick",
+        "meal-prep"
+      ],
+      "minutes": 18,
+      "items": [
+        {
+          "id": "chicken_thigh",
+          "qty": 110
+        },
+        {
+          "id": "rice",
+          "qty": 60
+        },
+        {
+          "id": "frozen_broccoli",
+          "qty": 100
+        },
+        {
+          "id": "soy_sauce",
+          "qty": 10
+        }
+      ],
+      "steps": [
+        "Cook rice according to package directions.",
+        "Cook diced chicken to 165°F (74°C).",
+        "Steam broccoli until hot; serve with chicken, rice and soy sauce."
+      ]
+    },
+    {
+      "id": "quick_pizza_english_muffin",
+      "name": "English Muffin Pizzas",
+      "slots": [
+        "lunch",
+        "dinner",
+        "snack"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick",
+        "kid-friendly"
+      ],
+      "minutes": 10,
+      "items": [
+        {
+          "id": "english_muffin",
+          "qty": 1
+        },
+        {
+          "id": "marinara",
+          "qty": 45
+        },
+        {
+          "id": "cheddar",
+          "qty": 25
+        }
+      ],
+      "steps": [
+        "Split English muffin and spread marinara over each half.",
+        "Top with cheddar.",
+        "Broil or air-fry until cheese bubbles and muffin edges crisp."
+      ]
+    },
+    {
+      "id": "carrot_egg_fried_rice",
+      "name": "Carrot Egg Rice Skillet",
+      "slots": [
+        "breakfast",
+        "lunch"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick",
+        "one-pan",
+        "vegetarian"
+      ],
+      "minutes": 12,
+      "items": [
+        {
+          "id": "rice",
+          "qty": 60
+        },
+        {
+          "id": "egg",
+          "qty": 2
+        },
+        {
+          "id": "carrots",
+          "qty": 70
+        },
+        {
+          "id": "soy_sauce",
+          "qty": 8
+        }
+      ],
+      "steps": [
+        "Use cooked chilled rice or prepare rice ahead.",
+        "Scramble eggs in a nonstick skillet; add finely chopped carrots.",
+        "Stir in rice and soy sauce and cook until steaming hot."
+      ]
+    },
+    {
+      "id": "bean_cheese_baked_potato",
+      "name": "Black Bean Cheddar Baked Potato",
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick",
+        "vegetarian"
+      ],
+      "minutes": 12,
+      "items": [
+        {
+          "id": "potato",
+          "qty": 250
+        },
+        {
+          "id": "black_beans",
+          "qty": 100
+        },
+        {
+          "id": "cheddar",
+          "qty": 25
+        },
+        {
+          "id": "salsa",
+          "qty": 35
+        }
+      ],
+      "steps": [
+        "Pierce potato and microwave until tender, turning once.",
+        "Heat drained black beans with salsa.",
+        "Split potato and top with beans and cheddar."
+      ]
+    },
+    {
+      "id": "yogurt_banana_oats",
+      "name": "Banana Oat Yogurt Breakfast",
+      "slots": [
+        "breakfast",
+        "snack"
+      ],
+      "goals": [
+        "cut",
+        "maintain",
+        "bulk"
+      ],
+      "tags": [
+        "budget",
+        "quick",
+        "no-cook"
+      ],
+      "minutes": 5,
+      "items": [
+        {
+          "id": "greek_yogurt",
+          "qty": 170
+        },
+        {
+          "id": "banana",
+          "qty": 1
+        },
+        {
+          "id": "oats",
+          "qty": 25
+        }
+      ],
+      "steps": [
+        "Spoon yogurt into a bowl.",
+        "Slice banana and add oats.",
+        "Stir together or layer and serve."
+      ]
     }
   ]
 }
