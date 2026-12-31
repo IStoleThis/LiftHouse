@@ -76,8 +76,13 @@ struct PantryView: View {
 
             Section {
                 if store.pantryItemsByExpiry.isEmpty {
-                    ContentUnavailableView("Your pantry is empty", systemImage: "basket",
-                                           description: Text("Scan or add food you already have. LiftHouse can then compare recipes against your inventory."))
+                    VStack(spacing: 8) {
+                        Image(systemName: "basket").font(.largeTitle).foregroundStyle(.secondary)
+                        Text("Your pantry is empty").font(.headline)
+                        Text("Scan or add food you already have. LiftHouse can then compare recipes against your inventory.")
+                            .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                    }
+                    .frame(maxWidth: .infinity).padding(.vertical, 20)
                 } else {
                     ForEach(store.pantryItemsByExpiry) { item in
                         HStack(alignment: .top, spacing: 12) {
@@ -93,7 +98,7 @@ struct PantryView: View {
                                     Text(item.isExpired ? "Expired · \(date.formatted(date: .abbreviated, time: .omitted))" :
                                          "Expires \(date.formatted(date: .abbreviated, time: .omitted))")
                                         .font(.caption.weight(.semibold))
-                                        .foregroundStyle(item.isExpired || item.expiresSoon ? .orange : .secondary)
+                                        .foregroundStyle(item.isExpired || item.expiresSoon ? Color.orange : Color.secondary)
                                 }
                             }
                             Spacer()
