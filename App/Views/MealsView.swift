@@ -316,31 +316,61 @@ struct MealCard: View {
 struct RecipeBrowser: View {
     @EnvironmentObject private var store: AppStore
     @State private var editing: CustomRecipe?
+    @State private var recipeToAdd: Recipe?
+    @State private var search = ""
+
+    private func matches(_ recipe: Recipe) -> Bool {
+        let query = search.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard !query.isEmpty else { return true }
+        let ingredients = recipe.items.compactMap { store.foods.ingredient($0.id)?.name }
+        let searchable = ([recipe.name] + recipe.tags + ingredients).joined(separator: " ").lowercased()
+        return query.split(separator: " ").allSatisfy { searchable.contains($0) }
+    }
 
     var body: some View {
         List {
             yourRecipes
             ForEach(MealSlot.allCases) { slot in
-                Section(slot.title) {
-                    ForEach(store.foods.recipes(for: slot)) { recipe in
-                        let nutrition = store.foods.nutrition(of: recipe)
-                        NavigationLink {
-                            RecipeDetailView(recipeId: recipe.id, mealId: nil)
-                        } label: {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(recipe.name)
-                                Text("\(Int(nutrition.kcal)) kcal · \(Int(nutrition.protein)) g protein · \(Units.money(store.foods.costPerServing(of: recipe, overrides: store.state.priceOverrides)))/serving")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
+                let recipes = store.foods.recipes(for: slot).filter(matches)
+                if !recipes.isEmpty {
+                    Section(slot.title) {
+                        ForEach(recipes) { recipe in
+                            let nutrition = store.foods.nutrition(of: recipe)
+                            HStack(spacing: 10) {
+                                NavigationLink {
+                                    RecipeDetailView(recipeId: recipe.id, mealId: nil)
+                                } label: {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(recipe.name)
+                                        Text("\(Int(nutrition.kcal)) kcal · \(Int(nutrition.protein)) g protein · \(Units.money(store.foods.costPerServing(of: recipe, overrides: store.state.priceOverrides)))/serving · \(recipe.minutes) min")
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    }
+                                }
+                                .buttonStyle(.plain)
+                                Spacer(minLength: 0)
+                                Button {
+                                    recipeToAdd = recipe
+                                } label: {
+                                    Image(systemName: "calendar.badge.plus")
+                                        .font(.title3)
+                                }
+                                .buttonStyle(.borderless)
+                                .accessibilityLabel("Add \(recipe.name) to this week")
                             }
                         }
                     }
                 }
             }
         }
+        .searchable(text: $search, prompt: "Search meals, ingredients, or tags")
         .navigationTitle("Recipes")
         .sheet(item: $editing) { recipe in
             RecipeEditorView(recipe: recipe)
+                .environmentObject(store)
+        }
+        .sheet(item: $recipeToAdd) { recipe in
+            AddRecipeToWeekView(recipe: recipe)
                 .environmentObject(store)
         }
     }
@@ -363,6 +393,56 @@ struct RecipeBrowser: View {
                 editing = CustomRecipe()
             } label: {
                 Label("Add your own recipe", systemImage: "plus.circle.fill")
+            }
+        }
+    }
+}
+
+
+private struct AddRecipeToWeekView: View {
+    @EnvironmentObject private var store: AppStore
+    @Environment(\.dismiss) private var dismiss
+    let recipe: Recipe
+    @State private var day = 0
+    @State private var slot: MealSlot = .dinner
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    Text(recipe.name).font(.headline)
+                    Text("\(recipe.minutes) min · \(Int(store.foods.nutrition(of: recipe).protein)) g protein per serving")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                Section("Add to your week") {
+                    Picker("Day", selection: $day) {
+                        ForEach(0..<7, id: \.self) { index in
+                            Text(store.planDate(day: index).formatted(.dateTime.weekday(.wide))).tag(index)
+                        }
+                    }
+                    Picker("Meal", selection: $slot) {
+                        ForEach(MealSlot.allCases.filter { $0 != .snack || store.state.household.includeSnack }) { mealSlot in
+                            Text(mealSlot.title).tag(mealSlot)
+                        }
+                    }
+                }
+                Section {
+                    Text("This replaces the meal already in that day and slot. Your other planned meals stay unchanged.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+            }
+            .navigationTitle("Add to week")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Add") {
+                        store.addRecipeToWeek(recipe.id, day: day, slot: slot)
+                        dismiss()
+                    }
+                }
             }
         }
     }
