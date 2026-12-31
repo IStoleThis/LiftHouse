@@ -22,13 +22,19 @@ struct MealsView: View {
                         NavigationLink {
                             RecipeBrowser()
                         } label: {
-                            Label("All recipes", systemImage: "book.fill")
+                            Label("Recipes", systemImage: "book.fill")
+                                .frame(maxWidth: .infinity)
+                        }
+                        NavigationLink {
+                            PantryView()
+                        } label: {
+                            Label("Pantry", systemImage: "basket")
                                 .frame(maxWidth: .infinity)
                         }
                         Button {
                             editing = CustomRecipe()
                         } label: {
-                            Label("Add a recipe", systemImage: "plus")
+                            Label("Add", systemImage: "plus")
                                 .frame(maxWidth: .infinity)
                         }
                     }
