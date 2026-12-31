@@ -521,6 +521,12 @@ final class AppStore: ObservableObject {
         return Double(covered) / Double(recipe.items.count)
     }
 
+    func pantryExpiringMatches(for recipe: Recipe) -> Int {
+        recipe.items.filter { line in
+            state.pantryItems.contains { $0.ingredientId == line.id && ($0.expiresSoon || $0.isExpired) }
+        }.count
+    }
+
     /// Uses one recipe for this meal and the same meal on every later day of the week.
     func replaceMeals(from meal: PlannedMeal, with recipeId: String) {
         guard let plan = state.mealPlan else { return }
