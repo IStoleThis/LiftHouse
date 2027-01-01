@@ -147,6 +147,8 @@ enum ProgramEngine {
             .superset(.biceps, .triceps), .superset(.core(alt: false), .core(alt: true))
         ])
 
+        let pushAndLegs = SessionTemplate(name: "Push + Legs", focus: "Chest, shoulders, triceps & legs", blocks: push.blocks + legs.blocks)
+        let pullAndLegs = SessionTemplate(name: "Pull + Legs", focus: "Back, biceps & legs", blocks: pull.blocks + legs.blocks)
         switch split {
         case .fullBody:
             switch daysPerWeek {
@@ -159,9 +161,10 @@ enum ProgramEngine {
             return daysPerWeek <= 2 ? [upperA, lowerA] :
                 (daysPerWeek == 3 ? [upperA, lowerA, upperB] : [upperA, lowerA, upperB, lowerB, extra])
         case .pushPullLegs:
-            return daysPerWeek <= 2 ? [push, pull] :
+            return daysPerWeek <= 2 ? [pushAndLegs, pullAndLegs] :
                 (daysPerWeek == 3 ? [push, pull, legs] : [push, pull, legs, push, pull])
         case .muscleGroups:
+            if daysPerWeek <= 2 { return [upperA, lowerA] }
             return [chest, back, legsOnly, shoulders, arms].prefix(daysPerWeek).map { $0 }
         }
     }
