@@ -302,7 +302,10 @@ struct ScheduleSection: View {
         }
     }
 
-    private var splitBinding: Binding<WorkoutSplit> {\n        Binding(get: { schedule.selectedSplit }, set: { schedule.workoutSplit = $0 })\n    }\n\n    private func toggle(_ weekday: Int) {
+    private var splitBinding: Binding<WorkoutSplit> {
+        Binding(get: { schedule.selectedSplit }, set: { schedule.workoutSplit = $0 })
+    }
+\n    private func toggle(_ weekday: Int) {
         if schedule.workoutWeekdays.contains(weekday) {
             if schedule.workoutWeekdays.count > TrainingSchedule.allowedDays.lowerBound {
                 schedule.workoutWeekdays.remove(weekday)
