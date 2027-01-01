@@ -434,3 +434,33 @@ enum QuantityFormatter {
         return rounded == 0 ? step : rounded
     }
 }
+
+
+/// Conservative ingredient-name and aisle screening for recipe browsing.
+/// It is a convenience filter, not a guarantee that a recipe is allergy-safe.
+enum RecipeDietaryFilter {
+    static func allows(_ recipe: Recipe, in database: FoodDatabase,
+                       preference: DietaryPreference, excluding ingredientIDs: Set<String>) -> Bool {
+        let meatWords = ["beef", "pork", "chicken", "turkey", "bacon", "ham", "sausage",
+                         "fish", "salmon", "tuna", "shrimp", "crab", "anchovy", "gelatin"]
+        let animalProductWords = ["milk", "cheese", "yogurt", "butter", "cream", "whey",
+                                  "casein", "egg", "honey", "gelatin"]
+        for item in recipe.items {
+            guard let ingredient = database.ingredient(item.id) else { continue }
+            if ingredientIDs.contains(ingredient.id) { return false }
+            let name = ingredient.name.lowercased()
+            let containsMeat = ingredient.aisle == .meat || meatWords.contains { name.contains($0) }
+            let containsAnimalProduct = containsMeat || ingredient.aisle == .dairy ||
+                animalProductWords.contains { name.contains($0) }
+            switch preference {
+            case .anything:
+                break
+            case .vegetarian:
+                if containsMeat { return false }
+            case .vegan:
+                if containsAnimalProduct { return false }
+            }
+        }
+        return true
+    }
+}

@@ -27,6 +27,8 @@ struct AppState: Codable, Equatable {
     var customIngredients: [CustomIngredient] = []
     var customRecipes: [CustomRecipe] = []
     var pantryItems: [PantryItem] = []
+    var dietaryPreference: DietaryPreference = .anything
+    var excludedIngredientIds: Set<String> = []
 
     init() {}
 
@@ -40,6 +42,7 @@ struct AppState: Codable, Equatable {
         case priceOverrides, program, logs, weightLog, mealPlan
         case shoppingChecked, shoppingHave, stapleNeeds, recoveryDone
         case dayOverrides, customIngredients, customRecipes, pantryItems
+        case dietaryPreference, excludedIngredientIds
     }
 
     /// Lenient decoding: any missing or unreadable section falls back to its default
@@ -69,5 +72,7 @@ struct AppState: Codable, Equatable {
         customIngredients = c.list(.customIngredients, of: CustomIngredient.self)
         customRecipes = c.list(.customRecipes, of: CustomRecipe.self)
         pantryItems = c.list(.pantryItems, of: PantryItem.self)
+        dietaryPreference = (try? c.decode(DietaryPreference.self, forKey: .dietaryPreference)) ?? .anything
+        excludedIngredientIds = (try? c.decode(Set<String>.self, forKey: .excludedIngredientIds)) ?? []
     }
 }

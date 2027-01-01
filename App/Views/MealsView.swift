@@ -319,6 +319,7 @@ struct RecipeBrowser: View {
     @State private var recipeToAdd: Recipe?
     @State private var search = ""
     @State private var sortOption: RecipeSortOption = .recommended
+    @State private var showingFilters = false
 
     private enum RecipeSortOption: String, CaseIterable, Identifiable {
         case recommended, calories, caloriesHigh, protein, price, cookTime
@@ -366,11 +367,18 @@ struct RecipeBrowser: View {
     }
 
     private func matches(_ recipe: Recipe) -> Bool {
+        guard passesDietaryFilters(recipe) else { return false }
         let query = search.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         guard !query.isEmpty else { return true }
         let ingredients = recipe.items.compactMap { store.foods.ingredient($0.id)?.name }
         let searchable = ([recipe.name] + recipe.tags + ingredients).joined(separator: " ").lowercased()
         return query.split(separator: " ").allSatisfy { searchable.contains($0) }
+    }
+
+    private func passesDietaryFilters(_ recipe: Recipe) -> Bool {
+        RecipeDietaryFilter.allows(recipe, in: store.foods,
+                                   preference: store.state.dietaryPreference,
+                                   excluding: store.state.excludedIngredientIds)
     }
 
     var body: some View {
@@ -419,10 +427,20 @@ struct RecipeBrowser: View {
                             Label(option.title, systemImage: option.symbol).tag(option)
                         }
                     }
+                    Divider()
+                    Button {
+                        showingFilters = true
+                    } label: {
+                        Label("Diet & ingredient filters", systemImage: "line.3.horizontal.decrease.circle")
+                    }
                 } label: {
-                    Label("Sort", systemImage: "arrow.up.arrow.down")
+                    Label("Sort & Filter", systemImage: "slider.horizontal.3")
                 }
             }
+        }
+        .sheet(isPresented: $showingFilters) {
+            RecipeFilterView()
+                .environmentObject(store)
         }
         .sheet(item: $editing) { recipe in
             RecipeEditorView(recipe: recipe)
@@ -501,6 +519,68 @@ private struct AddRecipeToWeekView: View {
                         store.addRecipeToWeek(recipe.id, day: day, slot: slot)
                         dismiss()
                     }
+                }
+            }
+        }
+    }
+}
+
+
+private struct RecipeFilterView: View {
+    @EnvironmentObject private var store: AppStore
+    @Environment(\.dismiss) private var dismiss
+    @State private var ingredientSearch = ""
+
+    private var ingredients: [Ingredient] {
+        store.foods.ingredients
+            .filter { ingredientSearch.isEmpty || $0.name.localizedCaseInsensitiveContains(ingredientSearch) }
+            .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Dietary preference") {
+                    Picker("Show recipes for", selection: $store.state.dietaryPreference) {
+                        ForEach(DietaryPreference.allCases) { preference in
+                            Text(preference.title).tag(preference)
+                        }
+                    }
+                    Text("Vegan excludes meat, fish, dairy, eggs and common animal-derived ingredients. Vegetarian excludes meat and fish.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                Section {
+                    TextField("Find an ingredient or allergen", text: $ingredientSearch)
+                    if !store.state.excludedIngredientIds.isEmpty {
+                        Button("Clear excluded ingredients", role: .destructive) {
+                            store.state.excludedIngredientIds = []
+                        }
+                    }
+                    ForEach(ingredients) { ingredient in
+                        Toggle(isOn: Binding(
+                            get: { store.state.excludedIngredientIds.contains(ingredient.id) },
+                            set: { excluded in
+                                if excluded {
+                                    store.state.excludedIngredientIds.insert(ingredient.id)
+                                } else {
+                                    store.state.excludedIngredientIds.remove(ingredient.id)
+                                }
+                            }
+                        )) {
+                            Text(ingredient.name)
+                        }
+                    }
+                } header: {
+                    Text("Exclude ingredients")
+                } footer: {
+                    Text("Recipes containing any selected ingredient are hidden. Check product labels and cross-contact information yourself; this filter cannot guarantee allergy safety.")
+                }
+            }
+            .navigationTitle("Recipe filters")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
                 }
             }
         }

@@ -487,6 +487,19 @@ final class AppStore: ObservableObject {
 
     // MARK: - Pantry
 
+    var pantryRestockCandidates: [PantryItem] {
+        state.pantryItems.filter { $0.needsRestock && !$0.isExpired }
+            .sorted { ($0.estimatedDaysRemaining ?? .infinity) < ($1.estimatedDaysRemaining ?? .infinity) }
+    }
+
+    func markPantryRestocked(_ id: UUID) {
+        guard let index = state.pantryItems.firstIndex(where: { $0.id == id }) else { return }
+        let item = state.pantryItems[index]
+        let replenished = item.packageSize ?? max(item.weeklyUsage ?? item.quantity, item.quantity) * 2
+        state.pantryItems[index].quantity = max(replenished, item.weeklyUsage ?? 0)
+        state.pantryItems[index].expiresOn = nil
+    }
+
     var pantryItemsByExpiry: [PantryItem] {
         state.pantryItems.sorted {
             switch ($0.expiresOn, $1.expiresOn) {
@@ -524,7 +537,7 @@ final class AppStore: ObservableObject {
 
     func pantryExpiringMatches(for recipe: Recipe) -> Int {
         recipe.items.filter { line in
-            state.pantryItems.contains { $0.ingredientId == line.id && ($0.expiresSoon || $0.isExpired) }
+            state.pantryItems.contains { $0.ingredientId == line.id && $0.expiresSoon && !$0.isExpired }
         }.count
     }
 
