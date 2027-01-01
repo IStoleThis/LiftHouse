@@ -255,7 +255,7 @@ final class PantryItemForecastTests: XCTestCase {
 final class RecipeDietaryFilterTests: XCTestCase {
     private func recipe(_ name: String, ingredient: String) -> Recipe {
         Recipe(id: name.lowercased(), name: name, slots: [.dinner], goals: [], tags: [],
-               minutes: 10, items: [RecipeItem(id: ingredient, qty: 1)], steps: [])
+               minutes: 10, items: [RecipeItem(id: ingredient, qty: 1)], steps: [], tip: nil)
     }
 
     func testVegetarianAndVeganFiltersExcludeAnimalIngredients() {
