@@ -1,6 +1,7 @@
 import SwiftUI
 import UIKit
 import Vision
+import VisionKit
 
 struct PantryView: View {
     @EnvironmentObject private var store: AppStore
@@ -13,14 +14,33 @@ struct PantryView: View {
     @State private var expiration = Calendar.current.date(byAdding: .day, value: 7, to: Date()) ?? Date()
     @State private var showingCamera = false
     @State private var scanText = ""
+    @State private var showingBarcodeScanner = false
+    @State private var barcode = ""
+    @State private var brand = ""
+    @State private var weeklyUsage = ""
+    @State private var fullness = 100.0
+    @State private var barcodeMessage = ""
+    @State private var lookingUpBarcode = false
+    @State private var scannerUnavailable = false
+    @State private var recipeToPlan: Recipe?
 
     var body: some View {
         List {
             Section {
                 Button {
+                    if DataScannerViewController.isSupported && DataScannerViewController.isAvailable {
+                        showingBarcodeScanner = true
+                    } else {
+                        scannerUnavailable = true
+                    }
+                } label: {
+                    Label("Scan product barcode", systemImage: "barcode.viewfinder")
+                }
+                .disabled(lookingUpBarcode)
+                Button {
                     showingCamera = true
                 } label: {
-                    Label("Scan pantry item with camera", systemImage: "camera")
+                    Label("Scan package text", systemImage: "text.viewfinder")
                 }
                 .disabled(!UIImagePickerController.isSourceTypeAvailable(.camera))
                 if !scanText.isEmpty {
@@ -28,7 +48,13 @@ struct PantryView: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
-                Text("Scanning reads visible package text. Check the item name and enter the quantity and expiration date yourself before saving.")
+                if lookingUpBarcode {
+                    ProgressView("Looking up product…")
+                }
+                if !barcodeMessage.isEmpty {
+                    Text(barcodeMessage).font(.caption).foregroundStyle(.secondary)
+                }
+                Text("Barcode details are looked up from Open Food Facts. Confirm the product and enter your amount, weekly use and expiration date before saving.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             } header: {
@@ -50,12 +76,33 @@ struct PantryView: View {
                 }
                 TextField("Food name", text: $name)
                     .textInputAutocapitalization(.words)
+                TextField("Brand (optional)", text: $brand)
+                    .textInputAutocapitalization(.words)
+                if !barcode.isEmpty {
+                    LabeledContent("Barcode", value: barcode)
+                }
                 HStack {
-                    TextField("Quantity", text: $quantity)
+                    TextField("Package size / amount", text: $quantity)
                         .keyboardType(.decimalPad)
                     TextField("Unit (g, ml, pieces…)", text: $unit)
                         .textInputAutocapitalization(.never)
                 }
+                VStack(alignment: .leading, spacing: 5) {
+                    HStack {
+                        Text("How full is it?")
+                        Spacer()
+                        Text("\(Int(fullness))%").monospacedDigit().foregroundStyle(.secondary)
+                    }
+                    Slider(value: $fullness, in: 0...100, step: 5)
+                    if let amount = Double(quantity), amount > 0 {
+                        Text("Estimated amount left: \(Units.formatNumber(amount * fullness / 100, maxFractionDigits: 2)) \(unit)")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                TextField("How much do you use per week? (optional)", text: $weeklyUsage)
+                    .keyboardType(.decimalPad)
+                Text("Use the same unit as above. LiftHouse adds it to Groceries when the estimate drops to seven days or less.")
+                    .font(.caption).foregroundStyle(.secondary)
                 Picker("Stored in", selection: $location) {
                     ForEach(PantryLocation.allCases) { place in
                         Text(place.title).tag(place)
@@ -87,6 +134,8 @@ struct PantryView: View {
                                 if store.pantryExpiringMatches(for: recipe) > 0 {
                                     Label("Uses food expiring soon", systemImage: "clock")
                                         .font(.caption).foregroundStyle(.orange)
+                                    Button("Plan this meal") { recipeToPlan = recipe }
+                                        .font(.caption.weight(.semibold))
                                 }
                             }
                         }
@@ -144,6 +193,22 @@ struct PantryView: View {
             }
             .ignoresSafeArea()
         }
+        .sheet(isPresented: $showingBarcodeScanner) {
+            PantryBarcodeScanner { code in
+                showingBarcodeScanner = false
+                Task { await lookupBarcode(code) }
+            }
+            .ignoresSafeArea()
+        }
+        .sheet(item: $recipeToPlan) { recipe in
+            PantryRecipePlanSheet(recipe: recipe)
+                .environmentObject(store)
+        }
+        .alert("Barcode scanner unavailable", isPresented: $scannerUnavailable) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Use an iPhone with camera access, or type the barcode in the product details.")
+        }
     }
 
     private var suggestedRecipes: [Recipe] {
@@ -161,10 +226,16 @@ struct PantryView: View {
 
     private func addItem() {
         guard let amount = Double(quantity), amount.isFinite, amount > 0 else { return }
+        let remaining = amount * fullness / 100
+        guard remaining > 0 else { return }
         let item = PantryItem(ingredientId: selectedIngredientId.isEmpty ? nil : selectedIngredientId,
                               name: name.trimmingCharacters(in: .whitespacesAndNewlines),
-                              quantity: amount, unit: unit.trimmingCharacters(in: .whitespacesAndNewlines),
-                              expiresOn: hasExpiration ? expiration : nil, location: location)
+                              quantity: remaining, unit: unit.trimmingCharacters(in: .whitespacesAndNewlines),
+                              expiresOn: hasExpiration ? expiration : nil, location: location,
+                              barcode: barcode.isEmpty ? nil : barcode,
+                              brand: brand.isEmpty ? nil : brand,
+                              weeklyUsage: Double(weeklyUsage).flatMap { $0.isFinite && $0 > 0 ? $0 : nil },
+                              packageSize: amount)
         store.savePantryItem(item)
         name = ""
         quantity = "1"
@@ -172,6 +243,51 @@ struct PantryView: View {
         selectedIngredientId = ""
         hasExpiration = false
         scanText = ""
+        barcode = ""
+        brand = ""
+        weeklyUsage = ""
+        fullness = 100
+        barcodeMessage = ""
+    }
+
+
+
+    private func lookupBarcode(_ code: String) async {
+        barcode = code
+        lookingUpBarcode = true
+        defer { lookingUpBarcode = false }
+        guard let url = URL(string: "https://world.openfoodfacts.org/api/v2/product/\(code).json?fields=product_name,brands,quantity,allergens_tags") else {
+            barcodeMessage = "That barcode could not be looked up. You can enter the product manually."
+            return
+        }
+        do {
+            var request = URLRequest(url: url)
+            request.setValue("LiftHouse iOS pantry scanner", forHTTPHeaderField: "User-Agent")
+            let (data, _) = try await URLSession.shared.data(for: request)
+            let response = try JSONDecoder().decode(OpenFoodFactsResponse.self, from: data)
+            guard response.status == 1, let product = response.product else {
+                barcodeMessage = "No product was found for barcode \(code). Enter its details manually."
+                return
+            }
+            if let productName = product.productName, !productName.isEmpty {
+                name = productName
+                let normalized = productName.lowercased()
+                if let match = store.foods.ingredients.first(where: {
+                    $0.name.lowercased() == normalized || normalized.contains($0.name.lowercased())
+                }) {
+                    selectedIngredientId = match.id
+                    unit = match.unit.rawValue
+                }
+            }
+            brand = product.brands ?? ""
+            barcodeMessage = [
+                product.quantity.map { "Package: \($0)" },
+                product.allergensTags?.isEmpty == false ? "Declared allergens: \(product.allergensTags!.map { $0.replacingOccurrences(of: "en:", with: "").replacingOccurrences(of: "-", with: " ") }.joined(separator: ", "))" : nil
+            ].compactMap { $0 }.joined(separator: " · ")
+            if barcodeMessage.isEmpty { barcodeMessage = "Product found. Check the details before saving." }
+        } catch {
+            barcodeMessage = "Product lookup failed. Check your connection and enter the details manually."
+        }
     }
 
     private func readText(from image: UIImage) {
@@ -218,6 +334,109 @@ private struct PantryCamera: UIViewControllerRepresentable {
 
         func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
             picker.dismiss(animated: true)
+        }
+    }
+}
+
+
+private struct OpenFoodFactsResponse: Decodable {
+    let status: Int?
+    let product: OpenFoodFactsProduct?
+}
+
+private struct OpenFoodFactsProduct: Decodable {
+    let productName: String?
+    let brands: String?
+    let quantity: String?
+    let allergensTags: [String]?
+
+    enum CodingKeys: String, CodingKey {
+        case productName = "product_name"
+        case brands, quantity
+        case allergensTags = "allergens_tags"
+    }
+}
+
+private struct PantryBarcodeScanner: UIViewControllerRepresentable {
+    let onDetect: (String) -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator(onDetect: onDetect) }
+
+    func makeUIViewController(context: Context) -> DataScannerViewController {
+        let scanner = DataScannerViewController(
+            recognizedDataTypes: [.barcode(symbologies: [.ean13, .ean8, .upce, .qr])],
+            qualityLevel: .balanced,
+            recognizesMultipleItems: false,
+            isHighFrameRateTrackingEnabled: false,
+            isPinchToZoomEnabled: true,
+            isGuidanceEnabled: true,
+            isHighlightingEnabled: true
+        )
+        scanner.delegate = context.coordinator
+        do { try scanner.startScanning() } catch {}
+        return scanner
+    }
+
+    func updateUIViewController(_ controller: DataScannerViewController, context: Context) {}
+
+    final class Coordinator: NSObject, DataScannerViewControllerDelegate {
+        let onDetect: (String) -> Void
+        private var didDetect = false
+
+        init(onDetect: @escaping (String) -> Void) { self.onDetect = onDetect }
+
+        func dataScanner(_ dataScanner: DataScannerViewController, didAdd addedItems: [RecognizedItem], allItems: [RecognizedItem]) {
+            guard !didDetect else { return }
+            for item in addedItems {
+                if case .barcode(let barcode) = item, let value = barcode.payloadStringValue, !value.isEmpty {
+                    didDetect = true
+                    onDetect(value)
+                    return
+                }
+            }
+        }
+    }
+}
+
+private struct PantryRecipePlanSheet: View {
+    @EnvironmentObject private var store: AppStore
+    @Environment(\.dismiss) private var dismiss
+    let recipe: Recipe
+    @State private var day = 0
+    @State private var slot: MealSlot = .dinner
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    Text(recipe.name).font(.headline)
+                    Text("Choose when to cook this so you can use the pantry food before its expiration date.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+                Section("Add to your week") {
+                    Picker("Day", selection: $day) {
+                        ForEach(0..<7, id: \.self) { index in
+                            Text(store.planDate(day: index).formatted(.dateTime.weekday(.wide))).tag(index)
+                        }
+                    }
+                    Picker("Meal", selection: $slot) {
+                        ForEach(MealSlot.allCases.filter { $0 != .snack || store.state.household.includeSnack }) { item in
+                            Text(item.title).tag(item)
+                        }
+                    }
+                }
+            }
+            .navigationTitle("Use before expiry")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Add to week") {
+                        store.addRecipeToWeek(recipe.id, day: day, slot: slot)
+                        dismiss()
+                    }
+                }
+            }
         }
     }
 }
