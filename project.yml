@@ -22,6 +22,7 @@ targets:
       path: Config/Info.plist
       properties:
         CFBundleDisplayName: LiftHouse
+        NSCameraUsageDescription: "LiftHouse uses the camera to read food packaging labels for your pantry inventory. You review the detected text before saving."
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSRequiresIPhoneOS: true
