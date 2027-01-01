@@ -351,6 +351,8 @@ struct RecipeBrowser: View {
             return recipes.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
         case .calories:
             return recipes.sorted { store.foods.nutrition(of: $0).kcal < store.foods.nutrition(of: $1).kcal }
+        case .caloriesHigh:
+            return recipes.sorted { store.foods.nutrition(of: $0).kcal > store.foods.nutrition(of: $1).kcal }
         case .protein:
             return recipes.sorted { store.foods.nutrition(of: $0).protein > store.foods.nutrition(of: $1).protein }
         case .price:
