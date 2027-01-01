@@ -447,7 +447,7 @@ enum RecipeDietaryFilter {
                                   "casein", "egg", "honey", "gelatin"]
         for item in recipe.items {
             guard let ingredient = database.ingredient(item.id) else { continue }
-            if excluding.contains(ingredient.id) { return false }
+            if ingredientIDs.contains(ingredient.id) { return false }
             let name = ingredient.name.lowercased()
             let containsMeat = ingredient.aisle == .meat || meatWords.contains { name.contains($0) }
             let containsAnimalProduct = containsMeat || ingredient.aisle == .dairy ||
