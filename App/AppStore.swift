@@ -497,6 +497,7 @@ final class AppStore: ObservableObject {
         let item = state.pantryItems[index]
         let replenished = item.packageSize ?? max(item.weeklyUsage ?? item.quantity, item.quantity) * 2
         state.pantryItems[index].quantity = max(replenished, item.weeklyUsage ?? 0)
+        state.pantryItems[index].expiresOn = nil
     }
 
     var pantryItemsByExpiry: [PantryItem] {
