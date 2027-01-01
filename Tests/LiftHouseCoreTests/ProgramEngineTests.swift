@@ -19,7 +19,7 @@ final class ProgramEngineTests: XCTestCase {
         XCTAssertEqual(templates.map(\.name), ["Push", "Pull", "Legs"])
         XCTAssertTrue(templates[0].focus.contains("Chest"))
         XCTAssertTrue(templates[1].focus.contains("Back"))
-        XCTAssertTrue(templates[2].focus.contains("Legs"))
+        XCTAssertTrue(templates[2].focus.contains("Quads"))
     }
 
     func testTwoDayPushPullLegsStrengthPlanIncludesLegsOnBothDays() {
