@@ -124,19 +124,29 @@ struct PantryView: View {
             if !store.state.pantryItems.isEmpty {
                 Section("Meals from your pantry") {
                     ForEach(suggestedRecipes.prefix(8)) { recipe in
-                        NavigationLink {
-                            RecipeDetailView(recipeId: recipe.id, mealId: nil)
-                        } label: {
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(recipe.name).font(.headline)
-                                Text("\(Int(store.pantryCoverage(for: recipe) * 100))% of ingredients on hand · \(recipe.minutes) min")
-                                    .font(.caption).foregroundStyle(.secondary)
-                                if store.pantryExpiringMatches(for: recipe) > 0 {
-                                    Label("Uses food expiring soon", systemImage: "clock")
-                                        .font(.caption).foregroundStyle(.orange)
-                                    Button("Plan this meal") { recipeToPlan = recipe }
-                                        .font(.caption.weight(.semibold))
+                        HStack {
+                            NavigationLink {
+                                RecipeDetailView(recipeId: recipe.id, mealId: nil)
+                            } label: {
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(recipe.name).font(.headline)
+                                    Text("\(Int(store.pantryCoverage(for: recipe) * 100))% of ingredients on hand · \(recipe.minutes) min")
+                                        .font(.caption).foregroundStyle(.secondary)
+                                    if store.pantryExpiringMatches(for: recipe) > 0 {
+                                        Label("Uses food expiring within 7 days", systemImage: "clock")
+                                            .font(.caption).foregroundStyle(.orange)
+                                    }
                                 }
+                            }
+                            Spacer(minLength: 4)
+                            if store.pantryExpiringMatches(for: recipe) > 0 {
+                                Button {
+                                    recipeToPlan = recipe
+                                } label: {
+                                    Image(systemName: "calendar.badge.plus")
+                                }
+                                .buttonStyle(.borderless)
+                                .accessibilityLabel("Plan \(recipe.name) before food expires")
                             }
                         }
                     }
@@ -160,9 +170,17 @@ struct PantryView: View {
                                 .frame(width: 24)
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(item.name).font(.headline)
-                                Text("\(Units.formatNumber(item.quantity, maxFractionDigits: 2)) \(item.unit) · \(item.location.title)")
+                                if let brand = item.brand, !brand.isEmpty {
+                                    Text(brand).font(.caption).foregroundStyle(.secondary)
+                                }
+                                Text("\(Units.formatNumber(item.quantity, maxFractionDigits: 2)) \(item.unit) left · \(item.location.title)")
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
+                                if let days = item.estimatedDaysRemaining {
+                                    Label("About \(Int(ceil(days))) days left at your current use", systemImage: "chart.line.downtrend.xyaxis")
+                                        .font(.caption)
+                                        .foregroundStyle(item.needsRestock ? .orange : .secondary)
+                                }
                                 if let date = item.expiresOn {
                                     Text(item.isExpired ? "Expired · \(date.formatted(date: .abbreviated, time: .omitted))" :
                                          "Expires \(date.formatted(date: .abbreviated, time: .omitted))")
