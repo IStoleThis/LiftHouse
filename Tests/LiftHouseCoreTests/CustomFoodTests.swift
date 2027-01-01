@@ -242,7 +242,7 @@ final class PantryItemForecastTests: XCTestCase {
     }
 
     func testOldPantryRecordsDecodeWithoutNewBarcodeFields() throws {
-        let data = Data(#"{"name":"Oats","quantity":2,"unit":"cups","location":"pantry"}"#.utf8)
+        let data = Data(#"{"id":"00000000-0000-0000-0000-000000000001","ingredientId":null,"name":"Oats","quantity":2,"unit":"cups","expiresOn":null,"location":"pantry"}"#.utf8)
         let item = try JSONDecoder().decode(PantryItem.self, from: data)
         XCTAssertEqual(item.name, "Oats")
         XCTAssertNil(item.barcode)
