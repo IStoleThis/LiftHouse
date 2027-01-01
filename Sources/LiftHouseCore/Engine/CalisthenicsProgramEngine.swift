@@ -34,7 +34,7 @@ enum CalisthenicsProgramEngine {
         ]
     ]
 
-    static func makeSession(position: ProgramPosition, program: ProgramState, equipment: Equipment, minutes: Int, quick: Bool, split: WorkoutSplit = .fullBody) -> PlannedSession {
+    static func makeSession(position: ProgramPosition, program: ProgramState, equipment: Equipment, minutes: Int, quick: Bool, split: WorkoutSplit = .fullBody, daysPerWeek: Int = 3) -> PlannedSession {
         func unique(_ moves: [Move]) -> [Move] {
             var seen = Set<String>()
             return moves.filter { seen.insert($0.id).inserted }
@@ -53,19 +53,33 @@ enum CalisthenicsProgramEngine {
             names = ["Full Body A", "Full Body B", "Full Body C"]
             focuses = ["Push, pull, legs & core", "Shoulders, legs & core", "Technique & full-body volume"]
         case .upperLower:
-            selectedPlans = [unique(pushMoves + pullMoves), unique(legMoves + coreMoves),
-                             unique(pushMoves + pullMoves), unique(legMoves + coreMoves)]
-            names = ["Upper Body", "Lower Body", "Upper Body B", "Lower Body B"]
+            selectedPlans = daysPerWeek <= 2
+                ? [unique(pushMoves + pullMoves), unique(legMoves + coreMoves)]
+                : [unique(pushMoves + pullMoves), unique(legMoves + coreMoves),
+                   unique(pushMoves + pullMoves), unique(legMoves + coreMoves)]
+            names = daysPerWeek <= 2 ? ["Upper Body", "Lower Body"] : ["Upper Body", "Lower Body", "Upper Body B", "Lower Body B"]
             focuses = ["Chest, shoulders, back & arms", "Quads, hamstrings, glutes & core",
                        "Upper-body strength", "Lower-body strength"]
         case .pushPullLegs:
-            selectedPlans = [pushMoves, pullMoves, unique(legMoves + coreMoves)]
-            names = ["Push Day", "Pull Day", "Leg Day"]
-            focuses = ["Chest, shoulders & triceps", "Back, rear shoulders & biceps", "Quads, hamstrings, glutes & core"]
+            if daysPerWeek <= 2 {
+                selectedPlans = [unique(pushMoves + legMoves), unique(pullMoves + coreMoves + legMoves)]
+                names = ["Push + Legs", "Pull + Legs"]
+                focuses = ["Chest, shoulders, triceps & legs", "Back, biceps, core & legs"]
+            } else {
+                selectedPlans = [pushMoves, pullMoves, unique(legMoves + coreMoves)]
+                names = ["Push Day", "Pull Day", "Leg Day"]
+                focuses = ["Chest, shoulders & triceps", "Back, rear shoulders & biceps", "Quads, hamstrings, glutes & core"]
+            }
         case .muscleGroups:
-            selectedPlans = [pushMoves, pullMoves, legMoves, coreMoves, unique(pushMoves + pullMoves)]
-            names = ["Chest & Triceps", "Back & Biceps", "Legs", "Core & Stability", "Upper Body"]
-            focuses = ["Pushing muscles", "Pulling muscles", "Lower-body muscles", "Core strength", "Upper-body volume"]
+            if daysPerWeek <= 2 {
+                selectedPlans = [unique(pushMoves + pullMoves), unique(legMoves + coreMoves)]
+                names = ["Upper Body", "Lower Body"]
+                focuses = ["Chest, shoulders, back & arms", "Quads, hamstrings, glutes & core"]
+            } else {
+                selectedPlans = [pushMoves, pullMoves, legMoves, coreMoves, unique(pushMoves + pullMoves)]
+                names = ["Chest & Triceps", "Back & Biceps", "Legs", "Core & Stability", "Upper Body"]
+                focuses = ["Pushing muscles", "Pulling muscles", "Lower-body muscles", "Core strength", "Upper-body volume"]
+            }
         }
         let day = position.sessionInWeek % selectedPlans.count
         var moves = selectedPlans[day]
