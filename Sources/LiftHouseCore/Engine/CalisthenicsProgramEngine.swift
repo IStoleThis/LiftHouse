@@ -94,7 +94,8 @@ enum CalisthenicsProgramEngine {
         if (program.workingMax["pushUps"] ?? 0) < 10 {
             moves = moves.map { $0.id == "push_up" ? Move(id: "incline_push_up", key: $0.key, reps: 8, seconds: nil, perSide: false) : $0 }
         }
-        moves = unique(moves)\n        var exercises: [PlannedExercise] = []
+        moves = unique(moves)
+        var exercises: [PlannedExercise] = []
         for (index, move) in moves.enumerated() {
             let level = max(1, Int(program.workingMax[move.key] ?? 0))
             let rawTarget: Int
