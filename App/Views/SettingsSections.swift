@@ -271,6 +271,14 @@ struct ScheduleSection: View {
                     Text("\(minutes) min").tag(minutes)
                 }
             }
+            Picker("Workout split", selection: splitBinding) {
+                ForEach(WorkoutSplit.allCases) { split in
+                    Text(split.title).tag(split)
+                }
+            }
+            Text(schedule.selectedSplit.detail)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
         } header: {
             Text("Training days")
         } footer: {
@@ -294,7 +302,7 @@ struct ScheduleSection: View {
         }
     }
 
-    private func toggle(_ weekday: Int) {
+    private var splitBinding: Binding<WorkoutSplit> {\n        Binding(get: { schedule.selectedSplit }, set: { schedule.workoutSplit = $0 })\n    }\n\n    private func toggle(_ weekday: Int) {
         if schedule.workoutWeekdays.contains(weekday) {
             if schedule.workoutWeekdays.count > TrainingSchedule.allowedDays.lowerBound {
                 schedule.workoutWeekdays.remove(weekday)
