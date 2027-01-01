@@ -186,7 +186,7 @@ final class AppStore: ObservableObject {
         if state.trainingMode == .calisthenics {
             return CalisthenicsProgramEngine.makeSession(position: position, program: program,
                                                          equipment: state.equipment, minutes: quick ? 15 : state.schedule.sessionMinutes,
-                                                         quick: quick, split: state.schedule.selectedSplit)
+                                                         quick: quick, split: state.schedule.selectedSplit, daysPerWeek: daysPerWeek)
         }
         return ProgramEngine.makeSession(position: position, program: program, context: programContext, quick: quick)
     }
