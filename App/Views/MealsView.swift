@@ -318,6 +318,52 @@ struct RecipeBrowser: View {
     @State private var editing: CustomRecipe?
     @State private var recipeToAdd: Recipe?
     @State private var search = ""
+    @State private var sortOption: RecipeSortOption = .recommended
+
+    private enum RecipeSortOption: String, CaseIterable, Identifiable {
+        case recommended, calories, caloriesHigh, protein, price, cookTime
+        var id: String { rawValue }
+        var title: String {
+            switch self {
+            case .recommended: return "Recommended"
+            case .calories: return "Lowest calories"
+            case .caloriesHigh: return "Highest calories"
+            case .protein: return "Highest protein"
+            case .price: return "Lowest price"
+            case .cookTime: return "Fastest to cook"
+            }
+        }
+        var symbol: String {
+            switch self {
+            case .recommended: return "sparkles"
+            case .calories: return "flame"
+            case .caloriesHigh: return "flame.fill"
+            case .protein: return "dumbbell"
+            case .price: return "dollarsign"
+            case .cookTime: return "clock"
+            }
+        }
+    }
+
+    private func sorted(_ recipes: [Recipe]) -> [Recipe] {
+        switch sortOption {
+        case .recommended:
+            return recipes.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+        case .calories:
+            return recipes.sorted { store.foods.nutrition(of: $0).kcal < store.foods.nutrition(of: $1).kcal }
+        case .caloriesHigh:
+            return recipes.sorted { store.foods.nutrition(of: $0).kcal > store.foods.nutrition(of: $1).kcal }
+        case .protein:
+            return recipes.sorted { store.foods.nutrition(of: $0).protein > store.foods.nutrition(of: $1).protein }
+        case .price:
+            return recipes.sorted {
+                store.foods.costPerServing(of: $0, overrides: store.state.priceOverrides)
+                < store.foods.costPerServing(of: $1, overrides: store.state.priceOverrides)
+            }
+        case .cookTime:
+            return recipes.sorted { $0.minutes < $1.minutes }
+        }
+    }
 
     private func matches(_ recipe: Recipe) -> Bool {
         let query = search.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
@@ -331,7 +377,7 @@ struct RecipeBrowser: View {
         List {
             yourRecipes
             ForEach(MealSlot.allCases) { slot in
-                let recipes = store.foods.recipes(for: slot).filter(matches)
+                let recipes = sorted(store.foods.recipes(for: slot).filter(matches))
                 if !recipes.isEmpty {
                     Section(slot.title) {
                         ForEach(recipes) { recipe in
@@ -365,6 +411,19 @@ struct RecipeBrowser: View {
         }
         .searchable(text: $search, prompt: "Search meals, ingredients, or tags")
         .navigationTitle("Recipes")
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Menu {
+                    Picker("Sort recipes", selection: $sortOption) {
+                        ForEach(RecipeSortOption.allCases) { option in
+                            Label(option.title, systemImage: option.symbol).tag(option)
+                        }
+                    }
+                } label: {
+                    Label("Sort", systemImage: "arrow.up.arrow.down")
+                }
+            }
+        }
         .sheet(item: $editing) { recipe in
             RecipeEditorView(recipe: recipe)
                 .environmentObject(store)
@@ -377,7 +436,7 @@ struct RecipeBrowser: View {
 
     private var yourRecipes: some View {
         Section("Your recipes") {
-            ForEach(store.foods.recipes.filter { $0.isCustom }) { recipe in
+            ForEach(sorted(store.foods.recipes.filter { $0.isCustom && matches($0) })) { recipe in
                 NavigationLink {
                     RecipeDetailView(recipeId: recipe.id, mealId: nil)
                 } label: {

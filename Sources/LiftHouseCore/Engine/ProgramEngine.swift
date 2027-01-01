@@ -7,6 +7,7 @@ struct ProgramContext {
     var units: UnitSystem
     var sessionMinutes: Int
     var daysPerWeek: Int
+    var workoutSplit: WorkoutSplit = .fullBody
 }
 
 enum MainScheme: Equatable {
@@ -65,7 +66,7 @@ enum ProgramEngine {
 
     // MARK: - Templates
 
-    static func templates(daysPerWeek: Int) -> [SessionTemplate] {
+    static func templates(daysPerWeek: Int, split: WorkoutSplit = .fullBody) -> [SessionTemplate] {
         let fullA2 = SessionTemplate(name: "Full Body A", focus: "Squat & Bench", blocks: [
             .main(.squat, .wave), .main(.bench, .wave),
             .superset(.verticalPull(chin: false), .core(alt: false)),
@@ -118,11 +119,53 @@ enum ProgramEngine {
             .superset(.hinge, .core(alt: false)),
             .finisher
         ])
-        switch daysPerWeek {
-        case ..<3: return [fullA2, fullB2]
-        case 3: return [fullA, fullB, fullC]
-        case 4: return [upperA, lowerA, upperB, lowerB]
-        default: return [upperA, lowerA, extra, upperB, lowerB]
+        let push = SessionTemplate(name: "Push", focus: "Chest, shoulders & triceps", blocks: [
+            .main(.bench, .wave), .main(.overheadPress, .volume),
+            .superset(.horizontalPush, .dip), .straight(.triceps)
+        ])
+        let pull = SessionTemplate(name: "Pull", focus: "Back, rear shoulders & biceps", blocks: [
+            .main(.row, .wave), .superset(.verticalPull(chin: false), .horizontalPull),
+            .superset(.shoulders(facePull: true), .biceps)
+        ])
+        let legs = SessionTemplate(name: "Legs", focus: "Quads, hamstrings, glutes & core", blocks: [
+            .main(.squat, .wave), .main(.deadlift, .volume),
+            .superset(.singleLeg, .core(alt: false)), .straight(.hinge)
+        ])
+        let chest = SessionTemplate(name: "Chest", focus: "Chest & triceps", blocks: [
+            .main(.bench, .wave), .superset(.horizontalPush, .dip), .straight(.triceps)
+        ])
+        let back = SessionTemplate(name: "Back", focus: "Back & biceps", blocks: [
+            .main(.row, .wave), .superset(.verticalPull(chin: false), .horizontalPull), .straight(.biceps)
+        ])
+        let legsOnly = SessionTemplate(name: "Legs", focus: "Quads, hamstrings & glutes", blocks: [
+            .main(.squat, .wave), .main(.deadlift, .volume), .superset(.singleLeg, .hinge)
+        ])
+        let shoulders = SessionTemplate(name: "Shoulders", focus: "Shoulders & upper-back stability", blocks: [
+            .main(.overheadPress, .wave), .superset(.shoulders(facePull: true), .horizontalPull)
+        ])
+        let arms = SessionTemplate(name: "Arms & core", focus: "Biceps, triceps & core", blocks: [
+            .superset(.biceps, .triceps), .superset(.core(alt: false), .core(alt: true))
+        ])
+
+        let pushAndLegs = SessionTemplate(name: "Push + Legs", focus: "Chest, shoulders, triceps & legs", blocks: push.blocks + legs.blocks)
+        let pullAndLegs = SessionTemplate(name: "Pull + Legs", focus: "Back, biceps & legs", blocks: pull.blocks + legs.blocks)
+        switch split {
+        case .fullBody:
+            switch daysPerWeek {
+            case ..<3: return [fullA2, fullB2]
+            case 3: return [fullA, fullB, fullC]
+            case 4: return [upperA, lowerA, upperB, lowerB]
+            default: return [upperA, lowerA, extra, upperB, lowerB]
+            }
+        case .upperLower:
+            return daysPerWeek <= 2 ? [upperA, lowerA] :
+                (daysPerWeek == 3 ? [upperA, lowerA, upperB] : [upperA, lowerA, upperB, lowerB, extra])
+        case .pushPullLegs:
+            return daysPerWeek <= 2 ? [pushAndLegs, pullAndLegs] :
+                (daysPerWeek == 3 ? [push, pull, legs] : [push, pull, legs, push, pull])
+        case .muscleGroups:
+            if daysPerWeek <= 2 { return [upperA, lowerA] }
+            return [chest, back, legsOnly, shoulders, arms].prefix(daysPerWeek).map { $0 }
         }
     }
 
@@ -188,7 +231,7 @@ enum ProgramEngine {
     // MARK: - Session generation
 
     static func makeSession(position: ProgramPosition, program: ProgramState, context: ProgramContext, quick: Bool) -> PlannedSession {
-        let list = templates(daysPerWeek: context.daysPerWeek)
+        let list = templates(daysPerWeek: context.daysPerWeek, split: context.workoutSplit)
         let template = list[min(max(position.sessionInWeek, 0), list.count - 1)]
         let isDeload = position.week >= 4
         let lighten = program.lightenNext

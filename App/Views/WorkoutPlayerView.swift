@@ -29,6 +29,13 @@ struct WorkoutPlayerView: View {
 
     private var workingSets: [PlannedSet] { session.allExercises.flatMap { $0.sets } }
     private var completedCount: Int { workingSets.filter { entries[$0.id]?.done == true }.count }
+    private var coachMessage: String {
+        let progress = Double(completedCount) / Double(max(workingSets.count, 1))
+        if progress >= 1 { return "Outstanding work. You showed up and finished strong—take a moment to recover." }
+        if progress >= 0.7 { return "You’re in the home stretch. Keep each rep controlled; quality beats rushing." }
+        if progress >= 0.3 { return "Nice work. Stay steady, breathe, and focus on one good rep at a time." }
+        return "You’ve got this. Start at a pace you can control, and make every rep count."
+    }
 
     var body: some View {
         NavigationStack {
@@ -131,6 +138,10 @@ struct WorkoutPlayerView: View {
         Section {
             VStack(alignment: .leading, spacing: 6) {
                 Text(session.focus).font(.headline)
+                Label(coachMessage, systemImage: "sparkles")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(Theme.accent)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text(session.weekLabel).font(.subheadline).foregroundStyle(.secondary)
                 HStack(spacing: 8) {
                     TagChip(text: "~\(session.estimatedMinutes) min")
@@ -456,6 +467,13 @@ struct ExerciseInfoSheet: View {
                 Section("Today") {
                     Text(ProgramEngine.setSummary(exercise, units: units))
                 }
+                Section("Movement guide") {
+                    ExerciseMotionGuide(exercise: exercise)
+                        .frame(height: 150)
+                    Text("Follow the cues below and move at a controlled pace. This is an illustrative guide, not live form tracking.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
                 if !exercise.cues.isEmpty {
                     Section("Form cues") {
                         ForEach(exercise.cues, id: \.self) { cue in
@@ -478,5 +496,48 @@ struct ExerciseInfoSheet: View {
             }
         }
         .presentationDetents([.medium, .large])
+    }
+}
+
+
+private struct ExerciseMotionGuide: View {
+    let exercise: PlannedExercise
+
+    private var movement: (first: String, second: String) {
+        let id = exercise.exerciseId
+        if ["push_up", "incline_push_up", "ring_push_up", "feet_elevated_push_up", "bench_press", "floor_press", "pike_push_up"].contains(id) {
+            return ("Lower with control", "Press the floor or weight away")
+        }
+        if ["pull_up", "chin_up", "pull_up_negative", "ring_row", "barbell_row", "kb_row"].contains(id) {
+            return ("Reach long without swinging", "Pull elbows down and back")
+        }
+        if ["back_squat", "air_squat", "goblet_squat", "split_squat", "reverse_lunge", "reverse_lunge_bw"].contains(id) {
+            return ("Sit down under control", "Drive through your feet to stand")
+        }
+        if ["deadlift", "romanian_deadlift", "kb_swing"].contains(id) {
+            return ("Hinge at the hips", "Stand tall by driving your hips forward")
+        }
+        return ("Start in a stable position", "Move smoothly and return with control")
+    }
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 0.08, paused: false)) { timeline in
+            let phase = Int(timeline.date.timeIntervalSinceReferenceDate * 1.1) % 2
+            VStack(spacing: 12) {
+                Image(systemName: "figure.strengthtraining.traditional")
+                    .font(.system(size: 64, weight: .regular))
+                    .foregroundStyle(Theme.accent)
+                    .scaleEffect(phase == 0 ? 0.92 : 1.08)
+                    .offset(y: phase == 0 ? 5 : -5)
+                    .frame(maxWidth: .infinity)
+                Text(phase == 0 ? movement.first : movement.second)
+                    .font(.subheadline.weight(.semibold))
+                    .contentTransition(.opacity)
+                Text("Looping movement rhythm")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
     }
 }

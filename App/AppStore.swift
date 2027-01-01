@@ -174,7 +174,8 @@ final class AppStore: ObservableObject {
 
     var programContext: ProgramContext {
         ProgramContext(equipment: state.equipment, goal: state.profile.goal, units: state.units,
-                       sessionMinutes: state.schedule.sessionMinutes, daysPerWeek: daysPerWeek)
+                       sessionMinutes: state.schedule.sessionMinutes, daysPerWeek: daysPerWeek,
+                       workoutSplit: state.schedule.selectedSplit)
     }
 
     /// The upcoming session `offset` workouts from now (0 = the next one).
@@ -185,7 +186,7 @@ final class AppStore: ObservableObject {
         if state.trainingMode == .calisthenics {
             return CalisthenicsProgramEngine.makeSession(position: position, program: program,
                                                          equipment: state.equipment, minutes: quick ? 15 : state.schedule.sessionMinutes,
-                                                         quick: quick)
+                                                         quick: quick, split: state.schedule.selectedSplit, daysPerWeek: daysPerWeek)
         }
         return ProgramEngine.makeSession(position: position, program: program, context: programContext, quick: quick)
     }

@@ -271,6 +271,14 @@ struct ScheduleSection: View {
                     Text("\(minutes) min").tag(minutes)
                 }
             }
+            Picker("Workout split", selection: splitBinding) {
+                ForEach(WorkoutSplit.allCases) { split in
+                    Text(split.title).tag(split)
+                }
+            }
+            Text(schedule.selectedSplit.detail)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
         } header: {
             Text("Training days")
         } footer: {
@@ -292,6 +300,10 @@ struct ScheduleSection: View {
         } header: {
             Text("Reminders")
         }
+    }
+
+    private var splitBinding: Binding<WorkoutSplit> {
+        Binding(get: { schedule.selectedSplit }, set: { schedule.workoutSplit = $0 })
     }
 
     private func toggle(_ weekday: Int) {
