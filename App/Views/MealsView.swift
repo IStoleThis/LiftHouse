@@ -67,11 +67,7 @@ struct MealsView: View {
                 MealOptionsView(mealId: meal.id)
                     .environmentObject(store)
             }
-            .sheet(isPresented: $showingFilters) {
-            RecipeFilterView()
-                .environmentObject(store)
-        }
-        .sheet(item: $editing) { recipe in
+            .sheet(item: $editing) { recipe in
                 RecipeEditorView(recipe: recipe)
                     .environmentObject(store)
             }
@@ -441,6 +437,10 @@ struct RecipeBrowser: View {
                     Label("Sort & Filter", systemImage: "slider.horizontal.3")
                 }
             }
+        }
+        .sheet(isPresented: $showingFilters) {
+            RecipeFilterView()
+                .environmentObject(store)
         }
         .sheet(item: $editing) { recipe in
             RecipeEditorView(recipe: recipe)
