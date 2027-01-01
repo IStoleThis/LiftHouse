@@ -250,3 +250,29 @@ final class PantryItemForecastTests: XCTestCase {
         XCTAssertNil(item.packageSize)
     }
 }
+
+
+final class RecipeDietaryFilterTests: XCTestCase {
+    private func recipe(_ name: String, ingredient: String) -> Recipe {
+        Recipe(id: name.lowercased(), name: name, slots: [.dinner], goals: [], tags: [],
+               minutes: 10, items: [RecipeItem(id: ingredient, qty: 1)], steps: [])
+    }
+
+    func testVegetarianAndVeganFiltersExcludeAnimalIngredients() {
+        let chicken = recipe("Chicken bowl", ingredient: "chicken_breast")
+        let egg = recipe("Egg toast", ingredient: "egg")
+        let beans = recipe("Bean bowl", ingredient: "black_beans")
+
+        XCTAssertFalse(RecipeDietaryFilter.allows(chicken, in: Fixture.db, preference: .vegetarian, excluding: []))
+        XCTAssertFalse(RecipeDietaryFilter.allows(chicken, in: Fixture.db, preference: .vegan, excluding: []))
+        XCTAssertTrue(RecipeDietaryFilter.allows(egg, in: Fixture.db, preference: .vegetarian, excluding: []))
+        XCTAssertFalse(RecipeDietaryFilter.allows(egg, in: Fixture.db, preference: .vegan, excluding: []))
+        XCTAssertTrue(RecipeDietaryFilter.allows(beans, in: Fixture.db, preference: .vegan, excluding: []))
+    }
+
+    func testExcludedIngredientHidesRecipeRegardlessOfDietPreference() {
+        let recipe = recipe("Bean bowl", ingredient: "black_beans")
+        XCTAssertFalse(RecipeDietaryFilter.allows(recipe, in: Fixture.db, preference: .anything,
+                                                   excluding: ["black_beans"]))
+    }
+}
