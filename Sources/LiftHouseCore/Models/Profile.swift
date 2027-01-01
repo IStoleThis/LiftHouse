@@ -242,10 +242,38 @@ struct Equipment: Codable, Equatable {
     var dumbbellKg = 6.80389
 }
 
+enum WorkoutSplit: String, Codable, CaseIterable, Identifiable {
+    case fullBody
+    case upperLower
+    case pushPullLegs
+    case muscleGroups
+
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .fullBody: return "Full body"
+        case .upperLower: return "Upper / Lower"
+        case .pushPullLegs: return "Push / Pull / Legs"
+        case .muscleGroups: return "Muscle groups"
+        }
+    }
+    var detail: String {
+        switch self {
+        case .fullBody: return "Train your whole body each workout."
+        case .upperLower: return "Alternate upper-body and lower-body days."
+        case .pushPullLegs: return "Push muscles, pull muscles, then legs."
+        case .muscleGroups: return "Give chest, back, legs, shoulders and arms their own focus."
+        }
+    }
+}
+
 struct TrainingSchedule: Codable, Equatable {
     /// Calendar weekdays: 1 = Sunday ... 7 = Saturday.
     var workoutWeekdays: Set<Int> = [2, 4, 6]
     var sessionMinutes: Int = 30
+    /// Optional for backward compatibility with existing saved schedules.
+    var workoutSplit: WorkoutSplit? = nil
+    var selectedSplit: WorkoutSplit { workoutSplit ?? .fullBody }
     var remindersOn = true
     var reminderHour = 17
     var reminderMinute = 30
