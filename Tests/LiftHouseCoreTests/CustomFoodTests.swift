@@ -224,3 +224,29 @@ final class CustomRecipeTests: XCTestCase {
         XCTAssertEqual(recipe.enteredNutrition.kcal, 0)
     }
 }
+
+
+final class PantryItemForecastTests: XCTestCase {
+    func testPantryRunoutForecastUsesWeeklyConsumption() {
+        let item = PantryItem(name: "Rice", quantity: 2, unit: "lb", expiresOn: nil,
+                              weeklyUsage: 1, packageSize: 5)
+        XCTAssertEqual(item.estimatedDaysRemaining ?? -1, 14, accuracy: 0.001)
+        XCTAssertFalse(item.needsRestock)
+    }
+
+    func testPantryItemIsRestockCandidateAtSevenDaysOrLess() {
+        let item = PantryItem(name: "Milk", quantity: 0.5, unit: "gallon", expiresOn: nil,
+                              weeklyUsage: 1)
+        XCTAssertEqual(item.estimatedDaysRemaining ?? -1, 3.5, accuracy: 0.001)
+        XCTAssertTrue(item.needsRestock)
+    }
+
+    func testOldPantryRecordsDecodeWithoutNewBarcodeFields() throws {
+        let data = Data(#"{"name":"Oats","quantity":2,"unit":"cups","location":"pantry"}"#.utf8)
+        let item = try JSONDecoder().decode(PantryItem.self, from: data)
+        XCTAssertEqual(item.name, "Oats")
+        XCTAssertNil(item.barcode)
+        XCTAssertNil(item.weeklyUsage)
+        XCTAssertNil(item.packageSize)
+    }
+}
