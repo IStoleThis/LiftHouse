@@ -380,25 +380,9 @@ struct RecipeBrowser: View {
     }
 
     private func passesDietaryFilters(_ recipe: Recipe) -> Bool {
-        let excluded = store.state.excludedIngredientIds
-        for item in recipe.items {
-            guard let ingredient = store.foods.ingredient(item.id) else { continue }
-            if excluded.contains(ingredient.id) { return false }
-            let name = ingredient.name.lowercased()
-            let meatWords = ["beef", "pork", "chicken", "turkey", "bacon", "ham", "sausage", "fish", "salmon", "tuna", "shrimp", "crab", "anchovy", "gelatin"]
-            let dairyAndEggWords = ["milk", "cheese", "yogurt", "butter", "cream", "whey", "casein", "egg", "honey", "gelatin"]
-            let containsMeat = ingredient.aisle == .meat || meatWords.contains { name.contains($0) }
-            let containsAnimalProduct = containsMeat || ingredient.aisle == .dairy ||
-                dairyAndEggWords.contains { name.contains($0) }
-            switch store.state.dietaryPreference {
-            case .anything: break
-            case .vegetarian:
-                if containsMeat { return false }
-            case .vegan:
-                if containsAnimalProduct { return false }
-            }
-        }
-        return true
+        RecipeDietaryFilter.allows(recipe, in: store.foods,
+                                   preference: store.state.dietaryPreference,
+                                   excluding: store.state.excludedIngredientIds)
     }
 
     var body: some View {
