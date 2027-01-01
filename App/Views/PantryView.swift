@@ -2,6 +2,8 @@ import SwiftUI
 import UIKit
 import Vision
 import VisionKit
+import AVFoundation
+import Foundation
 
 struct PantryView: View {
     @EnvironmentObject private var store: AppStore
@@ -28,11 +30,7 @@ struct PantryView: View {
         List {
             Section {
                 Button {
-                    if DataScannerViewController.isSupported && DataScannerViewController.isAvailable {
-                        showingBarcodeScanner = true
-                    } else {
-                        scannerUnavailable = true
-                    }
+                    requestBarcodeScanner()
                 } label: {
                     Label("Scan product barcode", systemImage: "barcode.viewfinder")
                 }
@@ -269,6 +267,30 @@ struct PantryView: View {
     }
 
 
+
+    private func requestBarcodeScanner() {
+        guard DataScannerViewController.isSupported else {
+            scannerUnavailable = true
+            return
+        }
+        switch AVCaptureDevice.authorizationStatus(for: .video) {
+        case .authorized:
+            showingBarcodeScanner = DataScannerViewController.isAvailable
+            if !showingBarcodeScanner { scannerUnavailable = true }
+        case .notDetermined:
+            AVCaptureDevice.requestAccess(for: .video) { granted in
+                DispatchQueue.main.async {
+                    if granted && DataScannerViewController.isAvailable {
+                        showingBarcodeScanner = true
+                    } else {
+                        scannerUnavailable = true
+                    }
+                }
+            }
+        default:
+            scannerUnavailable = true
+        }
+    }
 
     private func lookupBarcode(_ code: String) async {
         barcode = code
