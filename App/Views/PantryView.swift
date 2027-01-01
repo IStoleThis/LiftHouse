@@ -82,7 +82,7 @@ struct PantryView: View {
                         } label: {
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(recipe.name).font(.headline)
-                                Text("\\(Int(store.pantryCoverage(for: recipe) * 100))% of ingredients on hand · \\(recipe.minutes) min")
+                                Text("\(Int(store.pantryCoverage(for: recipe) * 100))% of ingredients on hand · \(recipe.minutes) min")
                                     .font(.caption).foregroundStyle(.secondary)
                                 if store.pantryExpiringMatches(for: recipe) > 0 {
                                     Label("Uses food expiring soon", systemImage: "clock")
