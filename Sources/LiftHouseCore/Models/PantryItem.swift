@@ -1,5 +1,20 @@
 import Foundation
 
+enum DietaryPreference: String, Codable, CaseIterable, Identifiable {
+    case anything
+    case vegetarian
+    case vegan
+
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .anything: return "No diet preference"
+        case .vegetarian: return "Vegetarian"
+        case .vegan: return "Vegan"
+        }
+    }
+}
+
 enum PantryLocation: String, Codable, CaseIterable, Identifiable {
     case pantry
     case refrigerator
