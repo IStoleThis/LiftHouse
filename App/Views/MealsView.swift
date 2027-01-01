@@ -336,7 +336,8 @@ struct RecipeBrowser: View {
         var symbol: String {
             switch self {
             case .recommended: return "sparkles"
-            case .calories: return "flame"\n            case .caloriesHigh: return "flame.fill"
+            case .calories: return "flame"
+            case .caloriesHigh: return "flame.fill"
             case .protein: return "dumbbell"
             case .price: return "dollarsign"
             case .cookTime: return "clock"
