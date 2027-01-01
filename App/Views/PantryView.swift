@@ -183,7 +183,7 @@ struct PantryView: View {
                                 if let days = item.estimatedDaysRemaining {
                                     Label("About \(Int(ceil(days))) days left at your current use", systemImage: "chart.line.downtrend.xyaxis")
                                         .font(.caption)
-                                        .foregroundStyle(item.needsRestock ? .orange : .secondary)
+                                        .foregroundStyle(item.needsRestock ? Color.orange : Color.secondary)
                                 }
                                 if let date = item.expiresOn {
                                     Text(item.isExpired ? "Expired · \(date.formatted(date: .abbreviated, time: .omitted))" :
