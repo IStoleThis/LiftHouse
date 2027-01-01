@@ -35,6 +35,26 @@ struct GroceriesView: View {
                         Text("Assumed to be in your kitchen. Tap one you're out of to add it to the list and the total.")
                     }
                 }
+                if !store.pantryRestockCandidates.isEmpty {
+                    Section {
+                        ForEach(store.pantryRestockCandidates) { item in
+                            HStack(spacing: 10) {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(item.name).font(.headline)
+                                    Text("\(Units.formatNumber(item.quantity, maxFractionDigits: 2)) \(item.unit) left · about \(Int(ceil(item.estimatedDaysRemaining ?? 0))) days remaining")
+                                        .font(.caption).foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                Button("Restocked") { store.markPantryRestocked(item.id) }
+                                    .buttonStyle(.bordered)
+                            }
+                        }
+                    } header: {
+                        Label("Pantry restock", systemImage: "shippingbox")
+                    } footer: {
+                        Text("Items appear here automatically when your estimated supply drops to seven days or less.")
+                    }
+                }
                 Section {
                     Text(store.foods.pricesNote)
                         .font(.footnote)
