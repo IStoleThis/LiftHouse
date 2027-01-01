@@ -46,6 +46,12 @@ struct PantryView: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
+                HStack {
+                    TextField("Enter barcode manually", text: $barcode)
+                        .keyboardType(.numberPad)
+                    Button("Look up") { Task { await lookupBarcode(barcode) } }
+                        .disabled(barcode.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || lookingUpBarcode)
+                }
                 if lookingUpBarcode {
                     ProgressView("Looking up product…")
                 }
