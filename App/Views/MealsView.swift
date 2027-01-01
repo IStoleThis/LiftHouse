@@ -326,7 +326,8 @@ struct RecipeBrowser: View {
         var title: String {
             switch self {
             case .recommended: return "Recommended"
-            case .calories: return "Lowest calories"\n            case .caloriesHigh: return "Highest calories"
+            case .calories: return "Lowest calories"
+            case .caloriesHigh: return "Highest calories"
             case .protein: return "Highest protein"
             case .price: return "Lowest price"
             case .cookTime: return "Fastest to cook"
