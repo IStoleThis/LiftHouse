@@ -138,6 +138,10 @@ struct WorkoutPlayerView: View {
         Section {
             VStack(alignment: .leading, spacing: 6) {
                 Text(session.focus).font(.headline)
+                Label(coachMessage, systemImage: "sparkles")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(Theme.accent)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text(session.weekLabel).font(.subheadline).foregroundStyle(.secondary)
                 HStack(spacing: 8) {
                     TagChip(text: "~\(session.estimatedMinutes) min")
