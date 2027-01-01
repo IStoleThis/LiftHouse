@@ -4,6 +4,18 @@ struct GroceriesView: View {
     @EnvironmentObject private var store: AppStore
     @State private var confirmReset = false
 
+
+    private func shareText(for list: ShoppingList) -> String {
+        let base = list.plainText(system: store.units, have: store.state.shoppingHave,
+                                  neededStaples: store.state.stapleNeeds)
+        let restock = store.pantryRestockCandidates
+        guard !restock.isEmpty else { return base }
+        let lines = restock.map { item in
+            "- \(item.name): \(Units.formatNumber(item.quantity, maxFractionDigits: 2)) \(item.unit) left"
+        }
+        return base + "\n\nPANTRY RESTOCK\n" + lines.joined(separator: "\n")
+    }
+
     var body: some View {
         let list = store.shoppingList
         NavigationStack {
@@ -52,7 +64,7 @@ struct GroceriesView: View {
                     } header: {
                         Label("Pantry restock", systemImage: "shippingbox")
                     } footer: {
-                        Text("Items appear here automatically when your estimated supply drops to seven days or less.")
+                        Text("Items appear here automatically when your estimated supply drops to seven days or less. Mark one restocked after buying it; scan again to update a new expiration date.")
                     }
                 }
                 Section {
@@ -65,8 +77,7 @@ struct GroceriesView: View {
             .navigationTitle("Groceries")
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
-                    ShareLink(item: list.plainText(system: store.units, have: store.state.shoppingHave,
-                                                   neededStaples: store.state.stapleNeeds)) {
+                    ShareLink(item: shareText(for: list)) {
                         Image(systemName: "square.and.arrow.up")
                     }
                 }
