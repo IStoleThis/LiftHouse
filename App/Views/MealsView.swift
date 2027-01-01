@@ -321,12 +321,12 @@ struct RecipeBrowser: View {
     @State private var sortOption: RecipeSortOption = .recommended
 
     private enum RecipeSortOption: String, CaseIterable, Identifiable {
-        case recommended, calories, protein, price, cookTime
+        case recommended, calories, caloriesHigh, protein, price, cookTime
         var id: String { rawValue }
         var title: String {
             switch self {
             case .recommended: return "Recommended"
-            case .calories: return "Lowest calories"
+            case .calories: return "Lowest calories"\n            case .caloriesHigh: return "Highest calories"
             case .protein: return "Highest protein"
             case .price: return "Lowest price"
             case .cookTime: return "Fastest to cook"
@@ -335,7 +335,7 @@ struct RecipeBrowser: View {
         var symbol: String {
             switch self {
             case .recommended: return "sparkles"
-            case .calories: return "flame"
+            case .calories: return "flame"\n            case .caloriesHigh: return "flame.fill"
             case .protein: return "dumbbell"
             case .price: return "dollarsign"
             case .cookTime: return "clock"
