@@ -13,6 +13,32 @@ final class ProgramEngineTests: XCTestCase {
         XCTAssertEqual(ProgramEngine.templates(daysPerWeek: 5).count, 5)
     }
 
+
+    func testPushPullLegsStrengthTemplatesRotateThreeMuscleGroups() {
+        let templates = ProgramEngine.templates(daysPerWeek: 3, split: .pushPullLegs)
+        XCTAssertEqual(templates.map(\.name), ["Push", "Pull", "Legs"])
+        XCTAssertTrue(templates[0].focus.contains("Chest"))
+        XCTAssertTrue(templates[1].focus.contains("Back"))
+        XCTAssertTrue(templates[2].focus.contains("Legs"))
+    }
+
+    func testTwoDayPushPullLegsStrengthPlanIncludesLegsOnBothDays() {
+        let templates = ProgramEngine.templates(daysPerWeek: 2, split: .pushPullLegs)
+        XCTAssertEqual(templates.map(\.name), ["Push + Legs", "Pull + Legs"])
+        for template in templates {
+            XCTAssertTrue(template.blocks.contains { block in
+                if case .main(.squat, _) = block { return true }
+                if case .main(.deadlift, _) = block { return true }
+                return false
+            })
+        }
+    }
+
+    func testMuscleGroupSplitCreatesFiveDistinctTrainingDays() {
+        let templates = ProgramEngine.templates(daysPerWeek: 5, split: .muscleGroups)
+        XCTAssertEqual(templates.map(\.name), ["Chest", "Back", "Legs", "Shoulders", "Arms & core"])
+    }
+
     func testTrainingMaxIsNinetyPercent() {
         let program = Fixture.program()
         XCTAssertEqual(Units.displayWeight(program.trainingMax(.squat), .imperial), 180, accuracy: 0.01)
