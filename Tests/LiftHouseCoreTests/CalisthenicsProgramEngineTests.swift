@@ -61,4 +61,51 @@ final class CalisthenicsProgramEngineTests: XCTestCase {
         XCTAssertEqual(program.sessionInWeek, 1)
         XCTAssertGreaterThan(program.working(.pushUps), 0)
     }
+
+    func testPushPullLegsSplitCreatesThreeFocusedDays() {
+        let program = ProgramEngine.startProgram(strength: StrengthProfile(), bodyWeightKg: 75, equipment: Equipment())
+        let expected = ["Push Day", "Pull Day", "Leg Day"]
+        for day in 0..<3 {
+            var state = program
+            state.sessionInWeek = day
+            let session = CalisthenicsProgramEngine.makeSession(
+                position: ProgramEngine.position(of: state), program: state, equipment: Equipment(),
+                minutes: 45, quick: false, split: .pushPullLegs, daysPerWeek: 3
+            )
+            XCTAssertEqual(session.name, expected[day])
+            XCTAssertFalse(session.allExercises.isEmpty)
+        }
+    }
+
+    func testTwoDayPushPullLegsStillIncludesLowerBodyWork() {
+        let program = ProgramEngine.startProgram(strength: StrengthProfile(), bodyWeightKg: 75, equipment: Equipment())
+        for day in 0..<2 {
+            var state = program
+            state.sessionInWeek = day
+            let session = CalisthenicsProgramEngine.makeSession(
+                position: ProgramEngine.position(of: state), program: state, equipment: Equipment(),
+                minutes: 45, quick: false, split: .pushPullLegs, daysPerWeek: 2
+            )
+            XCTAssertTrue(session.allExercises.contains { ["air_squat", "reverse_lunge_bw", "split_squat", "single_leg_glute_bridge"].contains($0.exerciseId) })
+        }
+    }
+
+    func testUpperLowerSplitSeparatesUpperAndLowerExercises() {
+        let program = ProgramEngine.startProgram(strength: StrengthProfile(), bodyWeightKg: 75, equipment: Equipment())
+        var upperState = program
+        upperState.sessionInWeek = 0
+        let upper = CalisthenicsProgramEngine.makeSession(
+            position: ProgramEngine.position(of: upperState), program: upperState, equipment: Equipment(),
+            minutes: 45, quick: false, split: .upperLower, daysPerWeek: 2
+        )
+        var lowerState = program
+        lowerState.sessionInWeek = 1
+        let lower = CalisthenicsProgramEngine.makeSession(
+            position: ProgramEngine.position(of: lowerState), program: lowerState, equipment: Equipment(),
+            minutes: 45, quick: false, split: .upperLower, daysPerWeek: 2
+        )
+        XCTAssertTrue(upper.allExercises.contains { ["push_up", "incline_push_up", "pike_push_up", "ring_row", "pull_up_negative"].contains($0.exerciseId) })
+        XCTAssertTrue(lower.allExercises.contains { ["air_squat", "reverse_lunge_bw", "split_squat", "single_leg_glute_bridge"].contains($0.exerciseId) })
+    }
+
 }
