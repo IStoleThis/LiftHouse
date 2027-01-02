@@ -199,7 +199,7 @@ private struct StapleRow: View {
         HStack(spacing: 12) {
             Button {
                 if needed {
-                    store.toggleChecked(item.id)
+                    store.markPurchased(item.id)
                 } else {
                     store.toggleStapleNeed(item.id)
                 }
