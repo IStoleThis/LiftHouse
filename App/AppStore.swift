@@ -434,7 +434,7 @@ final class AppStore: ObservableObject {
         inputs.weekStart = weekStart
         inputs.seed = seed
         let current = state.mealPlan.flatMap { calendar.isDate($0.weekStart, inSameDayAs: weekStart) ? $0 : nil }
-        if current == nil { state.cookedMealIDs = [] }
+        if current == nil { state.cookedMealIDs = []; state.purchasedGroceryIDs = [] }
         state.mealPlan = MealPlanner.makePlan(db: foods, inputs: inputs, keepingPicksFrom: keepingPicks ? current : nil,
                                                excludingRecipeIDs: state.archivedRecipeIDs, feedback: state.recipeFeedback)
         state.shoppingChecked = []
@@ -504,7 +504,7 @@ final class AppStore: ObservableObject {
     }
 
     func markPurchased(_ id: String) {
-        guard !state.shoppingChecked.contains(id),
+        guard !state.shoppingChecked.contains(id), !state.purchasedGroceryIDs.contains(id),
               let item = shoppingList.items.first(where: { $0.id == id }) else { return }
         if item.isStaple && !state.stapleNeeds.contains(id) { return }
         if !item.isStaple && state.shoppingHave.contains(id) { return }
@@ -516,6 +516,7 @@ final class AppStore: ObservableObject {
                 quantity: item.buyAmount, unit: unit, expiresOn: nil))
         }
         state.shoppingChecked.insert(id)
+        state.purchasedGroceryIDs.insert(id)
     }
 
     func markAllPurchased() {
