@@ -281,7 +281,7 @@ private enum ShareACartClient {
         request.timeoutInterval = 30
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("application/json, text/event-stream", forHTTPHeaderField: "Accept")
-        request.setValue("Bearer \\(apiKey)", forHTTPHeaderField: "Authorization")
+        request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
         request.setValue(protocolVersion, forHTTPHeaderField: "MCP-Protocol-Version")
         if let id = session.id { request.setValue(id, forHTTPHeaderField: "Mcp-Session-Id") }
         let notification: [String: Any] = ["jsonrpc": "2.0", "method": "notifications/initialized"]
