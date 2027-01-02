@@ -523,7 +523,7 @@ final class AppStore: ObservableObject {
     /// Adds a recipe to a specific day and meal slot, replacing that slot's current meal.
     func addRecipeToWeek(_ recipeId: String, day: Int, slot: MealSlot) {
         guard (0..<7).contains(day), let recipe = foods.recipe(recipeId), var plan = state.mealPlan else { return }
-        let id = "d\\(day)-\\(slot.rawValue)"
+        let id = "d\(day)-\(slot.rawValue)"
         if plan.meal(id: id) != nil {
             state.mealPlan = MealPlanner.replace(mealId: id, with: recipeId, in: plan, db: foods, inputs: mealPlanInputs)
             return
@@ -802,14 +802,14 @@ final class AppStore: ObservableObject {
                     if cookTime > now {
                         let parts = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: cookTime)
                         reminders.append(.init(id: NotificationScheduler.prefix + "cook." + meal.id, components: parts,
-                            title: "Time to start cooking 🍳", body: "Start \\(recipe.name) now for your \\(meal.slot.title.lowercased()) at \\(eatingTime.formatted(date: .omitted, time: .shortened))."))
+                            title: "Time to start cooking 🍳", body: "Start \(recipe.name) now for your \(meal.slot.title.lowercased()) at \(eatingTime.formatted(date: .omitted, time: .shortened))."))
                     }
                 }
                 let feedbackTime = calendar.date(byAdding: .minute, value: 30, to: eatingTime) ?? eatingTime
                 if feedbackTime > now {
                     let parts = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: feedbackTime)
                     reminders.append(.init(id: NotificationScheduler.prefix + "feedback." + meal.id, components: parts,
-                        title: "How was your meal?", body: "Open LiftHouse to mark \\(recipe.name) cooked and rate it."))
+                        title: "How was your meal?", body: "Open LiftHouse to mark \(recipe.name) cooked and rate it."))
                 }
             }
         }
