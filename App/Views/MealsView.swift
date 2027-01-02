@@ -6,6 +6,7 @@ struct MealsView: View {
     @State private var confirmNewPlan = false
     @State private var switching: PlannedMeal?
     @State private var editing: CustomRecipe?
+    @State private var showingMealTimes = false
 
     var body: some View {
         NavigationStack {
@@ -45,6 +46,9 @@ struct MealsView: View {
             .background(Color(.systemGroupedBackground))
             .navigationTitle("Meals")
             .toolbar {
+                ToolbarItem(placement: .secondaryAction) {
+                    Button { showingMealTimes = true } label: { Label("Eating times", systemImage: "clock") }
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Button {
                         confirmNewPlan = true
@@ -70,6 +74,9 @@ struct MealsView: View {
             .sheet(item: $editing) { recipe in
                 RecipeEditorView(recipe: recipe)
                     .environmentObject(store)
+            }
+            .sheet(isPresented: $showingMealTimes) {
+                MealTimingSettings().environmentObject(store)
             }
             .onAppear {
                 store.ensureMealPlan()
@@ -151,6 +158,32 @@ struct MealsView: View {
                     .foregroundStyle(.secondary)
             }
         }
+    }
+}
+
+struct MealTimingSettings: View {
+    @EnvironmentObject private var store: AppStore
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    ForEach(MealSlot.allCases) { slot in
+                        DatePicker(slot.title, selection: Binding(
+                            get: { store.mealTime(for: slot) },
+                            set: { store.setMealTime($0, for: slot) }
+                        ), displayedComponents: .hourAndMinute)
+                    }
+                } footer: {
+                    Text("LiftHouse reminds you to start cooking based on each recipe's total time, then prompts you to log the meal after your eating time.")
+                }
+            }
+            .navigationTitle("Expected eating times")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+        }
+        .presentationDetents([.medium, .large])
     }
 }
 
@@ -241,6 +274,7 @@ private struct DayPicker: View {
 /// Tap the meal for its recipe, or the round button to switch it.
 struct MealCard: View {
     @EnvironmentObject private var store: AppStore
+    @State private var showingFeedback = false
     let meal: PlannedMeal
     let onSwitch: () -> Void
 
@@ -258,6 +292,16 @@ struct MealCard: View {
         .padding(.leading, 14)
         .padding(.trailing, 8)
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(alignment: .bottomTrailing) {
+            if store.isMealCooked(meal.id) {
+                Label("Cooked", systemImage: "checkmark.circle.fill").font(.caption).foregroundStyle(.green).padding(8)
+            } else {
+                Button("Mark cooked") { showingFeedback = true }.font(.caption.weight(.semibold)).padding(8)
+            }
+        }
+        .sheet(isPresented: $showingFeedback) {
+            MealFeedbackPrompt(meal: meal).environmentObject(store)
+        }
     }
 
     private var details: some View {
@@ -310,6 +354,33 @@ struct MealCard: View {
             total += lunch.totalServings
         }
         return total
+    }
+}
+
+private struct MealFeedbackPrompt: View {
+    @EnvironmentObject private var store: AppStore
+    @Environment(\.dismiss) private var dismiss
+    let meal: PlannedMeal
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 18) {
+                Text("Did you cook this meal?").font(.title2.weight(.semibold))
+                Text(store.foods.recipe(meal.recipeId)?.name ?? "Your meal").font(.headline)
+                Text("Marking it cooked updates your pantry using the recipe quantities.").font(.footnote).foregroundStyle(.secondary)
+                Button { store.markMealCooked(meal, liked: true); dismiss() } label: {
+                    Label("Yes — I liked it", systemImage: "heart.fill").frame(maxWidth: .infinity)
+                }.buttonStyle(.borderedProminent)
+                Button { store.markMealCooked(meal, liked: false); dismiss() } label: {
+                    Label("Yes — didn't like it", systemImage: "archivebox").frame(maxWidth: .infinity)
+                }.buttonStyle(.bordered)
+                Button("Not cooked yet") { dismiss() }.foregroundStyle(.secondary)
+            }
+            .padding()
+            .navigationTitle("Meal feedback")
+            .navigationBarTitleDisplayMode(.inline)
+        }
+        .presentationDetents([.medium])
     }
 }
 

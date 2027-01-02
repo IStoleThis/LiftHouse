@@ -22,6 +22,15 @@ struct GroceriesView: View {
             List {
                 Section {
                     BudgetSummary(list: list)
+                    Button {
+                        store.markAllPurchased()
+                        Haptics.tap()
+                    } label: {
+                        Label("Mark remaining items purchased & add to pantry", systemImage: "basket.fill")
+                            .frame(maxWidth: .infinity, alignment: .center)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(store.remainingGroceryCount == 0)
                 }
                 ForEach(Aisle.allCases.filter { $0 != .staples }) { aisle in
                     let items = list.items(in: aisle)
@@ -148,7 +157,7 @@ private struct GroceryRow: View {
         let have = store.state.shoppingHave.contains(item.id)
         HStack(spacing: 12) {
             Button {
-                store.toggleChecked(item.id)
+                store.markPurchased(item.id)
                 Haptics.tap()
             } label: {
                 Image(systemName: checked ? "checkmark.circle.fill" : "circle")
@@ -190,7 +199,7 @@ private struct StapleRow: View {
         HStack(spacing: 12) {
             Button {
                 if needed {
-                    store.toggleChecked(item.id)
+                    store.markPurchased(item.id)
                 } else {
                     store.toggleStapleNeed(item.id)
                 }

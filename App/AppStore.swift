@@ -434,7 +434,9 @@ final class AppStore: ObservableObject {
         inputs.weekStart = weekStart
         inputs.seed = seed
         let current = state.mealPlan.flatMap { calendar.isDate($0.weekStart, inSameDayAs: weekStart) ? $0 : nil }
-        state.mealPlan = MealPlanner.makePlan(db: foods, inputs: inputs, keepingPicksFrom: keepingPicks ? current : nil)
+        if current == nil { state.cookedMealIDs = []; state.purchasedGroceryIDs = [] }
+        state.mealPlan = MealPlanner.makePlan(db: foods, inputs: inputs, keepingPicksFrom: keepingPicks ? current : nil,
+                                               excludingRecipeIDs: state.archivedRecipeIDs, feedback: state.recipeFeedback)
         state.shoppingChecked = []
         state.shoppingHave = []
     }
@@ -463,12 +465,69 @@ final class AppStore: ObservableObject {
     func replaceMeal(_ mealId: String, with recipeId: String) {
         guard let plan = state.mealPlan else { return }
         state.mealPlan = MealPlanner.replace(mealId: mealId, with: recipeId, in: plan, db: foods, inputs: mealPlanInputs)
+        rescheduleNotifications()
+    }
+
+    func mealTime(for slot: MealSlot) -> Date {
+        let minutes = state.mealTimes[slot.rawValue] ?? 1080
+        return Calendar.current.date(from: DateComponents(hour: minutes / 60, minute: minutes % 60)) ?? Date()
+    }
+
+    func setMealTime(_ date: Date, for slot: MealSlot) {
+        let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
+        state.mealTimes[slot.rawValue] = (parts.hour ?? 18) * 60 + (parts.minute ?? 0)
+        NotificationScheduler.requestAuthorization { [weak self] _ in self?.rescheduleNotifications() }
+    }
+
+    func isMealCooked(_ mealID: String) -> Bool { state.cookedMealIDs.contains(mealID) }
+
+    func markMealCooked(_ meal: PlannedMeal, liked: Bool) {
+        guard !state.cookedMealIDs.contains(meal.id), let recipe = foods.recipe(meal.recipeId) else { return }
+        state.cookedMealIDs.insert(meal.id)
+        if liked {
+            state.recipeFeedback[recipe.id, default: 0] = min(10, state.recipeFeedback[recipe.id, default: 0] + 1)
+            state.archivedRecipeIDs.remove(recipe.id)
+        } else {
+            state.archivedRecipeIDs.insert(recipe.id)
+            state.recipeFeedback[recipe.id] = -10
+        }
+        if !meal.isLeftovers {
+            for line in recipe.items {
+                let leftoverServings = state.mealPlan?.leftoverLunch(after: meal)?.totalServings ?? 0
+                let amount = line.qty * (meal.totalServings + leftoverServings)
+                guard let index = state.pantryItems.firstIndex(where: { $0.ingredientId == line.id }) else { continue }
+                state.pantryItems[index].quantity = max(0, state.pantryItems[index].quantity - amount)
+            }
+            state.pantryItems.removeAll { $0.ingredientId != nil && $0.quantity <= 0.0001 }
+        }
+        rescheduleNotifications()
+    }
+
+    func markPurchased(_ id: String) {
+        guard !state.shoppingChecked.contains(id), !state.purchasedGroceryIDs.contains(id),
+              let item = shoppingList.items.first(where: { $0.id == id }) else { return }
+        if item.isStaple && !state.stapleNeeds.contains(id) { return }
+        if !item.isStaple && state.shoppingHave.contains(id) { return }
+        let unit = item.ingredient.unit.rawValue
+        if let index = state.pantryItems.firstIndex(where: { $0.ingredientId == id }) {
+            state.pantryItems[index].quantity += item.buyAmount
+        } else {
+            state.pantryItems.append(PantryItem(ingredientId: id, name: item.ingredient.name,
+                quantity: item.buyAmount, unit: unit, expiresOn: nil))
+        }
+        state.shoppingChecked.insert(id)
+        state.purchasedGroceryIDs.insert(id)
+    }
+
+    func markAllPurchased() {
+        let ids = shoppingList.items.map(\.id)
+        for id in ids { markPurchased(id) }
     }
 
     /// Adds a recipe to a specific day and meal slot, replacing that slot's current meal.
     func addRecipeToWeek(_ recipeId: String, day: Int, slot: MealSlot) {
         guard (0..<7).contains(day), let recipe = foods.recipe(recipeId), var plan = state.mealPlan else { return }
-        let id = "d\\(day)-\\(slot.rawValue)"
+        let id = "d\(day)-\(slot.rawValue)"
         if plan.meal(id: id) != nil {
             state.mealPlan = MealPlanner.replace(mealId: id, with: recipeId, in: plan, db: foods, inputs: mealPlanInputs)
             return
@@ -732,6 +791,29 @@ final class AppStore: ObservableObject {
                     reminders.append(.init(
                         id: id, components: components, title: "Recovery day 🌿",
                         body: "A 10-minute walk and 5 minutes of stretching keeps you fresh for the next workout."))
+                }
+            }
+        }
+
+        if let plan = state.mealPlan {
+            for meal in plan.meals where !state.cookedMealIDs.contains(meal.id) {
+                let minuteOfDay = state.mealTimes[meal.slot.rawValue] ?? 1080
+                guard let recipe = foods.recipe(meal.recipeId) else { continue }
+                let mealDate = calendar.date(byAdding: .day, value: meal.day, to: plan.weekStart) ?? plan.weekStart
+                let eatingTime = calendar.date(bySettingHour: minuteOfDay / 60, minute: minuteOfDay % 60, second: 0, of: mealDate) ?? mealDate
+                if !meal.isLeftovers {
+                    let cookTime = calendar.date(byAdding: .minute, value: -max(0, recipe.minutes), to: eatingTime) ?? eatingTime
+                    if cookTime > now {
+                        let parts = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: cookTime)
+                        reminders.append(.init(id: NotificationScheduler.prefix + "cook." + meal.id, components: parts,
+                            title: "Time to start cooking 🍳", body: "Start \(recipe.name) now for your \(meal.slot.title.lowercased()) at \(eatingTime.formatted(date: .omitted, time: .shortened))."))
+                    }
+                }
+                let feedbackTime = calendar.date(byAdding: .minute, value: 30, to: eatingTime) ?? eatingTime
+                if feedbackTime > now {
+                    let parts = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: feedbackTime)
+                    reminders.append(.init(id: NotificationScheduler.prefix + "feedback." + meal.id, components: parts,
+                        title: "How was your meal?", body: "Open LiftHouse to mark \(recipe.name) cooked and rate it."))
                 }
             }
         }

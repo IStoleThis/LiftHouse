@@ -99,7 +99,8 @@ enum MealPlanner {
     // MARK: - Building
 
     /// Builds a week of meals. Meals you picked in `current` stay where they are and the rest is planned around them.
-    static func makePlan(db: FoodDatabase, inputs: MealPlanInputs, keepingPicksFrom current: MealPlan? = nil) -> MealPlan {
+    static func makePlan(db: FoodDatabase, inputs: MealPlanInputs, keepingPicksFrom current: MealPlan? = nil,
+                         excludingRecipeIDs: Set<String> = [], feedback: [String: Int] = [:]) -> MealPlan {
         var rng = SeededGenerator(seed: inputs.seed)
         let household = inputs.household
         let slotTargets = NutritionEngine.slotTargets(inputs.targets, includeSnack: household.includeSnack)
@@ -115,7 +116,7 @@ enum MealPlanner {
 
         // Recipes that suit your goal come first; others only if variety caps run out.
         func choose(_ slot: MealSlot, day: Int, target: SlotTarget) -> Recipe? {
-            let all = db.recipes(for: slot).filter { $0.autoPlan }
+            let all = db.recipes(for: slot).filter { $0.autoPlan && !excludingRecipeIDs.contains($0.id) }
             let onGoal = all.filter { $0.goals.contains(inputs.goal) }
             for pool in [onGoal, all] {
                 var best: Recipe?
@@ -123,7 +124,8 @@ enum MealPlanner {
                 for recipe in pool {
                     if (usage[recipe.id] ?? 0) >= (maxUses[slot] ?? 3) { continue }
                     let value = score(recipe, slot: slot, target: target, day: day, db: db, inputs: inputs,
-                                      usage: usage, lastDay: lastDay) + Double.random(in: 0..<0.8, using: &rng)
+                                      usage: usage, lastDay: lastDay) + Double(feedback[recipe.id, default: 0]) * 1.5
+                        + Double.random(in: 0..<0.8, using: &rng)
                     if value > bestScore {
                         bestScore = value
                         best = recipe
@@ -191,7 +193,7 @@ enum MealPlanner {
             }
         }
 
-        meals = fitBudget(meals, db: db, inputs: inputs)
+        meals = fitBudget(meals, db: db, inputs: inputs, excludingRecipeIDs: excludingRecipeIDs)
         meals.sort { lhs, rhs in
             if lhs.day != rhs.day { return lhs.day < rhs.day }
             let order = MealSlot.allCases
@@ -241,7 +243,8 @@ enum MealPlanner {
     /// Swaps the most expensive meals for cheaper ones that still fit until the plan is under budget.
     /// A swap never trades away goal fit or protein, and never touches a meal you picked:
     /// if the budget can't be met that way, the plan stays over budget and the app says so.
-    static func fitBudget(_ input: [PlannedMeal], db: FoodDatabase, inputs: MealPlanInputs) -> [PlannedMeal] {
+    static func fitBudget(_ input: [PlannedMeal], db: FoodDatabase, inputs: MealPlanInputs,
+                          excludingRecipeIDs: Set<String> = []) -> [PlannedMeal] {
         var meals = input
         let budget = inputs.household.weeklyBudget
         var total = weeklyCost(meals, db: db, prices: inputs.prices)
@@ -264,7 +267,8 @@ enum MealPlanner {
                 let currentFit = db.nutrition(of: current).protein * meal.userServings / proteinTarget
                 let currentOnGoal = current.goals.contains(inputs.goal)
                 for alternative in db.recipes(for: meal.slot) where alternative.id != current.id {
-                    guard alternative.autoPlan, db.isCostKnown(alternative, overrides: inputs.prices) else { continue }
+                    guard alternative.autoPlan, !excludingRecipeIDs.contains(alternative.id),
+                          db.isCostKnown(alternative, overrides: inputs.prices) else { continue }
                     if (usage[alternative.id] ?? 0) >= (maxUses[meal.slot] ?? 3) { continue }
                     if currentOnGoal && !alternative.goals.contains(inputs.goal) { continue }
                     let altNutrition = db.nutrition(of: alternative)

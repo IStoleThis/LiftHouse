@@ -29,6 +29,11 @@ struct AppState: Codable, Equatable {
     var pantryItems: [PantryItem] = []
     var dietaryPreference: DietaryPreference = .anything
     var excludedIngredientIds: Set<String> = []
+    var mealTimes: [String: Int] = ["breakfast": 480, "lunch": 720, "dinner": 1080, "snack": 900]
+    var cookedMealIDs: Set<String> = []
+    var purchasedGroceryIDs: Set<String> = []
+    var archivedRecipeIDs: Set<String> = []
+    var recipeFeedback: [String: Int] = [:]
 
     init() {}
 
@@ -42,7 +47,7 @@ struct AppState: Codable, Equatable {
         case priceOverrides, program, logs, weightLog, mealPlan
         case shoppingChecked, shoppingHave, stapleNeeds, recoveryDone
         case dayOverrides, customIngredients, customRecipes, pantryItems
-        case dietaryPreference, excludedIngredientIds
+        case dietaryPreference, excludedIngredientIds, mealTimes, cookedMealIDs, archivedRecipeIDs, recipeFeedback, purchasedGroceryIDs
     }
 
     /// Lenient decoding: any missing or unreadable section falls back to its default
@@ -74,5 +79,10 @@ struct AppState: Codable, Equatable {
         pantryItems = c.list(.pantryItems, of: PantryItem.self)
         dietaryPreference = (try? c.decode(DietaryPreference.self, forKey: .dietaryPreference)) ?? .anything
         excludedIngredientIds = (try? c.decode(Set<String>.self, forKey: .excludedIngredientIds)) ?? []
+        mealTimes = (try? c.decode([String: Int].self, forKey: .mealTimes)) ?? ["breakfast": 480, "lunch": 720, "dinner": 1080, "snack": 900]
+        cookedMealIDs = (try? c.decode(Set<String>.self, forKey: .cookedMealIDs)) ?? []
+        purchasedGroceryIDs = (try? c.decode(Set<String>.self, forKey: .purchasedGroceryIDs)) ?? []
+        archivedRecipeIDs = (try? c.decode(Set<String>.self, forKey: .archivedRecipeIDs)) ?? []
+        recipeFeedback = (try? c.decode([String: Int].self, forKey: .recipeFeedback)) ?? [:]
     }
 }
