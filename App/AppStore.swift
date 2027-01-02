@@ -434,6 +434,7 @@ final class AppStore: ObservableObject {
         inputs.weekStart = weekStart
         inputs.seed = seed
         let current = state.mealPlan.flatMap { calendar.isDate($0.weekStart, inSameDayAs: weekStart) ? $0 : nil }
+        if current == nil { state.cookedMealIDs = [] }
         state.mealPlan = MealPlanner.makePlan(db: foods, inputs: inputs, keepingPicksFrom: keepingPicks ? current : nil,
                                                excludingRecipeIDs: state.archivedRecipeIDs, feedback: state.recipeFeedback)
         state.shoppingChecked = []
@@ -475,7 +476,7 @@ final class AppStore: ObservableObject {
     func setMealTime(_ date: Date, for slot: MealSlot) {
         let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
         state.mealTimes[slot.rawValue] = (parts.hour ?? 18) * 60 + (parts.minute ?? 0)
-        rescheduleNotifications()
+        NotificationScheduler.requestAuthorization { [weak self] _ in self?.rescheduleNotifications() }
     }
 
     func isMealCooked(_ mealID: String) -> Bool { state.cookedMealIDs.contains(mealID) }
@@ -492,7 +493,8 @@ final class AppStore: ObservableObject {
         }
         if !meal.isLeftovers {
             for line in recipe.items {
-                let amount = line.qty * meal.totalServings
+                let leftoverServings = state.mealPlan?.leftoverLunch(after: meal)?.totalServings ?? 0
+                let amount = line.qty * (meal.totalServings + leftoverServings)
                 guard let index = state.pantryItems.firstIndex(where: { $0.ingredientId == line.id }) else { continue }
                 state.pantryItems[index].quantity = max(0, state.pantryItems[index].quantity - amount)
             }
