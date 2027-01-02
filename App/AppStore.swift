@@ -503,21 +503,24 @@ final class AppStore: ObservableObject {
         rescheduleNotifications()
     }
 
+    func markPurchased(_ id: String) {
+        guard !state.shoppingChecked.contains(id),
+              let item = shoppingList.items.first(where: { $0.id == id }) else { return }
+        if item.isStaple && !state.stapleNeeds.contains(id) { return }
+        if !item.isStaple && state.shoppingHave.contains(id) { return }
+        let unit = item.ingredient.unit.rawValue
+        if let index = state.pantryItems.firstIndex(where: { $0.ingredientId == id }) {
+            state.pantryItems[index].quantity += item.buyAmount
+        } else {
+            state.pantryItems.append(PantryItem(ingredientId: id, name: item.ingredient.name,
+                quantity: item.buyAmount, unit: unit, expiresOn: nil))
+        }
+        state.shoppingChecked.insert(id)
+    }
+
     func markAllPurchased() {
-        let purchased = shoppingList.items.filter { item in
-            !state.shoppingChecked.contains(item.id) &&
-            (item.isStaple ? state.stapleNeeds.contains(item.id) : !state.shoppingHave.contains(item.id))
-        }
-        for item in purchased {
-            let unit = item.ingredient.unit.rawValue
-            if let index = state.pantryItems.firstIndex(where: { $0.ingredientId == item.id }) {
-                state.pantryItems[index].quantity += item.buyAmount
-            } else {
-                state.pantryItems.append(PantryItem(ingredientId: item.id, name: item.ingredient.name,
-                    quantity: item.buyAmount, unit: unit, expiresOn: nil))
-            }
-            state.shoppingChecked.insert(item.id)
-        }
+        let ids = shoppingList.items.map(\\.id)
+        for id in ids { markPurchased(id) }
     }
 
     /// Adds a recipe to a specific day and meal slot, replacing that slot's current meal.
