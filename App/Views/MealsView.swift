@@ -163,7 +163,7 @@ struct MealsView: View {
 
 struct MealTimingSettings: View {
     @EnvironmentObject private var store: AppStore
-    @Environment(\\.dismiss) private var dismiss
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
@@ -359,7 +359,7 @@ struct MealCard: View {
 
 private struct MealFeedbackPrompt: View {
     @EnvironmentObject private var store: AppStore
-    @Environment(\\.dismiss) private var dismiss
+    @Environment(\.dismiss) private var dismiss
     let meal: PlannedMeal
 
     var body: some View {
