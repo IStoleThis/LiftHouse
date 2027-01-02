@@ -83,6 +83,11 @@ struct ProfileView: View {
                     } label: {
                         Label("Grocery prices", systemImage: "dollarsign.circle.fill")
                     }
+                    NavigationLink {
+                        ShareACartSettingsView()
+                    } label: {
+                        Label("Share-A-Cart", systemImage: "cart.badge.gearshape")
+                    }
                 }
 
                 Section("Units") {
