@@ -157,7 +157,7 @@ private struct GroceryRow: View {
         let have = store.state.shoppingHave.contains(item.id)
         HStack(spacing: 12) {
             Button {
-                store.toggleChecked(item.id)
+                store.markPurchased(item.id)
                 Haptics.tap()
             } label: {
                 Image(systemName: checked ? "checkmark.circle.fill" : "circle")
