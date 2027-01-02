@@ -66,7 +66,7 @@ struct ShareACartSettingsView: View {
                 if let statusMessage {
                     Label(statusMessage, systemImage: isConnected ? "checkmark.circle.fill" : "info.circle")
                         .font(.footnote)
-                        .foregroundStyle(isConnected ? .green : .secondary)
+                        .foregroundStyle(isConnected ? Color.green : Color.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             } header: {
@@ -85,7 +85,7 @@ struct ShareACartSettingsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             if let savedKey = try? ShareACartKeychain.read() {
-                apiKey = savedKey ?? ""
+                apiKey = savedKey
             }
         }
     }
@@ -220,7 +220,7 @@ private enum ShareACartClient {
         if (try? JSONSerialization.jsonObject(with: responseData)) == nil,
            let text = String(data: data, encoding: .utf8),
            let dataLine = text.split(separator: "\n").first(where: { $0.hasPrefix("data:") }) {
-            responseData = Data(dataLine.dropFirst(5).trimmingCharacters(in: .whitespaces).utf8)
+            responseData = Data(String(dataLine.dropFirst(5)).trimmingCharacters(in: .whitespaces).utf8)
         }
 
         guard let json = try? JSONSerialization.jsonObject(with: responseData) as? [String: Any] else {
