@@ -519,7 +519,7 @@ final class AppStore: ObservableObject {
     }
 
     func markAllPurchased() {
-        let ids = shoppingList.items.map(\\.id)
+        let ids = shoppingList.items.map(\.id)
         for id in ids { markPurchased(id) }
     }
 
