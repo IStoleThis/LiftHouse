@@ -270,7 +270,26 @@ private enum ShareACartClient {
         }
         let sessionID = response.value(forHTTPHeaderField: "Mcp-Session-Id")
             ?? response.value(forHTTPHeaderField: "MCP-Session-Id")
-        return Session(id: sessionID)
+        let session = Session(id: sessionID)
+        try await sendInitialized(apiKey: apiKey, session: session)
+        return session
+    }
+
+    private static func sendInitialized(apiKey: String, session: Session) async throws {
+        var request = URLRequest(url: endpoint)
+        request.httpMethod = "POST"
+        request.timeoutInterval = 30
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("application/json, text/event-stream", forHTTPHeaderField: "Accept")
+        request.setValue("Bearer \\(apiKey)", forHTTPHeaderField: "Authorization")
+        request.setValue(protocolVersion, forHTTPHeaderField: "MCP-Protocol-Version")
+        if let id = session.id { request.setValue(id, forHTTPHeaderField: "Mcp-Session-Id") }
+        let notification: [String: Any] = ["jsonrpc": "2.0", "method": "notifications/initialized"]
+        request.httpBody = try JSONSerialization.data(withJSONObject: notification)
+        let (_, response) = try await URLSession.shared.data(for: request)
+        guard let http = response as? HTTPURLResponse, (200...299).contains(http.statusCode) else {
+            throw connectionError("Share-A-Cart didn't accept the MCP initialization notification.")
+        }
     }
 
     private static func rpc(method: String, params: [String: Any], id: Int,
