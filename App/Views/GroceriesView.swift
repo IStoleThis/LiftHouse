@@ -22,6 +22,15 @@ struct GroceriesView: View {
             List {
                 Section {
                     BudgetSummary(list: list)
+                    Button {
+                        store.markAllPurchased()
+                        Haptics.tap()
+                    } label: {
+                        Label("Mark remaining items purchased & add to pantry", systemImage: "basket.fill")
+                            .frame(maxWidth: .infinity, alignment: .center)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(store.remainingGroceryCount == 0)
                 }
                 ForEach(Aisle.allCases.filter { $0 != .staples }) { aisle in
                     let items = list.items(in: aisle)
